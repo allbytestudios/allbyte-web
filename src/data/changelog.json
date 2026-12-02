@@ -1,6 +1,806 @@
 {
-  "generatedAt": "2026-11-22T18:18:13.684Z",
+  "generatedAt": "2026-12-02T14:34:07.293Z",
   "releases": [
+    {
+      "version": "v1.0.3036",
+      "date": "2026-12-02",
+      "changes": [
+        {
+          "type": "deploy",
+          "subject": "manifest line for v1.0.2992 (bed-nav + fade-flash fixes to prod)",
+          "sha": "8e3a8c69"
+        },
+        {
+          "type": "fix",
+          "scope": "waterway",
+          "subject": "one-shot WaterwayChannel hint triggers to unblock cond13 AutoPlay backtrack (QB-180)",
+          "sha": "23e56aeb"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-qb180 into develop",
+          "sha": "5a038212"
+        },
+        {
+          "type": "docs",
+          "subject": "design — observable-vs-walkable read surface (autoplay_read_state), Quinn-approved schema shape",
+          "sha": "72b34ecc"
+        },
+        {
+          "type": "fix",
+          "scope": "waterway10",
+          "subject": "build_mode=1 on owner's 2nd walkable mesh (CollisionPolygon2D2)",
+          "sha": "d4f9a338"
+        },
+        {
+          "type": "chore",
+          "subject": "Add observable-vs-walkable space_id/walkable to world-snapshot read surface (Phase 1)",
+          "sha": "53a9fb63"
+        },
+        {
+          "type": "merge",
+          "subject": "Phase 1 observable-vs-walkable read surface [nix-walkable-p1]",
+          "sha": "3c88ca83"
+        },
+        {
+          "type": "chore",
+          "subject": "Review Dwarven Ruin texture residency and scenery rendering cost",
+          "sha": "6942b3af"
+        },
+        {
+          "type": "chore",
+          "subject": "Document quick room 10 asset optimization trial for Arc",
+          "sha": "e57c7486"
+        },
+        {
+          "type": "docs",
+          "subject": "COMBAT_TEST_FRAMEWORKS.md — the 3 shared combat test frameworks (Arc/Quinn/Rowan)",
+          "sha": "7aaeaba0"
+        },
+        {
+          "type": "docs",
+          "scope": "combat benches",
+          "subject": "add auto-pull-all-enemy-content pattern + enemy authoring contract",
+          "sha": "9b29d1fb"
+        },
+        {
+          "type": "feat",
+          "scope": "combat-benches",
+          "subject": "DAL enemy-catalog enumeration + CombatVFXBench auto-pull roster + debug combat-exit",
+          "sha": "d80b5e53"
+        },
+        {
+          "type": "merge",
+          "subject": "enemy-catalog auto-pull + CombatVFXBench data-driven (Benches 1&2) + combat->debug exit [nix-catalog-unh52]",
+          "sha": "bebf044c"
+        },
+        {
+          "type": "fix",
+          "scope": "nav",
+          "subject": "exclude TreasureChest click-boxes from the nav bake (ChroniclesOfNesis-p6nx1)",
+          "sha": "6c76f4df"
+        },
+        {
+          "type": "docs",
+          "scope": "combat benches",
+          "subject": "clarify enemy vs ally has no data field (ally-list exclusion)",
+          "sha": "c60c17ff"
+        },
+        {
+          "type": "fix",
+          "scope": "walkable",
+          "subject": "nearest-space fallback uses true point-to-polygon distance (p6nx1 follow-up)",
+          "sha": "209b295c"
+        },
+        {
+          "type": "fix",
+          "scope": "walkable",
+          "subject": "exclude TreasureChest click-boxes from read-surface walkable_polygons (p6nx1 real cause)",
+          "sha": "fb110feb"
+        },
+        {
+          "type": "feat",
+          "scope": "debugbench",
+          "subject": "Combat Scene Bench — scene-selectable + catalog-driven roster (Framework 3)",
+          "sha": "3c13f70c"
+        },
+        {
+          "type": "merge",
+          "subject": "Combat Scene Bench (Framework 3) [nix-scenebench-5siiq]",
+          "sha": "07581f12"
+        },
+        {
+          "type": "feat",
+          "scope": "debugbench",
+          "subject": "scriptable Combat Scene Bench launch hook for QA (5siiq access)",
+          "sha": "8ee7f713"
+        },
+        {
+          "type": "docs",
+          "subject": "GENERATED_ASSET_CONVENTION.md — canonical _generated art-asset convention (owner canon)",
+          "sha": "ddfcf9dd"
+        },
+        {
+          "type": "fix",
+          "scope": "title",
+          "subject": "Debug button click no longer also fires a Title action (ui_accept click-guard)",
+          "sha": "5fbb510b"
+        },
+        {
+          "type": "fix",
+          "scope": "bench",
+          "subject": "suppress scene-entry events at arm() so FDC01 bench doesn't lock on event 601 (ChroniclesOfNesis-3zr9n)",
+          "sha": "1f42199b"
+        },
+        {
+          "type": "docs",
+          "subject": "COMBAT_TEST_FRAMEWORKS reset to ONE in-combat debug framework (owner canon 2026-11-23)",
+          "sha": "ccaff3d9"
+        },
+        {
+          "type": "feat",
+          "scope": "combat-debug",
+          "subject": "Phase 1 in-combat debug HUD + Unit Control (COMBAT_TEST_FRAMEWORKS.md Part 2)",
+          "sha": "b5f8bfe1"
+        },
+        {
+          "type": "merge",
+          "subject": "in-combat debug HUD Phase 1 — CombatDebugHud + Unit Control [nix-incombat-dbg]",
+          "sha": "d8fe262b"
+        },
+        {
+          "type": "fix",
+          "scope": "bench",
+          "subject": "Debug-button layer-over-Exit-Bench + 3zr9n suppress via window var (Quinn Phase-1 verify)",
+          "sha": "892b5b3e"
+        },
+        {
+          "type": "feat",
+          "scope": "combat-debug",
+          "subject": "make CombatDebugHud drivable (Phase 1, 3 prongs)",
+          "sha": "69874c44"
+        },
+        {
+          "type": "merge",
+          "subject": "make in-combat debug HUD drivable — ui_accept guard + F9 hotkey + window hooks [nix-hud-drivable]",
+          "sha": "8342bf64"
+        },
+        {
+          "type": "feat",
+          "scope": "combat-debug",
+          "subject": "batch 2 — clean roster, Shader/Animation menus, in-HUD Roster+Restart",
+          "sha": "c68347c3"
+        },
+        {
+          "type": "merge",
+          "subject": "bench batch 2 — clean roster + Shader/Animation menus + roster-in-HUD/restart [nix-bench-batch2]",
+          "sha": "7a8e7054"
+        },
+        {
+          "type": "fix",
+          "scope": "combat-debug",
+          "subject": "Combat Scene Bench Dwarven Ruin pick DR5 -> DR3 (1-cell grid)",
+          "sha": "474b4bec"
+        },
+        {
+          "type": "merge",
+          "subject": "Combat Scene Bench DR pick DwarvenRuin5 -> DwarvenRuin3 (39gkl) [nix-dr5-grid]",
+          "sha": "b5da2641"
+        },
+        {
+          "type": "fix",
+          "scope": "combat-debug",
+          "subject": "bench batch 2 fixes — waterway1 Young Slime leak + restart suppression race",
+          "sha": "4cedf8a4"
+        },
+        {
+          "type": "merge",
+          "subject": "bench batch-2 fixes — WW1 jump-spawn leak + restart re-arm [nix-bench-batch2fix]",
+          "sha": "05c93491"
+        },
+        {
+          "type": "feat",
+          "scope": "bench",
+          "subject": "window._combatDbgMenu tab-switch hook + menu in readback (QA panel screenshots)",
+          "sha": "178a8207"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug framework pass 1: fix mouse-dead HUD + skill-QA log/force-skill hooks",
+          "sha": "2a703873"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug framework pass 1 — mouse-click fix + skill-QA hooks [nix-combat-fw-complete]",
+          "sha": "cff8ddca"
+        },
+        {
+          "type": "feat",
+          "scope": "art",
+          "subject": "preview Cinderback fire breath in one direction",
+          "sha": "cbfd9491"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug framework pass 2: balance-loop batch + place-unit + Roster HUD removal",
+          "sha": "bee84b69"
+        },
+        {
+          "type": "feat",
+          "scope": "art",
+          "subject": "show Cinderback four-cell breath in four facings",
+          "sha": "7b4fbb29"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 2 — balance-loop (level/stat setter, metrics, auto-resolve, seeded N-run batch) + place-valid-unit + Roster-menu removal [nix-balance-loop]",
+          "sha": "6900c1a0"
+        },
+        {
+          "type": "docs",
+          "subject": "hand approved Cinderback FireBreath integration to Arc",
+          "sha": "6e97ef57"
+        },
+        {
+          "type": "feat",
+          "scope": "art",
+          "subject": "preview permanent Pyreheart idle fire in one facing",
+          "sha": "43f283a3"
+        },
+        {
+          "type": "feat",
+          "scope": "art",
+          "subject": "smooth Pyreheart idle loop and add 2x2 flame circle",
+          "sha": "1ae697f6"
+        },
+        {
+          "type": "feat",
+          "scope": "art",
+          "subject": "author Pyreheart fire-only normal attack and Arc handoff",
+          "sha": "abc5c8f8"
+        },
+        {
+          "type": "docs",
+          "subject": "fire-cave combat specs — FireBreath skill (Rowan→Arc, owner-approved w92mv) + Fire System (fire type/immunity, Aflame DoT, Pyreheart Fire Walk/GhostWalk)",
+          "sha": "b6525e74"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION 2992->3009 (was frozen by SKIP_APPC_SYNC) + CombatDebugHud .uid + FireBreath/FDC25 import files",
+          "sha": "188c5b88"
+        },
+        {
+          "type": "chore",
+          "subject": "Part 1/3 fire-cave foundation: fire damage type + immune/absorb pipeline",
+          "sha": "9d6e66e5"
+        },
+        {
+          "type": "chore",
+          "subject": "Parts 2+3 fire-cave foundation: Cinderback FireBreath + Pyreheart fire-only normal attack",
+          "sha": "bd490eff"
+        },
+        {
+          "type": "merge",
+          "subject": "fire-cave foundation — fire damage type + immune/absorb table + Cinderback FireBreath (w92mv) + Pyreheart fire-only normal attack (izg2r.1) [nix-fire-foundation]",
+          "sha": "94ec9cb6"
+        },
+        {
+          "type": "docs",
+          "scope": "fire-system",
+          "subject": "add Pyreheart fire-only normal attack section + consolidated kit",
+          "sha": "a1ed69e1"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION 3009->3010 + Pyreheart normal-attack generated import/uid siblings (auto-gen on export)",
+          "sha": "5163e4db"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug framework pass 3: fix auto-resolve stall, batch Title-drop race, and ally placement side",
+          "sha": "027432fc"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 3 — fix auto-resolve stall (re-drive settled player turn) + batch Title-drop race (resolution-completed latch) + place-unit side:player ally [nix-autoresolve]",
+          "sha": "15d17a1c"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug fw PASS 4 items 1+2: FREEZE-AI staging primitive + inert dummy targets",
+          "sha": "c418ed66"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug fw PASS 4 item 3: fix granted-skill attack-log gap (id/skill_id)",
+          "sha": "478d5caa"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 4 — freeze-AI staging toggle + inert dummy targets + granted-skill log skill_id fix [nix-freeze-ai]",
+          "sha": "a57855e8"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION 3010->3011 (pass-3 auto-resolve/batch + pass-4 freeze-AI build)",
+          "sha": "6b8967d4"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug fw PASS 5: fix auto-resolve result latch + freeze-AI hang (Quinn v3011 verify)",
+          "sha": "3e82f402"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 5 — fix auto-resolve result latch (snapshot at resolution before teardown) + freeze-AI turn-pass (route non-overridden units to AI, no combat_setup_stuck) [nix-pass5]",
+          "sha": "f64ef424"
+        },
+        {
+          "type": "fix",
+          "scope": "art",
+          "subject": "replace Pyreheart beam with a slow appendage hit",
+          "sha": "b9a1741e"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION 3011->3012 (pass-5 auto-resolve latch + freeze-AI turn-pass)",
+          "sha": "bad301b9"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin10",
+          "subject": "crop legacy pillar/cobweb textures to alpha bbox + hide redundant Background (room-10 perf trial)",
+          "sha": "367fb5a8"
+        },
+        {
+          "type": "merge",
+          "subject": "DwarvenRuin room-10 perf crop trial — alpha-crop 6 oversized scenery textures (~528 MiB residency cut) + hide double background + prune dead ext_resources [nix-dr-perf-room10]",
+          "sha": "af6c8f8d"
+        },
+        {
+          "type": "chore",
+          "subject": "combat-debug PASS 6: batch-loop consume/re-stage + ranged force-skill cell honoring",
+          "sha": "a3c2ddd3"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 6 — batch-advance loop consumes per-fight latch (run _tick_batch before visibility gate) + ranged force-skill honors aim_cell [nix-pass6]",
+          "sha": "1935573e"
+        },
+        {
+          "type": "fix",
+          "scope": "event-data",
+          "subject": "Windmill1Basement cond-3 trigger area_enter->interactable_click:Lever (QB-182)",
+          "sha": "dd370b9a"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3014 (QB-182 Lever fix + DR room-10 crop + combat pass-6)",
+          "sha": "913cb05e"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat debug fw PASS 7: fix QB-185 freeze/inert turn-cycle deadlock + fire_breath lane damage",
+          "sha": "574fdf71"
+        },
+        {
+          "type": "merge",
+          "subject": "combat debug fw pass 7 — fix QB-185 freeze turn-cycle deadlock (auto-pass inert/frozen turns in _on_turn_started) + fire_breath player-cast 4-cell lane damage [nix-pass7]",
+          "sha": "a4c83be8"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "add SHARED alpha-bbox-cropped copies of all remaining oversized legacy scenery textures",
+          "sha": "69a63096"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "crop 3 more oversized textures missed by the first glob pass (spaces/parens in filename)",
+          "sha": "485c78d9"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Outer Entrance — repoint to cropped scenery textures + hide redundant Background",
+          "sha": "fb6d6f75"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Interior Entrance — repoint to cropped scenery textures + hide redundant Background",
+          "sha": "c984e69c"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Room 9 — repoint to cropped cobweb textures",
+          "sha": "0067b964"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Room 12 — repoint to cropped pillar/cobweb/forge textures + hide redundant Background",
+          "sha": "e7f850e3"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Room 13 — repoint to cropped pillar/cobweb textures + hide redundant Background",
+          "sha": "cab58165"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Rooms 1-4 — repoint to cropped cobweb textures",
+          "sha": "c31ec42d"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Rooms 5-8 — repoint to cropped pillar/cobweb/forge textures",
+          "sha": "9598ff36"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Rooms 11, 14, 15, 16 — repoint to cropped pillar/cobweb textures + hide redundant Background",
+          "sha": "fcc53a63"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Rooms 17-20 — repoint to cropped pillar/cobweb textures",
+          "sha": "527404a2"
+        },
+        {
+          "type": "perf",
+          "scope": "DwarvenRuin",
+          "subject": "Room 22 — repoint to cropped cobweb/nest textures + hide redundant Background",
+          "sha": "ffbe89b4"
+        },
+        {
+          "type": "merge",
+          "subject": "DwarvenRuin perf crop ROLLOUT — alpha-crop 17 oversized scenery textures dungeon-wide (entrance + rooms 9/12/13/1-8/11-22) + hide double-backgrounds + prune dead ext_resources [nix-dr-perf-rollout]",
+          "sha": "aa69cbf2"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3015 (combat pass-7 + dungeon-wide DwarvenRuin crop rollout)",
+          "sha": "dfb2fc2b"
+        },
+        {
+          "type": "fix",
+          "scope": "SceneTemplate",
+          "subject": "close missing-retry gap when CombatOverlay load() fails post-exists()",
+          "sha": "41fe3f51"
+        },
+        {
+          "type": "merge",
+          "subject": "harden combat-overlay preload null-strand (guard load() + arm retry hooks so a null resource can't strand is_combat_system_ready → 4s-timeout cascade) [nix-eliashouse-wedge]",
+          "sha": "5908f53b"
+        },
+        {
+          "type": "fix",
+          "scope": "PlayerCharacter/DialogueDisplay",
+          "subject": "guard NPC-look/walk/arrival-snap load() against null-derived res:// paths (Naphtali hard-wedge)",
+          "sha": "0ed324ab"
+        },
+        {
+          "type": "merge",
+          "subject": "guard Naphtali/NPC-interaction res://<null> wedge — safe Utility.*_MAP fallbacks + ResourceLoader.exists() guards + SFX in-tree guards [nix-naphtali-null]",
+          "sha": "bd9ede6a"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3016 (Naphtali/NPC null-interaction guards + combat-overlay/SceneTemplate wedge hardening)",
+          "sha": "6ed55ca4"
+        },
+        {
+          "type": "chore",
+          "subject": "GAME layer: non-interactive Shift+click nav walk (root fix for NPC-bump wedge)",
+          "sha": "415a34f6"
+        },
+        {
+          "type": "chore",
+          "subject": "sync tracked DR zone mirrors: Utility.gd Naphtali safe* helpers (was cp'd to working tree but uncommitted — DR/Autoload/Utility.gd is tracked unlike the gitignored SceneTemplate/PlayerCharacter) + re-imported cropped .import ctex hashes",
+          "sha": "747e3bab"
+        },
+        {
+          "type": "merge",
+          "subject": "non-interactive walk input (Shift+click) — click-to-nav that suppresses npc_talk/interactable on path + at destination [nix-noninteractive-walk]",
+          "sha": "7d914643"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3017 (non-interactive Shift+click walk — game layer of walk/interact decouple)",
+          "sha": "6c130686"
+        },
+        {
+          "type": "chore",
+          "subject": "Fix world_snap.camera.pos to use limit-aware screen center, not raw player-tracking global_position",
+          "sha": "bc0b2d20"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION 3017->3018 (TestBridgeDev camera.pos = limit-aware screen center — fixes walk_to{interact:false} door/floor 0px at scroll-offset scenes)",
+          "sha": "2ed7eed7"
+        },
+        {
+          "type": "docs",
+          "subject": "track walk/interact decouple spec + fire-system specs (were untracked in working tree)",
+          "sha": "8938e9b3"
+        },
+        {
+          "type": "HoverIndicator",
+          "subject": "door-only alpha-hit neighborhood sample (fixes real-click door miss)",
+          "sha": "4383b66a"
+        },
+        {
+          "type": "merge",
+          "subject": "relax door alpha-hit to a radius-3 neighborhood sample (door-only) — fixes a few-px-off real click onto the transparent doorway opening not recognizing the door (walk/interact decouple last piece + real-player door-edge clicks) [nix-door-alphahit]",
+          "sha": "14e6cc5e"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3019 (door alpha-hit radius-3 neighborhood — real click a few px off a door now recognizes it; walk/interact decouple last piece)",
+          "sha": "fd965feb"
+        },
+        {
+          "type": "HoverIndicator",
+          "subject": "two-pass door selection — exact-pixel wins over radius-3 near-miss (fixes wrong-door regression)",
+          "sha": "2605814c"
+        },
+        {
+          "type": "merge",
+          "subject": "door selection exact-pixel-first + radius-3 fallback + nearest-among-matches — fixes radius-3 over-reach picking an adjacent door (walk/interact decouple: right door now recognized) [nix-door-nearest]",
+          "sha": "96d72b19"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3020 (door selection exact-first + nearest-match — fixes wrong-door; walk/interact decouple completing fix)",
+          "sha": "bb99d0ab"
+        },
+        {
+          "type": "chore",
+          "subject": "Fix door-identity bug: resolve click targets off player.owner, not lagging current_scene",
+          "sha": "5fb3dedf"
+        },
+        {
+          "type": "merge",
+          "subject": "fix scene-settle-window click/snapshot resolver race — prefer player.owner over get_tree().current_scene so door/npc/interactable resolution never searches the OUTGOING scene during a deferred scene-change (fixes walk/interact decouple door-identity + a broader click-mis-resolution class) [nix-door-identity]",
+          "sha": "47454b10"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3021 (scene-settle resolver race fix — resolvers prefer player.owner over current_scene; fixes decouple door-identity + broader click mis-resolution during scene transitions)",
+          "sha": "005224f7"
+        },
+        {
+          "type": "fix",
+          "scope": "fixtures",
+          "subject": "drop stale 'Combat' from save_tree_manifest packs[] (16 nodes) — Combat.pck unified into Laria.pck 2026-05-12 + 404s now, so autoplay_load_node's declared-pack mount hung 45s on the missing pack, failing every cond-11+ grind/combat fixture stage. Laria.pck carries combat; packs now [Laria] (QB — grind-build staging unblock)",
+          "sha": "45fae1f2"
+        },
+        {
+          "type": "balance",
+          "subject": "Elias starting CON 6->12 — L1 maxHP 17->22 (+5, ~30% buffer) to survive WW2 start-of-dungeon bursts (owner). Elias-scoped (not shared base-HP const → no enemy blast radius); gently steepens per-level HP growth too. Boss re-check pending (Quinn sim vs HP22)",
+          "sha": "86b444cd"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3022 (Elias CON 6->12, L1 maxHP 17->22)",
+          "sha": "01d391cc"
+        },
+        {
+          "type": "balance",
+          "subject": "lower XP climb to L5 — L3->4 110->90, L4->5 240->120 (owner). L1->L5 total 415->275 XP (-34%); L4->5 wall (was 58% of the climb) halved so WW1-6 finite respawns can carry more of it, less dependence on the un-fixed WW4->WW7 forward edge. ~18-20 fights to L5 (was ~30-38); L5 stays earned. Bundles with CON12 in one index.pck repack",
+          "sha": "71760a80"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3023 (full bootstrap index.pck rebuild — CON12 + XP curve now actually packed; earlier zone-flagged redeploy skipped the bootstrap repack)",
+          "sha": "b856df11"
+        },
+        {
+          "type": "balance",
+          "subject": "Elias L1 strength via the REAL lever — ELIAS_BASE constitution mu 6->9 (sigma 1) in WebUnitStub.gd; revert inert core_BattlerStats CON12 (Elias uses ELIAS_BASE not get_battler_stats, line 153). CON rolls 8-10, L1 HP band [16,25] (floor 16 clears the ~16 WW2 start-of-dungeon burst). Owner mu9/sigma1",
+          "sha": "174eccbd"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3024 (ELIAS_BASE constitution mu9 + core_BattlerStats CON revert, full bootstrap rebuild)",
+          "sha": "56ef734e"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-187: emit leave_areas[].entry_pos (EntryArea center) for interact:false door-approach",
+          "sha": "d0974cb7"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3025 (ships leave_areas[].entry_pos for QB-187)",
+          "sha": "97e1fa9f"
+        },
+        {
+          "type": "fix",
+          "scope": "ChroniclesOfNesis-g9inh",
+          "subject": "nudge Naphtali -20px west to clear ToEliasHouse walk_to deadlock",
+          "sha": "612c8525"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge g9inh: ChurchSquare Naphtali -20px west (clear ToEliasHouse EntryArea wedge for bed-trip walk_to)",
+          "sha": "4cff2c32"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3026 (ChurchSquare g9inh Naphtali nudge in Laria pack)",
+          "sha": "1a1f498f"
+        },
+        {
+          "type": "fixture",
+          "subject": "re-source cond_11_waterway1_entry_EQUIPPED to CON9 (Elias constitution 4->9, currentHealth ->20)",
+          "sha": "8e294584"
+        },
+        {
+          "type": "fix",
+          "scope": "ChroniclesOfNesis-6no5g",
+          "subject": "EliasHouse->ChurchSquare stuck-fade softlock on fresh New Game",
+          "sha": "90d34433"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge 6no5g: fix EliasHouse-exit stuck-fade soft-lock (deferred no-op fade_complete emit + fade watchdog)",
+          "sha": "fcc53ee7"
+        },
+        {
+          "type": "balance",
+          "subject": "6x all enemy Sen drops (owner via Quinn) so items are purchasable early",
+          "sha": "2dc16de3"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3027 (6x enemy Sen + EliasHouse fade fix, all zone packs)",
+          "sha": "9389fc49"
+        },
+        {
+          "type": "fix",
+          "scope": "ChroniclesOfNesis-64vnq",
+          "subject": "bed stuck-black + ~3s dead-input-after-reveal (6no5g follow-up)",
+          "sha": "f6b80a19"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge 64vnq: fix bed-sleep-no-return + 3s dead-input (stateless fade poll + reveal gated on input-ready)",
+          "sha": "555ed243"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION bump (64vnq bed-wake + reveal-gated fade fix, all zone packs)",
+          "sha": "62337793"
+        },
+        {
+          "type": "docs",
+          "subject": "Rowan review request — fade/lock/transition subsystem (3-round bounce, fix-vs-revert)",
+          "sha": "54c53f67"
+        },
+        {
+          "type": "docs",
+          "scope": "Rowan review",
+          "subject": "append round-3 root-cause + broader Door-transition scope + revert case",
+          "sha": "010d78c6"
+        },
+        {
+          "type": "docs",
+          "subject": "respond to Arc fade and transition lock review",
+          "sha": "6c5bb4b2"
+        },
+        {
+          "type": "prep",
+          "scope": "Rowan",
+          "subject": "fade-series rollback directive + turnkey rollback script (owner-authorized)",
+          "sha": "803bd246"
+        },
+        {
+          "type": "stabilize",
+          "subject": "restore fade-series files to v3026 behavior",
+          "sha": "d42645fb"
+        },
+        {
+          "type": "version",
+          "subject": "set WEB_VERSION seed to 3028 so next deploy lands 3029 (monotonic; rollback export landed 3027 < prior 3028)",
+          "sha": "7e67f720"
+        },
+        {
+          "type": "fix",
+          "subject": "clear rotated house door at ChurchSquare arrival",
+          "sha": "5bbd2812"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3029 (fade-series rollback + ChurchSquare spawn-clear; monotonic, bootstrap+Laria)",
+          "sha": "1cb3901c"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3030 (clean re-cut, .godot/exported nuked — rules out stale ScreenFade.scn)",
+          "sha": "085a530b"
+        },
+        {
+          "type": "docs",
+          "scope": "directive",
+          "subject": "append v3030 definitive 3-test matrix as the Phase-B spec",
+          "sha": "5083edd3"
+        },
+        {
+          "type": "fix",
+          "scope": "bed-wake",
+          "subject": "re-land POLL fade-watchdog only, no reveal-gate (post-v3030 rollback)",
+          "sha": "c400007e"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge bed-wake re-land (64vnq bed-wake sans reveal-gate) — fix sleep->wake on the v3030 baseline, store preserved",
+          "sha": "d29b5ae9"
+        },
+        {
+          "type": "docs",
+          "subject": "bed-wake re-land double-check request for Rowan (d29b5ae9, undeployed)",
+          "sha": "dffbfb6a"
+        },
+        {
+          "type": "fix",
+          "subject": "ChurchSquare.tscn parse error — remove invalid '#' comment lines (P0 'unable to load area')",
+          "sha": "b9383564"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3031 (ChurchSquare parse fix verified loading + bed-wake re-land)",
+          "sha": "64b96baa"
+        },
+        {
+          "type": "fix",
+          "subject": "church opacity, FrontRoad shadow z-order, bed-wake spawn, bed interaction length",
+          "sha": "413d97dd"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge nix-scenefix: church opacity opt-out + FrontRoad shadows-over-Elias + EliasHouse wake-spawn + bed interaction left-side",
+          "sha": "b0a9adec"
+        },
+        {
+          "type": "chore",
+          "subject": "deploy v3032: scene-fix batch (church opacity / FrontRoad shadows / bed wake-spawn / bed interaction) + Bed.tscn Overworld mirror sync",
+          "sha": "1617b247"
+        },
+        {
+          "type": "fix",
+          "scope": "bed-facing",
+          "subject": "anchor facing cone at bed center (yOffset=30) so sleep triggers along the ENTIRE left edge",
+          "sha": "12f1785c"
+        },
+        {
+          "type": "fix",
+          "scope": "bed-interact",
+          "subject": "required-facing-direction gate for large interactables (v3034)",
+          "sha": "9b2a13f9"
+        },
+        {
+          "type": "fix",
+          "scope": "P0",
+          "subject": "combat-loss->GameOver async transition — stop WASM main-thread hard-hang (v3035)",
+          "sha": "3728a4a3"
+        },
+        {
+          "type": "fix",
+          "scope": "GameOver",
+          "subject": "async OGG music load + per-step timing markers (v3036)",
+          "sha": "e5ccb5ff"
+        }
+      ]
+    },
     {
       "version": "v1.0.2992",
       "date": "2026-11-22",

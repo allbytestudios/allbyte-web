@@ -1,6 +1,262 @@
 {
-  "generatedAt": "2026-12-02T14:34:07.293Z",
+  "generatedAt": "2026-12-03T22:21:03.285Z",
   "releases": [
+    {
+      "version": "v1.0.3053",
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "type": "chore",
+          "subject": "manifest line for v1.0.3036 (GameOver async hang fix + bed/church/ChurchSquare/CON9/XP — prod deploy)",
+          "sha": "b9696bcc"
+        },
+        {
+          "type": "fix",
+          "scope": "read-surface",
+          "subject": "NPCs compute nav-reachability + EXCLUDE unreachable (observable-vs-walkable)",
+          "sha": "39c4b38a"
+        },
+        {
+          "type": "fix",
+          "scope": "ChurchSquare",
+          "subject": "ParallaxBackground scroll_ignore_camera_zoom=true — clouds stay in sky during combat zoom",
+          "sha": "846d1bfe"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3037 (ChurchSquare cloud-zoom fix: scroll_ignore_camera_zoom)",
+          "sha": "7c19ec7e"
+        },
+        {
+          "type": "revert",
+          "scope": "ChurchSquare",
+          "subject": "drop scroll_ignore_camera_zoom — made hills/mountains zoom wrong (worse than the clouds-only issue)",
+          "sha": "fbc635f0"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3038 (revert ChurchSquare scroll_ignore_camera_zoom)",
+          "sha": "1a7a4f84"
+        },
+        {
+          "type": "fix",
+          "scope": "event-race",
+          "subject": "race-proof dialogue/moveTo event awaits + dialogue input-armed gate (Paladin event-10 soft-lock)",
+          "sha": "7afb0002"
+        },
+        {
+          "type": "chore",
+          "subject": "remove M-key map toggle (deprecated feature, owner) + WEB_VERSION 3039 bump",
+          "sha": "860d8f1b"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3040 (event-race soft-lock fix + M-key map removal)",
+          "sha": "7ddcdec5"
+        },
+        {
+          "type": "docs",
+          "scope": "rowan-review",
+          "subject": "ChurchSquare combat-zoom cloud displacement — diagnosis + candidate fixes",
+          "sha": "cc07dba0"
+        },
+        {
+          "type": "docs",
+          "scope": "ui",
+          "subject": "inventory menus and preview consistent Back placement",
+          "sha": "8596901b"
+        },
+        {
+          "type": "fix",
+          "scope": "r6821",
+          "subject": "Skill Tree / Relic SFX + rename Skills button to Skills&Relics",
+          "sha": "49154337"
+        },
+        {
+          "type": "feat",
+          "scope": "ui",
+          "subject": "add approved menu Back controls and nine-patch Details header",
+          "sha": "47905808"
+        },
+        {
+          "type": "chore",
+          "subject": "Revert \"feat(ui): add approved menu Back controls and nine-patch Details header\"",
+          "sha": "8eebc33e"
+        },
+        {
+          "type": "fix",
+          "scope": "waterway",
+          "subject": "restore intended bridge-crossing mechanic — revert autoplay-drivability regression",
+          "sha": "797e8890"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->3041 (waterway crossing regression fix + Rowan back-button revert)",
+          "sha": "9c2ac412"
+        },
+        {
+          "type": "diag",
+          "scope": "1vin6",
+          "subject": "[LVLHANG] localizer for level-up-at-combat-end hard-lock",
+          "sha": "01c96e29"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3042 (1vin6 LVLHANG diagnostic live)",
+          "sha": "f72d2973"
+        },
+        {
+          "type": "TEMP",
+          "scope": "1vin6",
+          "subject": "double Young Slime kill-XP 3->6 for level-up-at-combat-end repro (owner)",
+          "sha": "bd935a99"
+        },
+        {
+          "type": "refactor",
+          "scope": "combat",
+          "subject": "deprecate dead difficulty kill-XP multiplier (owner 2026-12-02)",
+          "sha": "1d995ff7"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3043 (Young Slime XP x2 repro + difficulty XP mult deprecated)",
+          "sha": "9c099471"
+        },
+        {
+          "type": "fix",
+          "scope": "batch",
+          "subject": "Mugwort cure SFX + Quit always-confirm + HP clamp + Skills&Relics UX; revert temp XP",
+          "sha": "b4045ead"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "subject": "relic selected-slot uses RelicSlot_Highlighted asset + Quit dialog = 'Quit game?' Yes/Cancel (owner)",
+          "sha": "5e7c2b35"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3044 (player-facing batch: cure SFX, quit confirm, HP clamp, Skills&Relics UX)",
+          "sha": "4b0f66b6"
+        },
+        {
+          "type": "fix",
+          "scope": "37dxl",
+          "subject": "quit-confirm dialog works via WASD + feather + standalone",
+          "sha": "7a99faf5"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3045 (37dxl quit-dialog WASD/feather/standalone fix)",
+          "sha": "d8324c8c"
+        },
+        {
+          "type": "fix",
+          "scope": "37dxl",
+          "subject": "WASD/keyboard accept fires the quit-confirm button directly",
+          "sha": "ccbcd6a5"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3046 (37dxl WASD-accept fix)",
+          "sha": "dca33497"
+        },
+        {
+          "type": "diag",
+          "scope": "37dxl",
+          "subject": "[QUITNAV] trace quit-dialog WASD routing (temp)",
+          "sha": "6cdfd12f"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3047 ([QUITNAV] diagnostic)",
+          "sha": "9d787257"
+        },
+        {
+          "type": "feat",
+          "scope": "ui",
+          "subject": "add menu Back controls and fixed-corner Details header",
+          "sha": "ae84ec58"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "subject": "preserve custom menu highlights when visiting Back",
+          "sha": "4ef79076"
+        },
+        {
+          "type": "fix",
+          "scope": "37dxl",
+          "subject": "WASD-mode accept fires selected quit button (click OR Enter) + visible selection; drop [QUITNAV] diag",
+          "sha": "bf3c2dc0"
+        },
+        {
+          "type": "fix",
+          "scope": "rlhvi",
+          "subject": "FrontRoad Arten/Judar un-talkable — node visible=false tripped is_visible_in_tree interaction gate",
+          "sha": "502ec632"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3049 (rlhvi Arten/Judar interaction fix + 37dxl WASD-click quit accept)",
+          "sha": "bf0037b9"
+        },
+        {
+          "type": "fix",
+          "scope": "rlhvi",
+          "subject": "FrontRoad Arten/Judar now y-sort with Elias — real node fully visible",
+          "sha": "e0248dac"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3050 (rlhvi Arten/Judar y-sort fix)",
+          "sha": "2fbb2a7c"
+        },
+        {
+          "type": "fix",
+          "scope": "rlhvi",
+          "subject": "NPCs with an instanced (reflection) copy now visibly turn to face the player",
+          "sha": "d5878fcb"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3051 (rlhvi NPC face-player-on-talk fix)",
+          "sha": "65a1b624"
+        },
+        {
+          "type": "merge",
+          "subject": "fold in Rowan's approved menu Back controls + Details nine-patch (q7zke)",
+          "sha": "721283b5"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3052 (Rowan menu Back controls + Details nine-patch integrated, all 4 zones)",
+          "sha": "c4551e4d"
+        },
+        {
+          "type": "cleanup",
+          "scope": "1vin6",
+          "subject": "strip [LVLHANG] diagnostic — level-up held 3/3, no longer needed",
+          "sha": "dee80859"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3053 (LVLHANG strip + Rowan Back controls, all 4 zones)",
+          "sha": "4a1cfd5d"
+        },
+        {
+          "type": "deploy",
+          "subject": "manifest line for v1.0.3053 (prod promote; 3036..3053, 43 commits)",
+          "sha": "6973afda"
+        },
+        {
+          "type": "fix",
+          "scope": "prod-audit",
+          "subject": "sync Laria + Overworld PlayerCharacter.gd mirrors to bootstrap",
+          "sha": "70360448"
+        }
+      ]
+    },
     {
       "version": "v1.0.3036",
       "date": "2026-12-02",

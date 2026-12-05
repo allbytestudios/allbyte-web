@@ -1,6 +1,36 @@
 {
-  "generatedAt": "2026-12-05T03:22:43.035Z",
+  "generatedAt": "2026-12-05T15:42:45.917Z",
   "releases": [
+    {
+      "version": "v1.0.3059",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "type": "diag",
+          "scope": "1mlcy",
+          "subject": "bracket post-combat prewarm _roll_stats derivation interval",
+          "sha": "6372906b"
+        },
+        {
+          "type": "diag",
+          "scope": "1mlcy",
+          "subject": "breadcrumb v2 — correlation IDs + owner-ref validity + post-return marker",
+          "sha": "7aa71773"
+        },
+        {
+          "type": "diag",
+          "scope": "1mlcy",
+          "subject": "breadcrumb v3 — apply Rowan 310/311 corrections",
+          "sha": "662536ba"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3059 (1mlcy breadcrumbs v3, diagnostic build)",
+          "sha": "e6332aa8"
+        }
+      ]
+    },
     {
       "version": "v1.0.3058",
       "date": "2026-12-05",

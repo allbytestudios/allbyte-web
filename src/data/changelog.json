@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-05T15:42:45.917Z",
+  "generatedAt": "2026-12-05T17:20:33.394Z",
   "releases": [
+    {
+      "version": "v1.0.3060",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "bugreport",
+          "subject": "auto-report client in web shell (phase-2, cross-device)",
+          "sha": "cb96ca1b"
+        },
+        {
+          "type": "feat",
+          "scope": "bugreport",
+          "subject": "wire App collector endpoint + whole-body 64KB cap + retry",
+          "sha": "655e65ce"
+        },
+        {
+          "type": "feat",
+          "scope": "bugreport",
+          "subject": "add top-level ref field + reliable WEB_VERSION for crash filtering",
+          "sha": "d842887d"
+        },
+        {
+          "type": "fix",
+          "scope": "x2q4o",
+          "subject": "replace enemy-HUD signal gate with bounded polling (combat setup stuck)",
+          "sha": "bfa287fd"
+        },
+        {
+          "type": "merge",
+          "scope": "combat",
+          "subject": "x2q4o enemy-HUD polling fix (Nix, sandbox/nix-x2q4o bfa287fd)",
+          "sha": "bd0f694b"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3060 (bundle: x2q4o fix + auto-report + breadcrumbs)",
+          "sha": "041cdf6e"
+        }
+      ]
+    },
     {
       "version": "v1.0.3059",
       "date": "2026-12-05",

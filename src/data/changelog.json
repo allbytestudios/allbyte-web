@@ -1,6 +1,24 @@
 {
-  "generatedAt": "2026-12-05T02:54:21.969Z",
+  "generatedAt": "2026-12-05T03:22:43.035Z",
   "releases": [
+    {
+      "version": "v1.0.3058",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "type": "diag",
+          "scope": "x2q4o",
+          "subject": "name the enemy_hud_transition gate token + tween-superseded state + recovery budget",
+          "sha": "fc32f813"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3058 (x2q4o enemy_hud gate trace, combined diagnostic build)",
+          "sha": "0060b17e"
+        }
+      ]
+    },
     {
       "version": "v1.0.3057",
       "date": "2026-12-05",

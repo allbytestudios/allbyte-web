@@ -9,6 +9,7 @@
     isAutoReport,
     isTestBrowserUA,
     compatSummary,
+    CRASH_REPORT_CATEGORY,
   } from "../lib/bootReport";
 
   interface Report {
@@ -36,19 +37,21 @@
   // players type in, so the two are counted and listed separately. Reports
   // from our own test browsers are left out entirely; older ones predate the
   // send-side filter in lib/bootReport.ts.
-  let view = $state<"player" | "auto" | "boot" | "compat">("player");
+  let view = $state<"player" | "auto" | "boot" | "compat" | "crash">("player");
   let testBotCount = $derived(reports.filter((r) => isTestBrowserUA(r.meta?.userAgent)).length);
   let real = $derived(reports.filter((r) => !isTestBrowserUA(r.meta?.userAgent)));
   let player = $derived(real.filter((r) => !isAutoReport(r.category)));
   let auto = $derived(real.filter((r) => isAutoReport(r.category)));
   let bootCount = $derived(auto.filter((r) => r.category === BOOT_REPORT_CATEGORY).length);
   let compatCount = $derived(auto.filter((r) => r.category === COMPAT_REPORT_CATEGORY).length);
+  let crashCount = $derived(auto.filter((r) => r.category === CRASH_REPORT_CATEGORY).length);
+  const VIEW_CATEGORY = { boot: BOOT_REPORT_CATEGORY, compat: COMPAT_REPORT_CATEGORY, crash: CRASH_REPORT_CATEGORY };
   let shown = $derived(
     view === "player"
       ? player
       : view === "auto"
         ? auto
-        : auto.filter((r) => r.category === (view === "boot" ? BOOT_REPORT_CATEGORY : COMPAT_REPORT_CATEGORY)),
+        : auto.filter((r) => r.category === VIEW_CATEGORY[view]),
   );
   // Compat reports filed before 2026-11-15 said "N stored file(s) unreadable"
   // even when every line was a successful conversion, so re-read the logs.
@@ -151,6 +154,7 @@
       <span class="views">
         <button class="btn" class:on={view === "player"} onclick={() => (view = "player")}>Player ({player.length})</button>
         <button class="btn" class:on={view === "auto"} onclick={() => (view = "auto")}>Automatic ({auto.length})</button>
+        <button class="btn" class:on={view === "crash"} onclick={() => (view = "crash")}>Crashes ({crashCount})</button>
         <button class="btn" class:on={view === "boot"} onclick={() => (view = "boot")}>Failed loads ({bootCount})</button>
         <button class="btn" class:on={view === "compat"} onclick={() => (view = "compat")}>Old data ({compatCount})</button>
       </span>

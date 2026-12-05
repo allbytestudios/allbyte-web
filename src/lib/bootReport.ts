@@ -26,8 +26,12 @@ export const BOOT_REPORT_CATEGORY = "boot_failure";
 export const COMPAT_REPORT_CATEGORY = "compat";
 export const COMPAT_TAG = "[COMPAT]";
 
+// A crash caught by the game shell's own JS reporter (develop cb96ca1b), beaconed
+// to the same-origin /api/bugreport. The write Lambda maps it onto this category.
+export const CRASH_REPORT_CATEGORY = "crash";
+
 /** Categories filed by the page itself, as opposed to a player. */
-export const AUTO_REPORT_CATEGORIES = new Set([BOOT_REPORT_CATEGORY, COMPAT_REPORT_CATEGORY]);
+export const AUTO_REPORT_CATEGORIES = new Set([BOOT_REPORT_CATEGORY, COMPAT_REPORT_CATEGORY, CRASH_REPORT_CATEGORY]);
 export function isAutoReport(category: string | undefined): boolean {
   return AUTO_REPORT_CATEGORIES.has(category ?? "");
 }

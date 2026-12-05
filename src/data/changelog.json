@@ -1,6 +1,47 @@
 {
-  "generatedAt": "2026-12-05T17:20:33.394Z",
+  "generatedAt": "2026-12-05T19:56:02.544Z",
   "releases": [
+    {
+      "version": "v1.0.3061",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "type": "polish",
+          "scope": "bugreport",
+          "subject": "crash-overlay font -> ModernGoth (match game branding, owner)",
+          "sha": "0354daca"
+        },
+        {
+          "type": "fix",
+          "scope": "bugreport",
+          "subject": "escape ModernGoth quotes in the single-quoted Reload-button string",
+          "sha": "b3144a68"
+        },
+        {
+          "type": "docs",
+          "scope": "1mlcy",
+          "subject": "crash localized from first auto-report capture — diagnosis + fix candidates for Rowan",
+          "sha": "a5f9957e"
+        },
+        {
+          "type": "chore",
+          "subject": "fix+diag(1mlcy): guard prewarm owner-stat-refresh fallback + finer calculateCoreBattleStat",
+          "sha": "e7418dfc"
+        },
+        {
+          "type": "merge",
+          "scope": "combat",
+          "subject": "1mlcy guard — skip redundant post-exit prewarm owner stat-refresh + finer crash breadcrumb",
+          "sha": "5b8bf2cb"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3061 (1mlcy guard + finer crash breadcrumbs + ModernGoth error fon",
+          "sha": "e8ecdb9b"
+        }
+      ]
+    },
     {
       "version": "v1.0.3060",
       "date": "2026-12-05",

@@ -1,6 +1,131 @@
 {
-  "generatedAt": "2026-12-03T22:21:03.285Z",
+  "generatedAt": "2026-12-05T02:54:21.969Z",
   "releases": [
+    {
+      "version": "v1.0.3057",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "type": "deploy",
+          "subject": "amend v1.0.3053 manifest gitSha->70360448 (PlayerCharacter mirror audit fix)",
+          "sha": "9f27c194"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3054 (Back button pointer-only, removed from WASD nav)",
+          "sha": "19a89918"
+        },
+        {
+          "type": "fix",
+          "scope": "menus",
+          "subject": "Back button pointer-only — remove from WASD/keyboard nav (owner 2026-12-03)",
+          "sha": "288cd094"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "subject": "park Back controls and offset Skill Tree feather",
+          "sha": "0b0695f6"
+        },
+        {
+          "type": "docs",
+          "scope": "combat",
+          "subject": "combat-exit freeze sweep + hypotheses for Rowan (poison-pack teardown stall)",
+          "sha": "2b63ccc1"
+        },
+        {
+          "type": "chore",
+          "subject": "post-redeploy: WEB_VERSION ->1.0.3055 (Rowan Back-removal + SkillTree feather offset, all 4 zones)",
+          "sha": "0711586b"
+        },
+        {
+          "type": "docs",
+          "subject": "review combat exit freeze hypotheses and handoff diagnostics",
+          "sha": "b8709e0e"
+        },
+        {
+          "type": "docs",
+          "subject": "trace poison residue across combat exit cleanup phases",
+          "sha": "311061de"
+        },
+        {
+          "type": "docs",
+          "scope": "combat",
+          "subject": "reaction/delayed-action async review for Rowan (counter + charged poison cloud)",
+          "sha": "e8031c53"
+        },
+        {
+          "type": "docs",
+          "scope": "combat",
+          "subject": "reaction/delayed-action async review for Rowan (counter + charged poison cloud)",
+          "sha": "4c54e9e5"
+        },
+        {
+          "type": "docs",
+          "subject": "review charged cloud ownership and counter timing hypotheses",
+          "sha": "d3a514fb"
+        },
+        {
+          "type": "merge",
+          "subject": "Rowan's combat-exit-freeze + reaction-async reviews into develop",
+          "sha": "96273b63"
+        },
+        {
+          "type": "docs",
+          "scope": "combat",
+          "subject": "start-here work order for Rowan — exit-freeze instrumentation + repro matrix",
+          "sha": "2442f443"
+        },
+        {
+          "type": "feat",
+          "scope": "combat",
+          "subject": "trace exit receipts and delayed cloud ownership",
+          "sha": "9f8b071b"
+        },
+        {
+          "type": "test",
+          "scope": "combat",
+          "subject": "stage natural cloud and charge cancellation controls",
+          "sha": "3dd24b5c"
+        },
+        {
+          "type": "chore",
+          "scope": "combat",
+          "subject": "complete action and charge identity in trace records",
+          "sha": "e9db0103"
+        },
+        {
+          "type": "fix",
+          "scope": "combat",
+          "subject": "make teardown diagnostics accept freed references",
+          "sha": "78d4c9b2"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3056 (CombatTrace instrumentation build, 9f8b071b)",
+          "sha": "69ff7b9f"
+        },
+        {
+          "type": "merge",
+          "scope": "combat",
+          "subject": "Rowan diagnostic safety fix 78d4c9b2 + field supplement e9db0103",
+          "sha": "9ed419e5"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3057 (corrected CombatTrace build, merge 9ed419e5)",
+          "sha": "c7ab6edb"
+        },
+        {
+          "type": "docs",
+          "scope": "qa",
+          "subject": "capture combat-setup-stuck console evidence (ChroniclesOfNesis-x2q4o)",
+          "sha": "0d8d3dae"
+        }
+      ]
+    },
     {
       "version": "v1.0.3053",
       "date": "2026-12-03",

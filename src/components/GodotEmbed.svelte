@@ -2499,6 +2499,11 @@
     }
   });
 
+  // The loader is gone and the game is on screen: the boot finished.
+  $effect(() => {
+    if (allowed && !loading) finishBootLedger();
+  });
+
   // Kick the studio intro the moment a normal player load begins.
   $effect(() => {
     if (allowed && loading && !studioTimerStarted && isNormalPlayerLoad()) {
@@ -2913,7 +2918,11 @@
       loadWorker?.postMessage({ type: "scene" }); // worker decides when to reveal
       maybeReveal(); // DOM-loader fallback path
       startKbNudge(scene);
-      finishBootLedger();
+      // Title is interactive, but the trail stays open until the loader actually
+      // goes away (effect below): a reveal that never happens leaves a trail
+      // ending here, which the next load reports (owner's Android 2026-12-06:
+      // studio played, then a spinner forever, no report of any kind).
+      crumb("title_ready_awaiting_reveal", true);
       stopLoadPolling();
       setTimeout(reportCompatFallbacks, 5000);
       return;

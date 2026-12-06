@@ -146,6 +146,12 @@ downloads no longer overlap the compile.
   at the title. That works, but it looks like a reset; why the cache mixed
   versions is not yet investigated.
 
+- **Stuck reveal (Android, 2026-12-06).** The studio intro played, then the card
+  spinner sat forever until a refresh, and nothing was reported, because the
+  trail used to clear at "title interactive". Since `82ae6a5` the trail stays
+  open until the loader actually goes away (crumb `title_ready_awaiting_reveal`).
+  So the next occurrence is reported by the following load. Cause not yet known.
+
 ## Write-ups
 
 - `Desktop/GameDev/APP_TO_ROWAN_IPAD_WASM_COMPILE_2026-12-06.md`: the full

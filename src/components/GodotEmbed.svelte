@@ -315,6 +315,58 @@
     new URLSearchParams(window.location.search).has("manualpanel");
 
   let allowed = $state(false);
+
+  // --- ?lite=1: memory-safe boot (experimental, bead zb4ac) -----------------
+  // iPadOS kills the tab while WebKit compiles the 37MB engine. The bare game
+  // page (no wrapper) survived the compile but lost its index.pck download
+  // halfway, so the device is right at the edge. Lite mode does one heavy
+  // thing at a time and drops the animated loader: download the engine + game
+  // files into the SW cache first (bodies drained, never held in page memory),
+  // THEN mount the iframe, so the engine compiles with no download running and
+  // reads index.pck from cache afterwards. Test link only for now; the boot
+  // ledger reports how far it got.
+  const liteBoot =
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("lite") === "1";
+  let liteReady = $state(!liteBoot);
+  let litePhase = "";
+  async function litePrefetch(url: string) {
+    try {
+      crumb("lite_prefetch_start");
+      const base = new URL(url, window.location.href);
+      const html = await (await fetch(base.href, { cache: "no-store" })).text();
+      // Engine first, then the game data: the order the boot needs them.
+      const files = [...new Set(html.match(/index\.(?:wasm|pck)\?v=[^"'&\s)]+/g) ?? [])].sort(
+        (a, b) => Number(b.startsWith("index.wasm")) - Number(a.startsWith("index.wasm")),
+      );
+      let total = 0;
+      for (const f of files) {
+        const u = new URL(f, base).href;
+        const r = await fetch(u);
+        const reader = r.body?.getReader();
+        while (reader) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.length;
+          litePhase = `Downloading game files… ${Math.round(total / 1e6)} MB`;
+          loadStatus = litePhase;
+          lastProgressAt = Date.now(); // a long download is progress, not a stall
+        }
+        crumb(`lite_got_${f.slice(6, f.indexOf("?"))}`);
+        // The SW writes its cache copy asynchronously; mount only once it has
+        // landed, or the engine re-downloads it during the compile.
+        // No controlling SW (first-ever visit) means nothing will land there.
+        if (navigator.serviceWorker?.controller)
+          for (let i = 0; i < 60 && !(await caches.match(u)); i++) await new Promise((res) => setTimeout(res, 250));
+      }
+      crumb("lite_prefetch_done");
+    } catch {
+      crumb("lite_prefetch_failed"); // boot anyway, the normal way
+    }
+    litePhase = "Starting engine…";
+    loadStatus = litePhase;
+    lastProgressAt = Date.now();
+    liteReady = true;
+  }
   let showGate = $state(false);
   // Returning mobile users skip the download gate, so /play never gets a
   // guaranteed PARENT-page gesture to enter fullscreen (Android rejects a
@@ -1217,6 +1269,7 @@
       allowed = true;
       markStartup("engine_init_start"); // iframe mounts → engine begins fetching
       startBootLedger(EXPECTED_BUILD, bugReportMeta()); // crash trail that survives a killed tab
+      if (liteBoot && gameUrl) void litePrefetch(gameUrl);
       // Game brings its own music — pause the persistent site player.
       window.dispatchEvent(new CustomEvent("music-player:pause"));
       if (!fixture && !hasScenario && isMobileViewport()) showStartTap = true;
@@ -2195,7 +2248,7 @@
     typeof (globalThis as any).OffscreenCanvas !== "undefined" &&
     typeof HTMLCanvasElement !== "undefined" &&
     "transferControlToOffscreen" in HTMLCanvasElement.prototype;
-  const useWorkerLoader = $derived(workerLoaderSupported && isNormalPlayerLoad());
+  const useWorkerLoader = $derived(workerLoaderSupported && isNormalPlayerLoad() && !liteBoot);
   let loadCanvasEl = $state<HTMLCanvasElement | undefined>();
   let loadWorker: Worker | null = null;
   let workerFailed = $state(false);
@@ -2438,6 +2491,12 @@
       const pick = Math.floor(Math.random() * TOTAL_CARDS);
       loadCardIsSprite = HAS_SPRITE_CARD && pick === MANUAL_CARDS.length;
       loadCard = loadCardIsSprite ? 0 : pick;
+      if (liteBoot) {
+        // Lite: no studio animation. Straight to the (DOM) card + progress bar.
+        studioDone = true;
+        enterManual();
+        return;
+      }
       setTimeout(() => (studioFading = true), STUDIO_MS - STUDIO_FADE_MS);
       setTimeout(() => {
         studioDone = true;
@@ -2661,7 +2720,7 @@
     }
 
     if (!iframeEl?.contentWindow) {
-      loadStatus = "Waiting for iframe...";
+      loadStatus = litePhase || "Waiting for iframe...";
       return;
     }
 
@@ -2681,10 +2740,10 @@
       // Crash trail (lib/bootLedger.ts). Stage changes become crumbs; the rest
       // is a snapshot overwritten each tick.
       const assets = assetProvenance();
-      if (/index\.wasm=/.test(assets)) crumb("wasm_arrived");
-      if (/index\.pck=/.test(assets)) crumb("pck_arrived");
-      if (logs.length > 0) crumb("engine_logging");
-      if (scene) crumb(`scene:${scene}`);
+      if (/index\.wasm=/.test(assets)) crumb("wasm_arrived", true);
+      if (/index\.pck=/.test(assets)) crumb("pck_arrived", true);
+      if (logs.length > 0) crumb("engine_logging", true);
+      if (scene) crumb(`scene:${scene}`, true);
       tickBootLedger(
         { loadPct: loadPctFloor, loadStatus, bytesDownloaded, engineLogLines: logs.length,
           lastLog: String(logs[logs.length - 1] ?? "").slice(0, 160), assets },
@@ -3199,7 +3258,7 @@
     <!-- Held back until a tier-gated deep-link knows which build it wants. An
          iframe with no src loads about:blank, which would fire onLoad (and so
          runScenario) against a document that will be replaced. -->
-    {#if gameUrl}
+    {#if gameUrl && liteReady}
       <!-- KEYED so a change RECREATES the frame instead of mutating its src.
            The game computes debug authorization once at boot, so a reused
            document would keep the previous selection's content scope; a fresh

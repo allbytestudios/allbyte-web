@@ -40,6 +40,7 @@ interface Ledger {
 
 let cur: Ledger | null = null;
 let lastStage = "";
+const seen = new Set<string>();
 
 function read(): Ledger | null {
   try {
@@ -93,6 +94,7 @@ export function startBootLedger(version: string, meta: Record<string, unknown>):
     kills,
   };
   lastStage = "";
+  seen.clear();
   crumb("iframe_mount");
   // Tell a kill apart from the player leaving: a crash fires neither of these,
   // so a trail ending in "hidden"/"pagehide" was a closed or backgrounded tab
@@ -107,9 +109,16 @@ export function startBootLedger(version: string, meta: Record<string, unknown>):
 }
 let listening = false;
 
-/** Record a stage change (deduped against the previous stage). */
-export function crumb(stage: string): void {
+/**
+ * Record a stage change (deduped against the previous stage). `once` records a
+ * milestone only the first time, for stages the poller re-reports every tick.
+ */
+export function crumb(stage: string, once = false): void {
   if (!cur || stage === lastStage) return;
+  if (once) {
+    if (seen.has(stage)) return;
+    seen.add(stage);
+  }
   lastStage = stage;
   cur.crumbs.push({ t: Date.now() - cur.startedAt, s: stage.slice(0, 80) });
   if (cur.crumbs.length > MAX_CRUMBS) cur.crumbs.splice(1, 1); // keep the first

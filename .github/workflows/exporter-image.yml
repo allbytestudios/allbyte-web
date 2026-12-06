@@ -12,6 +12,7 @@ on:
       - docker/exporter/**
       - scripts/push-channel.js
       - scripts/obfuscate-godot-export.js
+      - scripts/lib/godot-shim.mjs
       - scripts/smoke_prod.py
       - src/lib/gameVersions.ts
       - .github/workflows/exporter-image.yml

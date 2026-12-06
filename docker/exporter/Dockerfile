@@ -72,6 +72,8 @@ COPY scripts/push-channel.js /opt/exporter/push-channel.js
 # gate) as a SIBLING — must sit next to it at /opt/exporter/ or the import 404s.
 COPY scripts/verify-pck-encryption.js /opt/exporter/verify-pck-encryption.js
 COPY scripts/obfuscate-godot-export.js /opt/scripts/obfuscate-godot-export.js
+# The obfuscator imports its shim generator as ./lib/godot-shim.mjs.
+COPY scripts/lib/godot-shim.mjs /opt/scripts/lib/godot-shim.mjs
 COPY src/lib/gameVersions.ts /opt/src/lib/gameVersions.ts
 
 # --- Post-deploy boot smoke (the "green = actually boots" gate) ----------------

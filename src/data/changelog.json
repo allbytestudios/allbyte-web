@@ -1,6 +1,36 @@
 {
-  "generatedAt": "2026-12-05T19:56:02.544Z",
+  "generatedAt": "2026-12-06T00:02:52.451Z",
   "releases": [
+    {
+      "version": "v1.0.3063",
+      "date": "2026-12-06",
+      "changes": [
+        {
+          "type": "fixture",
+          "scope": "e1",
+          "subject": "promote chain-legal E1 story-spine-complete save (cond 11, MayorsHouse, L1)",
+          "sha": "ce5f8772"
+        },
+        {
+          "type": "fix",
+          "scope": "dwarven",
+          "subject": "DwarvenRuinEntrance shows the ORIGINAL background (owner dislikes the generated)",
+          "sha": "4e0c0a7e"
+        },
+        {
+          "type": "balance",
+          "scope": "enemies",
+          "subject": "Spiter/Speaver dodge rebalance — too hard to hit (owner)",
+          "sha": "86449c8f"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3063 (DwarvenRuinEntrance bg fix + Spiter/Speaver dodge rebalance)",
+          "sha": "4fab8fc8"
+        }
+      ]
+    },
     {
       "version": "v1.0.3061",
       "date": "2026-12-05",

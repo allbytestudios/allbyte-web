@@ -1,6 +1,58 @@
 {
-  "generatedAt": "2026-12-06T00:02:52.451Z",
+  "generatedAt": "2026-12-06T16:20:33.298Z",
   "releases": [
+    {
+      "version": "v1.0.3064",
+      "date": "2026-12-06",
+      "changes": [
+        {
+          "type": "overworld",
+          "subject": "move Hill Troll to (606,64) + make it visible (owner edit)",
+          "sha": "144d2824"
+        },
+        {
+          "type": "chore",
+          "subject": "1mlcy-root diagnostic + DwarvenRuin8 missing-background fix",
+          "sha": "3dd9503a"
+        },
+        {
+          "type": "chore",
+          "subject": "overworld mirror: sync Item.gd to 1mlcy-root diagnostic canonical",
+          "sha": "a4da2223"
+        },
+        {
+          "type": "chore",
+          "subject": "Hide status bubbles while scripted events control the player",
+          "sha": "e782895a"
+        },
+        {
+          "type": "chore",
+          "subject": "skill-tree: remove Episode-2 purchase lock on Elias (expertise gating only)",
+          "sha": "0e3c3a5a"
+        },
+        {
+          "type": "overworld",
+          "subject": "troll move as minimal G3-format edit (revert editor G4 re-save) + bake-tool G4-hardening",
+          "sha": "32942086"
+        },
+        {
+          "type": "dwarvenruin",
+          "subject": "fix DR10->DR9 and DR13->DR14 entry spawns outside walkable",
+          "sha": "8e3a40c4"
+        },
+        {
+          "type": "credits",
+          "subject": "between-episodes framing (drop \"demo\" wording)",
+          "sha": "5c6af2e3"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3064",
+          "sha": "b85b7f69"
+        }
+      ]
+    },
     {
       "version": "v1.0.3063",
       "date": "2026-12-06",

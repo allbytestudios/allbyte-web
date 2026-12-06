@@ -3398,15 +3398,17 @@
        Overlays the game; the game keeps routing to Title underneath, so
        dismissing this drops them exactly where they would have been. -->
   {#if creditsSignupOpen}
-    <div class="credits-signup" role="dialog" aria-modal="false" aria-label="Get notified about Episode 2">
+    <div class="credits-signup" role="dialog" aria-modal="false" aria-label="Get notified about major updates">
       <div class="credits-signup-card">
         <button class="credits-signup-close" onclick={() => (creditsSignupOpen = false)}
                 aria-label="Dismiss">×</button>
+        <!-- Between-episodes framing (owner, 2026-12-06): the credits land at
+             irregular stopping points, not the end of a fixed "Episode 1". -->
         <EmailSignup
           source="ep1_credits"
           variant="overlay"
-          heading="That was Episode 1"
-          blurb="Episode 2 is being built now. Leave your email and I will write once, on the day it is playable."
+          heading="The Chronicles of Nesis is actively in development"
+          blurb="I am continuing to release updates. Leave your email and I will tell you when major additions to the game are released."
           cta="Tell me"
           ondone={() => setTimeout(() => (creditsSignupOpen = false), 2200)}
         />

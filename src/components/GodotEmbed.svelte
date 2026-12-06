@@ -38,6 +38,7 @@
     summarizeCompat,
     compatSummary,
   } from "../lib/bootReport";
+  import { startBootLedger, crumb, tickBootLedger, finishBootLedger } from "../lib/bootLedger";
   import BugReportOverlay from "./BugReportOverlay.svelte";
   // Inline (blob) worker — NOT `?worker` (that loads from an /_astro/*.js URL,
   // which fails under cross-origin isolation because those chunks carry no COEP
@@ -67,6 +68,7 @@
   async function hardResetAndReload(reason: string) {
     if (recoveryTriggered) return;
     recoveryTriggered = true;
+    crumb("self_heal_reload"); // so the next load's trail report reads as a heal, not a kill
     // Report before healing. The second stall in a session (the heal already
     // ran) is the one that matters: clearing caches didn't fix it, so it's a
     // real boot failure on this browser, not stale assets.
@@ -1214,6 +1216,7 @@
       applyDebugAuthorization();
       allowed = true;
       markStartup("engine_init_start"); // iframe mounts → engine begins fetching
+      startBootLedger(EXPECTED_BUILD, bugReportMeta()); // crash trail that survives a killed tab
       // Game brings its own music — pause the persistent site player.
       window.dispatchEvent(new CustomEvent("music-player:pause"));
       if (!fixture && !hasScenario && isMobileViewport()) showStartTap = true;
@@ -2675,6 +2678,19 @@
       // Catch a mismatched-cached-pair crash (never boots) — self-heal.
       scanForEngineCrash(logs);
 
+      // Crash trail (lib/bootLedger.ts). Stage changes become crumbs; the rest
+      // is a snapshot overwritten each tick.
+      const assets = assetProvenance();
+      if (/index\.wasm=/.test(assets)) crumb("wasm_arrived");
+      if (/index\.pck=/.test(assets)) crumb("pck_arrived");
+      if (logs.length > 0) crumb("engine_logging");
+      if (scene) crumb(`scene:${scene}`);
+      tickBootLedger(
+        { loadPct: loadPctFloor, loadStatus, bytesDownloaded, engineLogLines: logs.length,
+          lastLog: String(logs[logs.length - 1] ?? "").slice(0, 160), assets },
+        logs,
+      );
+
       // Sum bytes for resources fetched inside the iframe under /godot/*.
       // transferSize is what crossed the wire (0 for memory-cache hits and
       // for SW cache hits, so on warm cache the progress bar effectively
@@ -2822,6 +2838,7 @@
       loadWorker?.postMessage({ type: "scene" }); // worker decides when to reveal
       maybeReveal(); // DOM-loader fallback path
       startKbNudge(scene);
+      finishBootLedger();
       stopLoadPolling();
       setTimeout(reportCompatFallbacks, 5000);
       return;

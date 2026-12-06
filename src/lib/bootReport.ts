@@ -167,7 +167,10 @@ export function sendBootReport(
   if (isTestBrowserUA(navigator.userAgent) || navigator.webdriver) return;
   if (sentThisPage.has(reason)) return;
   sentThisPage.add(reason);
-  try {
+  // A killed load files at most once per load (bootLedger), and iOS reloads a
+  // crashed tab in the SAME tab session, so the cap would silence the device
+  // after its third crash — exactly what happened on the owner's iPad.
+  if (reason !== "killed_previous_load") try {
     const n = Number(sessionStorage.getItem(SESSION_KEY) || "0");
     if (n >= SESSION_CAP) return;
     sessionStorage.setItem(SESSION_KEY, String(n + 1));

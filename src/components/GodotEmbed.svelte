@@ -38,7 +38,7 @@
     summarizeCompat,
     compatSummary,
   } from "../lib/bootReport";
-  import { startBootLedger, crumb, tickBootLedger, finishBootLedger } from "../lib/bootLedger";
+  import { startBootLedger, crumb, tickBootLedger, finishBootLedger, previousLoadDied } from "../lib/bootLedger";
   import BugReportOverlay from "./BugReportOverlay.svelte";
   // Inline (blob) worker — NOT `?worker` (that loads from an /_astro/*.js URL,
   // which fails under cross-origin isolation because those chunks carry no COEP
@@ -325,13 +325,29 @@
   // THEN mount the iframe, so the engine compiles with no download running and
   // reads index.pck from cache afterwards. Test link only for now; the boot
   // ledger reports how far it got.
-  const liteBoot =
-    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("lite") === "1";
+  //
+  // Owner, 2026-12-06 (after it worked on the iPad and felt faster): lite is
+  // the default on iPhone/iPad, and for anyone whose previous load died
+  // mid-boot. Everyone else keeps the normal path. ?lite=1 / ?lite=0 force it.
+  function liteReason(): string {
+    if (typeof window === "undefined") return "";
+    const q = new URLSearchParams(window.location.search).get("lite");
+    if (q === "1") return "forced";
+    if (q === "0") return "";
+    // iPadOS reports a Mac UA by default; the touch points give it away.
+    const ios =
+      /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios) return "ios";
+    return previousLoadDied() ? "after_crash" : "";
+  }
+  const liteWhy = liteReason();
+  const liteBoot = liteWhy !== "";
   let liteReady = $state(!liteBoot);
   let litePhase = "";
   async function litePrefetch(url: string) {
     try {
-      crumb("lite_prefetch_start");
+      crumb(`lite_prefetch_start:${liteWhy}`);
       const base = new URL(url, window.location.href);
       const html = await (await fetch(base.href, { cache: "no-store" })).text();
       // Engine first, then the game data: the order the boot needs them.

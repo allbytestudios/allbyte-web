@@ -60,6 +60,19 @@ function write() {
 }
 
 /**
+ * True when the last /play/ load on this device died mid-boot: an unfinished,
+ * recent trail that doesn't end in the player leaving or our own self-heal.
+ * Read BEFORE startBootLedger replaces the trail. /play/ uses it to fall back
+ * to the memory-safe lite boot after a crash.
+ */
+export function previousLoadDied(): boolean {
+  const prev = read();
+  if (!prev || Date.now() - prev.startedAt >= STALE_MS) return false;
+  const last = prev.crumbs[prev.crumbs.length - 1]?.s ?? "";
+  return !["pagehide", "hidden", "self_heal_reload"].includes(last);
+}
+
+/**
  * Begin a load. Files the previous load's trail first if it never finished.
  * Call when the game iframe is about to mount.
  */

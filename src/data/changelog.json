@@ -1,6 +1,155 @@
 {
-  "generatedAt": "2026-12-06T16:20:33.298Z",
+  "generatedAt": "2026-12-07T00:08:02.055Z",
   "releases": [
+    {
+      "version": "v1.0.3070",
+      "date": "2026-12-07",
+      "changes": [
+        {
+          "type": "dwarvenruin16",
+          "subject": "fix event21 Falmri exact-overlap soft-lock + rename Eidurn->Eidrune",
+          "sha": "993b215f"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-eidrune: Eidurn->Eidrune rename + DwarvenRuin16 event21 movement fix",
+          "sha": "543ce09b"
+        },
+        {
+          "type": "test",
+          "scope": "eidrune",
+          "subject": "fix event21 harness (condition60 default + race-free assertion)",
+          "sha": "5b2fc88b"
+        },
+        {
+          "type": "feat",
+          "scope": "combat",
+          "subject": "replace Web relic with Frost and tunable ice impact",
+          "sha": "c703467b"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "record Frost review export 1.0.3066 and ice icon import",
+          "sha": "90fa5811"
+        },
+        {
+          "type": "dwarvenruin12",
+          "subject": "owner moves furnace triggers to align with furnace art",
+          "sha": "0ff3e598"
+        },
+        {
+          "type": "feat",
+          "scope": "frost",
+          "subject": "blend Arcane into Weighty across expertise tiers",
+          "sha": "7f1350fe"
+        },
+        {
+          "type": "dwarvenruin",
+          "subject": "swap furnace keys (lever25->room12, gear26->room7) + rename pipe item",
+          "sha": "66383546"
+        },
+        {
+          "type": "test",
+          "scope": "dwarven-ruin",
+          "subject": "update furnace regression tests for key swap (ChroniclesOfNesis-m4fum.53)",
+          "sha": "51288ee6"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "record Frost expertise review build 1.0.3067",
+          "sha": "3fec37c3"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge furnace key-swap (m4fum.53) + regression tests",
+          "sha": "f6753d89"
+        },
+        {
+          "type": "fix",
+          "scope": "frost",
+          "subject": "group expertise visuals into three stages",
+          "sha": "8190230d"
+        },
+        {
+          "type": "chore",
+          "subject": "eidrune stone: NPC-style interaction (omnidirectional cone) + event21 run-closer + face",
+          "sha": "6b58d5e4"
+        },
+        {
+          "type": "fix",
+          "scope": "frost",
+          "subject": "cast centered areas with friendly fire and per-cell ice",
+          "sha": "cc0e0c9d"
+        },
+        {
+          "type": "feat",
+          "scope": "spawn",
+          "subject": "editor-placed entry_<PrevScene> marker convention (ChroniclesOfNesis-4r2hb)",
+          "sha": "4e5c9cff"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge spawn-marker system: entry_<Scene> nodes + DR9 pilot (ChroniclesOfNesis-4r2hb)",
+          "sha": "43611bda"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3069 (spawn-marker system + DR9 pilot)",
+          "sha": "b97976df"
+        },
+        {
+          "type": "fix",
+          "scope": "combat",
+          "subject": "clear Restrained before it leaks into overworld party state (ChroniclesOfNesis-t2xn0)",
+          "sha": "397db41b"
+        },
+        {
+          "type": "Equipment",
+          "subject": "split EQUIPPED vs AVAILABLE quantities, allow 2 members to wear 2 copies",
+          "sha": "7a8059d2"
+        },
+        {
+          "type": "chore",
+          "subject": "ChroniclesOfNesis-xisht: recolor Speaver green->purple via shader",
+          "sha": "25df9cc6"
+        },
+        {
+          "type": "fix",
+          "scope": "saveload",
+          "subject": "reliable WASD hover + confirm SFX on Export/Import (ChroniclesOfNesis-ggp2e)",
+          "sha": "981b41d6"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-equipsplit",
+          "sha": "40e95a81"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-restrained",
+          "sha": "1cfecd21"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-speaver-purple",
+          "sha": "75ab6958"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-saveload-sfx",
+          "sha": "b4c3e3ca"
+        },
+        {
+          "type": "chore",
+          "scope": "web",
+          "subject": "bump WEB_VERSION to 1.0.3070 (equipment split + Restrained-clear + Speaver-purple + saveload hover/SFX)",
+          "sha": "3ba0ba56"
+        }
+      ]
+    },
     {
       "version": "v1.0.3064",
       "date": "2026-12-06",

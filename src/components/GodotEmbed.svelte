@@ -174,6 +174,59 @@
     return !!id && SELF_VERSIONED.has(id);
   }
 
+  // A deploy never reloads a running game; players get the new build on their
+  // next load (owner, 2026-12-06). The game shell has its own auto-reload (a
+  // dev convenience in web_shell/index.html) that polls current_version.txt and
+  // reloads on EVERY deploy, mid-battle included. It honours this localStorage
+  // opt-out, and the iframe shares our origin, so switch it off before the
+  // iframe exists. Dev hosts keep it.
+  function disableShellAutoReload() {
+    if (isDevHost()) return;
+    try {
+      localStorage.setItem("auto_reload_disabled", "true");
+    } catch {
+      /* storage blocked — the shell's poller stays on */
+    }
+  }
+
+  // The deliberate exception: `npm run force-reload` sets forceReload on the
+  // live channel entry (for a build that breaks the game). Poll channels.json
+  // and reload a game running an older version. One try per version per tab.
+  const FORCE_POLL_MS = 60_000;
+  let forceWatchStarted = false;
+  function watchForcedReload(loadedVersion: unknown) {
+    if (forceWatchStarted || isDevHost() || isNonDefaultBuild()) return;
+    const norm = (v: unknown) => String(v ?? "").replace(/^v/, "").split("-")[0];
+    const loaded = norm(loadedVersion);
+    if (!loaded) return;
+    forceWatchStarted = true;
+    let timer: ReturnType<typeof setInterval>;
+    const stop = () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+    const check = async () => {
+      if (!iframeEl?.isConnected) return stop(); // navigated away from /play/
+      try {
+        const r = await fetch("/godot/channels.json", { cache: "no-store" });
+        const live = (await r.json())?.alpha;
+        const v = norm(live?.version);
+        if (live?.forceReload !== true || !v || v === loaded) return;
+        if (sessionStorage.getItem("ab_forced_reload") === v) return;
+        sessionStorage.setItem("ab_forced_reload", v);
+        console.warn(`[force-reload] live build ${v} is forced; running ${loaded} — reloading`);
+        location.reload();
+      } catch {
+        /* offline or a bad response — try again next tick */
+      }
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    timer = setInterval(check, FORCE_POLL_MS);
+    document.addEventListener("visibilitychange", onVisible);
+  }
+
   // Case 1 — boots but STALE: the loaded build's version != what this webapp
   // expects, so the SW served an old (but self-consistent) cached build.
   // Cloud-exported builds stamp themselves "<version>-<commit>" while
@@ -1282,6 +1335,7 @@
       // ONCE at boot, so an ordinary-production boot has to have revoked it by
       // now or it silently inherits Episode Two scope from an earlier session.
       applyDebugAuthorization();
+      disableShellAutoReload();
       allowed = true;
       markStartup("engine_init_start"); // iframe mounts → engine begins fetching
       startBootLedger(EXPECTED_BUILD, bugReportMeta()); // crash trail that survives a killed tab
@@ -2904,6 +2958,7 @@
         bumpPct(HOLD_PCT); // engine up, scene exists — hold here until interactive
         // Verify the SW served the CURRENT build, not a stale cached one.
         checkBuildFreshness((iframeEl?.contentWindow as any)?.gameState?.version);
+        watchForcedReload((iframeEl?.contentWindow as any)?.gameState?.version);
       }
       const titleInteractive =
         titleReadySignal || Date.now() - sceneFirstSeenAt >= TITLE_READY_FALLBACK_MS;

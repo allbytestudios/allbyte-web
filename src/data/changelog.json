@@ -1,6 +1,57 @@
 {
-  "generatedAt": "2026-12-09T15:40:28.983Z",
+  "generatedAt": "2026-12-09T19:31:12.713Z",
   "releases": [
+    {
+      "version": "v1.0.3105",
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "type": "chore",
+          "subject": "deploy-manifest: v1.0.3101 prod promote (prevVersion v1.0.3095)",
+          "sha": "0bca74ee"
+        },
+        {
+          "type": "chore",
+          "subject": "Events with a down party member: run without a down Elias (Falmri carries the scene), block fights until healed, Spiting nest line",
+          "sha": "d78bff26"
+        },
+        {
+          "type": "chore",
+          "subject": "Down party members: Eidrune intro waits for Falmri (stone unexplained until then), Spiting outro runs with the survivor, first fire cave starts at full health beside a new Eidrune Stone",
+          "sha": "ee6414d2"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3102 (deploy)",
+          "sha": "19f24529"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "9cb536c8"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat: a chest dropped on a defeated enemy's cell is walkable again (dead-unit cells holding a drop are landable)",
+          "sha": "397a9ea6"
+        },
+        {
+          "type": "chore",
+          "subject": "DwarvenRuin5: owner-corrected combat grids",
+          "sha": "744f194c"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "8a84cd13"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "5cce4fe8"
+        }
+      ]
+    },
     {
       "version": "v1.0.3101",
       "date": "2026-12-09",

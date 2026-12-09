@@ -1,6 +1,27 @@
 {
-  "generatedAt": "2026-12-09T19:31:12.713Z",
+  "generatedAt": "2026-12-09T20:27:54.224Z",
   "releases": [
+    {
+      "version": "v1.0.3106",
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "type": "chore",
+          "subject": "deploy-manifest: v1.0.3105 prod promote (prevVersion v1.0.3101)",
+          "sha": "5c92b609"
+        },
+        {
+          "type": "chore",
+          "subject": "Overworld pack: ship EidruneStone's textures and shader with the shared scene so its exported copy isn't missing art (App flag on v1.0.3105)",
+          "sha": "bf4e47c0"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "b2abd2dd"
+        }
+      ]
+    },
     {
       "version": "v1.0.3105",
       "date": "2026-12-09",

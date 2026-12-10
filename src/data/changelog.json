@@ -1,6 +1,62 @@
 {
-  "generatedAt": "2026-12-09T20:27:54.224Z",
+  "generatedAt": "2026-12-10T00:38:00.836Z",
   "releases": [
+    {
+      "version": "v1.0.3110",
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "type": "chore",
+          "subject": "deploy-manifest: v1.0.3106 prod promote (prevVersion v1.0.3105)",
+          "sha": "fb8b12e5"
+        },
+        {
+          "type": "chore",
+          "subject": "Down members at scene entry: executeEvent decides (no blanket dead-member line + soft-lock) (ChroniclesOfNesis-ziq7c); Spiting outro fires after the live combat win via on_combat_won_returned (ChroniclesOfNesis-rqcrx)",
+          "sha": "c2a91ab8"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "6f8d82bd"
+        },
+        {
+          "type": "chore",
+          "subject": "Event scene jumps into a not-yet-mounted zone pack (Spiting outro -> FireDragonCave01) are no longer skipped; ChangeScene mounts the pack (ChroniclesOfNesis-rqcrx)",
+          "sha": "c1820b2c"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "997bc2ba"
+        },
+        {
+          "type": "chore",
+          "subject": "Dialogue triggers (e.g. DR12 furnace grate) speak as the current leader, not hard-coded Elias, so they work with Elias down",
+          "sha": "4da9dbc2"
+        },
+        {
+          "type": "chore",
+          "subject": "Overworld mirror of DialogueTrigger (leader speaks)",
+          "sha": "3061b913"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "3051dc5d"
+        },
+        {
+          "type": "chore",
+          "subject": "Prod end frontier: credits roll after the Spiting fight + fall (FireDragonCave01) instead of on entering the Spiting nest (owner 2026-12-09)",
+          "sha": "a26d0d6d"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "2d2f9343"
+        }
+      ]
+    },
     {
       "version": "v1.0.3106",
       "date": "2026-12-09",

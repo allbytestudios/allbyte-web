@@ -1,6 +1,67 @@
 {
-  "generatedAt": "2026-12-10T00:38:00.836Z",
+  "generatedAt": "2026-12-10T03:03:03.160Z",
   "releases": [
+    {
+      "version": "v1.0.3113",
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "type": "chore",
+          "subject": "deploy-manifest: v1.0.3110 prod promote (prevVersion v1.0.3106)",
+          "sha": "e1a9655d"
+        },
+        {
+          "type": "chore",
+          "subject": "Dwarfsteel Edge: +8 physical attack, +5 physical hit (had no stats); DR7 Edge furnace trigger moved onto the right furnace's grate (was on empty floor below it) (owner 2026-12-10)",
+          "sha": "47ba28b7"
+        },
+        {
+          "type": "chore",
+          "subject": "Overworld fights only pull in on-screen enemies (plus the one you touched); the Hill Troll no longer joins every overworld battle (owner 2026-12-10)",
+          "sha": "ec2d8869"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "26293d59"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "2ff489e2"
+        },
+        {
+          "type": "chore",
+          "subject": "Hill Troll: 600 kill XP (was 30); once defeated it never respawns (condition 70 HillTrollDefeated) (owner 2026-12-10)",
+          "sha": "c7999e52"
+        },
+        {
+          "type": "chore",
+          "subject": "Overworld combat join: log each enemy's on-screen check (Quinn saw a nearby slime not join)",
+          "sha": "e131dc61"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat AI: sealed enemies advance + break Earth Wall instead of idling",
+          "sha": "24da41da"
+        },
+        {
+          "type": "chore",
+          "subject": "Merge sandbox/nix-aiblock: sealed enemies advance and break Earth Wall (owner 2026-12-10)",
+          "sha": "51101c6b"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy AI: any enemy with no attackable unit this turn breaks an Earth Wall in reach (was: only when fully sealed); units still always come first (owner 2026-12-10)",
+          "sha": "abbf7879"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (deploy)",
+          "sha": "341cbf22"
+        }
+      ]
+    },
     {
       "version": "v1.0.3110",
       "date": "2026-12-09",

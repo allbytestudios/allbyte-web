@@ -28,7 +28,7 @@
     hasDebugCookie,
   } from "../lib/gameVersions";
   import { ensureBetaCookies, isBetaPath, stopBetaRefresh } from "../lib/betaGate";
-  import { submitBugReport, type BugReportContext } from "../lib/bugReport";
+  import { submitBugReport, type BugReportContact, type BugReportContext } from "../lib/bugReport";
   import {
     sendBootReport,
     consoleTail,
@@ -1026,11 +1026,11 @@
       /* iframe navigated away before the ack — nothing to do */
     }
   }
-  async function brSubmit(payload: { text: string; category: string }) {
+  async function brSubmit(payload: { text: string; category: string; contact?: BugReportContact }) {
     brStatus = "sending";
     brError = null;
     const r = await submitBugReport(
-      { text: payload.text, category: payload.category, context: brCtx ?? undefined },
+      { text: payload.text, category: payload.category, context: brCtx ?? undefined, contact: payload.contact },
       bugReportMeta(),
     );
     ackGame(r);
@@ -3610,6 +3610,14 @@
     .br-row select { width: auto; flex: 1; }
     .br-ctx { font-size: 0.74rem; color: rgba(231, 236, 245, 0.5); margin: 0.55rem 0 0; }
     .br-ctx b { color: #a7f3d0; }
+    .br-check { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.85rem; color: rgba(231, 236, 245, 0.85); cursor: pointer; line-height: 1.35; }
+    .br-check input { width: 1.1rem; height: 1.1rem; margin: 0.08rem 0 0; flex-shrink: 0; accent-color: #a7f3d0; }
+    .br-modal input.br-email {
+      width: 100%; font-size: 16px; font-family: inherit; color: #e7ecf5; margin-top: 0.45rem;
+      background: #0a0e17; border: 1px solid rgba(167, 243, 208, 0.25);
+      border-radius: 6px; padding: 0.55rem 0.6rem; box-sizing: border-box;
+    }
+    .br-modal input.br-email:focus { outline: none; border-color: #a7f3d0; }
     .br-err { font-size: 0.82rem; color: #fca5a5; margin: 0.55rem 0 0; }
     .br-ok { font-size: 1rem; color: #a7f3d0; text-align: center; padding: 1.2rem 0; margin: 0; }
     .br-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.9rem; }

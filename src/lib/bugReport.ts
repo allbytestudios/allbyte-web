@@ -26,10 +26,22 @@ export interface BugReportContext {
   [key: string]: unknown;
 }
 
+/**
+ * Opt-in "you may email me about this report". Absent = anonymous, no contact.
+ * Logged-in reporters send `{ok:true}` and the backend uses the JWT's account
+ * email; anonymous reporters supply `email`. The backend stores it in a separate
+ * contacts table, never on the report record.
+ */
+export interface BugReportContact {
+  ok: true;
+  email?: string;
+}
+
 export interface BugReportInput {
   text: string;
   category?: string;
   context?: BugReportContext;
+  contact?: BugReportContact;
 }
 
 export interface BugReportResult {
@@ -76,6 +88,10 @@ export async function submitBugReport(
     // undefined is dropped by JSON.stringify — no snapshot key when absent.
     saveSnapshot: ctx.saveSnapshot,
     meta,
+    // top-level, NOT in meta: the backend splits it off into the contacts table
+    contact: input.contact?.ok
+      ? { ok: true, ...(input.contact.email ? { email: input.contact.email.trim().slice(0, 200) } : {}) }
+      : undefined,
   });
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };

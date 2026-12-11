@@ -25,6 +25,8 @@
     snapshotUrl?: string;
     userId?: string;
     email?: string;
+    contactOk?: boolean;
+    contactEmail?: string;
     tier?: string;
   }
 
@@ -105,6 +107,9 @@
   }
 
   function who(r: Report): string {
+    // contactEmail = the reporter opted in to being emailed about this report.
+    if (r.contactEmail) return `✉ OK to contact: ${r.contactEmail}${r.tier ? ` · ${r.tier}` : ""}`;
+    // legacy rows (pre-2026-12-11) carried the account email on the report itself
     if (r.email) return `${r.email}${r.tier ? ` · ${r.tier}` : ""}`;
     if (r.userId) return `user ${r.userId.slice(0, 8)}`;
     return "anonymous";

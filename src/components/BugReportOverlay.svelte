@@ -4,13 +4,13 @@
   // WebGL canvas can't do. Opened by the game's `allbyte:bug_report_open` message;
   // the game supplies context (scene, saveSnapshot, recentLogs), the user types
   // here, and GodotEmbed submits via the existing bugReport.ts path.
-  import type { BugReportContext } from "../lib/bugReport";
+  import type { BugReportContact, BugReportContext } from "../lib/bugReport";
 
   interface Props {
     context: BugReportContext | null;
     status: "idle" | "sending" | "sent" | "error";
     error?: string | null;
-    onSend: (payload: { text: string; category: string }) => void;
+    onSend: (payload: { text: string; category: string; contact?: BugReportContact }) => void;
     onCancel: () => void;
   }
   let { context, status, error = null, onSend, onCancel }: Props = $props();
@@ -19,6 +19,22 @@
   let text = $state("");
   let category = $state("other");
   let ta = $state<HTMLTextAreaElement | null>(null);
+
+  // Opt-in contact. Unchecked by default: a report is anonymous unless the player
+  // explicitly says we may write back. Logged-in players consent to their Patreon
+  // account email (attached server-side from the JWT — never shown or sent from
+  // here); anonymous players type an address. Stored apart from the report itself.
+  let contactOk = $state(false);
+  let contactEmail = $state("");
+  const loggedIn = (() => {
+    try {
+      return !!localStorage.getItem("allbyte_token");
+    } catch {
+      return false;
+    }
+  })();
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailOk = $derived(!contactOk || loggedIn || EMAIL_RE.test(contactEmail.trim()));
 
   // Focus on open. Desktop raises the caret immediately; on mobile the keyboard
   // needs a real tap on THIS page (the game's tap was inside the iframe, so it
@@ -29,8 +45,13 @@
 
   function send() {
     const t = text.trim();
-    if (!t || status === "sending") return;
-    onSend({ text: t, category });
+    if (!t || status === "sending" || !emailOk) return;
+    const contact: BugReportContact | undefined = contactOk
+      ? loggedIn
+        ? { ok: true }
+        : { ok: true, email: contactEmail.trim().slice(0, 200) }
+      : undefined;
+    onSend({ text: t, category, contact });
   }
 </script>
 
@@ -68,13 +89,35 @@
         </p>
       {/if}
 
+      <label class="br-check">
+        <input type="checkbox" bind:checked={contactOk} disabled={status === "sending"} />
+        <span>It’s OK to email me about this report (e.g. to say it’s fixed)</span>
+      </label>
+      {#if contactOk}
+        {#if loggedIn}
+          <p class="br-ctx">I’ll use the email on your Patreon account. It’s used only to reply about this report.</p>
+        {:else}
+          <input
+            class="br-email"
+            type="email"
+            autocomplete="email"
+            maxlength="200"
+            placeholder="you@example.com"
+            aria-label="Your email"
+            bind:value={contactEmail}
+            disabled={status === "sending"}
+          />
+          <p class="br-ctx">Used only to reply about this report, never for marketing.</p>
+        {/if}
+      {/if}
+
       {#if status === "error"}
         <p class="br-err">Couldn’t send{error ? `: ${error}` : ""}. Please try again.</p>
       {/if}
 
       <div class="br-actions">
         <button class="br-btn ghost" onclick={onCancel} disabled={status === "sending"}>Cancel</button>
-        <button class="br-btn primary" onclick={send} disabled={!text.trim() || status === "sending"}>
+        <button class="br-btn primary" onclick={send} disabled={!text.trim() || !emailOk || status === "sending"}>
           {status === "sending" ? "Sending…" : "Submit"}
         </button>
       </div>

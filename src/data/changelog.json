@@ -1,6 +1,1554 @@
 {
-  "generatedAt": "2026-12-11T10:29:34.332Z",
+  "generatedAt": "2026-12-15T08:00:06.957Z",
   "releases": [
+    {
+      "version": "v1.0.3178",
+      "date": "2026-12-15",
+      "changes": [
+        {
+          "type": "test",
+          "scope": "forced-move",
+          "subject": "restage in place when the room's own enemy engaged on arrival",
+          "sha": "65b88b41"
+        },
+        {
+          "type": "test",
+          "scope": "forced-move",
+          "subject": "xfail Searing Grasp WASM test pending staging fix (bead)",
+          "sha": "a93b4c2a"
+        },
+        {
+          "type": "chore",
+          "subject": "deploy-manifest: v1.0.3122 prod promote (prevVersion v1.0.3114)",
+          "sha": "041e701c"
+        },
+        {
+          "type": "Portraits",
+          "subject": "lock Judar happy and prepare Arten review",
+          "sha": "6fc38734"
+        },
+        {
+          "type": "Portraits",
+          "subject": "refine Arten happy to full open-mouth laugh",
+          "sha": "12006882"
+        },
+        {
+          "type": "Portraits",
+          "subject": "lock Arten happy and refine Kint with fully closed eyes",
+          "sha": "3471f062"
+        },
+        {
+          "type": "Portraits",
+          "subject": "lock Kint happy and prepare Falmri review",
+          "sha": "9d6cf0bd"
+        },
+        {
+          "type": "Portraits",
+          "subject": "restrain Falmri happy to barely perceptible smile",
+          "sha": "8337a9d9"
+        },
+        {
+          "type": "Portraits",
+          "subject": "complete happy goldens and begin Elias surprised review",
+          "sha": "7eaf75b0"
+        },
+        {
+          "type": "Portraits",
+          "subject": "lock Elias surprised and prepare Eadith review",
+          "sha": "582ee7f0"
+        },
+        {
+          "type": "Portraits",
+          "subject": "lock Eadith surprised and save pause checkpoint",
+          "sha": "ab52cbdc"
+        },
+        {
+          "type": "Art",
+          "subject": "add native sprite audit and retain Elias Down trial results",
+          "sha": "be1dc507"
+        },
+        {
+          "type": "chore",
+          "subject": "Save generator: fabricate game-valid saves headless + validate",
+          "sha": "aaf646c6"
+        },
+        {
+          "type": "savegen",
+          "subject": "deployed-pack filter, hp/mp/xp_to_next, Quinn coverage-set saves",
+          "sha": "5184e9c7"
+        },
+        {
+          "type": "chore",
+          "subject": "Remove unreachable GeneralStore chest; savegen spawn check reads instanced triggers",
+          "sha": "37155219"
+        },
+        {
+          "type": "savegen",
+          "subject": "channel/SluiceGate saves at HIGH water (owner canon 2026-12-02)",
+          "sha": "ee8feb21"
+        },
+        {
+          "type": "savegen",
+          "subject": "generated parties start rested (full HP/MP); SluiceGate spawn off the exit",
+          "sha": "ea62d3d0"
+        },
+        {
+          "type": "savegen",
+          "subject": "DR checkpoint at DwarvenRuinEntrance so event 18 plays on entry; entry-event wording",
+          "sha": "9a7d32ef"
+        },
+        {
+          "type": "savegen",
+          "subject": "Fire Caves coverage saves for vents, Cinder Ram, Searing Grasp",
+          "sha": "949823b3"
+        },
+        {
+          "type": "Waterway2",
+          "subject": "remove hidden Aconite test treasure (treasureId 12) per owner",
+          "sha": "049b1752"
+        },
+        {
+          "type": "chore",
+          "subject": "MIA_KIT_SPEC.md: owner canon Mia sorceress kit (split Firebolt|Icebolt attack, Ignited, tree, Fireball, Ice Wall)",
+          "sha": "c09568ad"
+        },
+        {
+          "type": "MIA_KIT_SPEC",
+          "subject": "central column = Relic Slot -> INT -> AGI -> Range+ (all ranges +1)",
+          "sha": "d6e4809b"
+        },
+        {
+          "type": "chore",
+          "subject": "ChroniclesOfNesis-ktpyf: Mia sorceress kit (MIA_KIT_SPEC.md)",
+          "sha": "38cbd516"
+        },
+        {
+          "type": "savegen",
+          "subject": "fdc23_mia_kit_L7 (Mia L7 w/ Fireball + Ice Wall) for ktpyf verify",
+          "sha": "250ee332"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3123 (local deploy: Mia kit, GeneralStore chest + Waterway2 Aconite removal)",
+          "sha": "26ec3d1d"
+        },
+        {
+          "type": "Mia",
+          "subject": "port G3 sprite sheets (only IdleDown existed -> combat fell back to slime art, QB-216)",
+          "sha": "64053bd9"
+        },
+        {
+          "type": "chore",
+          "subject": "Mia base INT 18(+4) -> 12(+1): owner 2026-12-11 'INT ~14, not over 20 at L7' (QB-215 one-shots were magic_attack 509 from G3-scale INT)",
+          "sha": "84170731"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3124 (local deploy: Mia INT rescale + Mia sprites)",
+          "sha": "30233116"
+        },
+        {
+          "type": "chore",
+          "subject": "Recruit join JP authored via core_BattlerStats join_jp (owner 2026-12-11); Mia join_jp 6 -> worst-case all-INT dump = INT 20 at L7",
+          "sha": "8d95b6a4"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (local deploy: Mia join_jp 6)",
+          "sha": "40320bd3"
+        },
+        {
+          "type": "chore",
+          "subject": "Ignited tick mult 0.25 -> 0.15 (owner target 5-10/tick at Mia join; was 17 at INT20, QB-219)",
+          "sha": "9e653516"
+        },
+        {
+          "type": "chore",
+          "subject": "Arc->Rowan: Mia + Lava Vent animation/VFX asset list",
+          "sha": "e614a590"
+        },
+        {
+          "type": "Balance",
+          "subject": "Cinderback mdef 10->25, Mia AGI/DEX/WIS rescaled to party scale; Rowan brief: animate+shader Ice Wall and Fireball",
+          "sha": "4e5c94b0"
+        },
+        {
+          "type": "Balance",
+          "subject": "fire-cave enemy HP into 40-90 band (Sootskulk 40, Cinderback 60, Pyreheart 85); mdef Sootskulk/Cinderback 15",
+          "sha": "293d29ed"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3126 (fire-cave HP/mdef + Mia rescale + Ignite 0.15 deployed)",
+          "sha": "190e3ae0"
+        },
+        {
+          "type": "chore",
+          "subject": "Defend cleared after combat; fire-cave gear (Snowmelt Salve, Smolder Pendant, Dragonhide Mail) + 9 FDC treasure chests",
+          "sha": "16d0b103"
+        },
+        {
+          "type": "chore",
+          "subject": "Dragonhide Mail pdef 3->6, mdef 10->12 (owner)",
+          "sha": "efafc56f"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Defend clear + fire-cave items/chests deployed)",
+          "sha": "4116fd50"
+        },
+        {
+          "type": "Balance",
+          "subject": "fire-cave enemy offence raised so they threaten (owner)",
+          "sha": "3264e28d"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3128 (fire-cave enemy offence deployed)",
+          "sha": "57825d57"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-223: advance turn when an opportunity attack kills the mover mid-walk; enemy fire attacks use magic_attack (were double-mitigated by pdef then mdef)",
+          "sha": "8cff1a6b"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3129 (QB-223 + enemy fire magic fix deployed)",
+          "sha": "252f2aa9"
+        },
+        {
+          "type": "chore",
+          "subject": "Mia base CON 5->16 (L7 HP ~60% of Elias/Falmri), join_jp stays 6 (owner)",
+          "sha": "7420bd69"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan brief: full artwork list for Mia + Fire Caves (owner)",
+          "sha": "909e8ccb"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava vents: mount + re-seat hazard turns right before the queue starts so vents act in every combat (owner); [Hazards] diagnostics",
+          "sha": "742d92d8"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves: Dragon Chamber moved to ~70% (owner)",
+          "sha": "4a7c21c6"
+        },
+        {
+          "type": "chore",
+          "subject": "Pyreheart matk 42->28; enemy fire damage +/-10% variance (QB-226)",
+          "sha": "ab02eaf2"
+        },
+        {
+          "type": "Art",
+          "subject": "retain Mia casting pilot and deterministic review for owner approval",
+          "sha": "d58b9188"
+        },
+        {
+          "type": "Art",
+          "subject": "add looping Mia casting GIF for owner review",
+          "sha": "d940b19e"
+        },
+        {
+          "type": "Art",
+          "subject": "revise Mia casting to circular gather and forward hurl",
+          "sha": "4de57159"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3130 (dragon rewire, Mia CON 16, vents in all combat, Pyreheart retune, fire variance)",
+          "sha": "485a4fcc"
+        },
+        {
+          "type": "chore",
+          "subject": "Cure range 2 + no hit preview; dodged spells deal half (cantrips/carriers full miss); Frost Relic text; soldier events moved onto the new dragon approach (603->FDC09, 604->FDC10)",
+          "sha": "5fbd4a65"
+        },
+        {
+          "type": "Art",
+          "subject": "add Mia ice casting shader and rendered approval preview",
+          "sha": "b5340a46"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3131 (Cure range 2, spell-dodge half, soldier events moved)",
+          "sha": "a7e6f812"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-229: dodged enemy spells (MP-cost fire skills) land for half — raw magic damage computed on a miss too; dodged spell shows as a softened hit",
+          "sha": "2a55d36f"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Relic in FireDragonCave01 (open floor, entry room) + Memory I vignette (owner); Rowan: relic plinth/glow art",
+          "sha": "997ed3c9"
+        },
+        {
+          "type": "Art",
+          "subject": "hold Mia ice shard still with mist and rising spiral particles",
+          "sha": "e50b73fe"
+        },
+        {
+          "type": "chore",
+          "subject": "Firecaves QA batch: QB-227 casualty sprite scale owned by script; QB-231 escape_objective in combat snapshot; QB-230 overworld vent pop logging; QB-228 hazard turn diagnostics",
+          "sha": "6e6ccbd6"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3132 (Nix firecaves batch, Aether Relic, QB-229, Rowan ice shader)",
+          "sha": "0b92bb8a"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-232: stage dragon-escape party at rescue end positions (resume path mounted party at FDC23 entry)",
+          "sha": "7b41b95f"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (QB-232 deploy)",
+          "sha": "9295bcf9"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-233: move Amaranth chest 42 from FDC24 (Deepgate auto-fires on entry) to FDC21",
+          "sha": "03a6a428"
+        },
+        {
+          "type": "Art",
+          "subject": "point Mia ice crystal right and converge mist into its center",
+          "sha": "4576ab95"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves ending rolls credits after the Deepgate autosave; reload shows To-be-continued; Ep1 subscribe hook gated to ep1 credits",
+          "sha": "2157da25"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Relic: skill renamed Convey -> Aether Swap (owner 2026-12-12)",
+          "sha": "7027c488"
+        },
+        {
+          "type": "Art",
+          "subject": "broaden Mia conjuring mist and shrink it toward the crystal",
+          "sha": "7c38092d"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: item 12 Aether Swap light envelope",
+          "sha": "d8bee697"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Swap: true position swap skill (4 cells, 6 MP, no hit roll) granted by Aether Relic",
+          "sha": "9159e508"
+        },
+        {
+          "type": "Art",
+          "subject": "record approved ice casting and add matching fire conjuring preview",
+          "sha": "06c8e8f0"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3134 (Aether Swap + FC credits + chest move)",
+          "sha": "04b75a7a"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: Aether light also drives the Deepgate departure",
+          "sha": "aa70330e"
+        },
+        {
+          "type": "Art",
+          "subject": "record fire approval and retain initial Ice Wall comparison checkpoint",
+          "sha": "385d2cdb"
+        },
+        {
+          "type": "Art",
+          "subject": "retain layered Ice Wall shader checkpoint for silhouette and fracture revision",
+          "sha": "df2e2d09"
+        },
+        {
+          "type": "Art",
+          "subject": "straighten Ice Wall rim and add irregular branching damage fractures",
+          "sha": "38895d04"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat log: show skill display names in cast lines (was raw id, e.g. aether_swap)",
+          "sha": "ee76fdda"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Relic shows the red relic stone (Action_Relic) with a glow pulse instead of the item bag",
+          "sha": "260144d3"
+        },
+        {
+          "type": "chore",
+          "subject": "Rename Aether Relic -> Aether Swap Relic (items, treasure, vignette key, saves); drop 'The memory fades.' from its vignette; promote Quinn's aether/post-escape saves",
+          "sha": "72b0b80a"
+        },
+        {
+          "type": "Art",
+          "subject": "assemble Ice Wall from mist with face reflections and fine glitter breakup",
+          "sha": "5c6108ba"
+        },
+        {
+          "type": "Art",
+          "subject": "track Ice Wall shader resource identity",
+          "sha": "89126fe7"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Aether Swap Relic rename + relic stone)",
+          "sha": "56ba3f24"
+        },
+        {
+          "type": "FDC02",
+          "subject": "entry_<PrevScene> spawn markers for arrivals from 01/03/04 (owner trial of hand-placed entries)",
+          "sha": "fd704259"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy generator: optional EnemyEntrance2, EnemyEntrance3, ... — each jump-in/spawn row picks a random existing entrance (owner 2026-12-12)",
+          "sha": "292982e0"
+        },
+        {
+          "type": "Combat",
+          "subject": "2x1 non-square footprint facing/orientation, spawn fix, attack-cell animation, fire-only breath, enemy MP economy + Cinderback attack-choice AI",
+          "sha": "ed7c0415"
+        },
+        {
+          "type": "LeaveArea",
+          "subject": "single_shape mode — one authored EntryShape centered on the exit; approach/click zone generated at runtime (owner 2026-12-12, Fire Caves first) + tools/single_shape_exits.py converter",
+          "sha": "ac6f0644"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava vent: combat eruption covers every grid cell within combat_radius (Manhattan, default 2) instead of the 8-cell ring (owner 2026-12-12)",
+          "sha": "c91ab3d9"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3136 (Cinderback 2x1 batch)",
+          "sha": "ae5806fd"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (vent radius + single-shape exits)",
+          "sha": "ab5a8026"
+        },
+        {
+          "type": "chore",
+          "subject": "Fix Game Over black screen (ChroniclesOfNesis-d1f3b): resetForNewGame bumped the transition serial so on_ChangeScene skipped its fade-IN; GameOver now reveals explicitly",
+          "sha": "c5fee4e7"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Ice Wall and preview rapid Ice Shard and Firebolt flight impacts",
+          "sha": "1d801f3a"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC01/FDC02: owner hand-placed entry markers, exits, vent, relic and walk polygon (room 02 trial)",
+          "sha": "fa954778"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Game Over fade fix)",
+          "sha": "877ccb6e"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC02 trial: enemies from the generator (1 prespawned Cinderback + 0-1 Sootskulk jump-in), event 602 uses the generated Cinderback, generated Cinderbacks get the grounded sprite anchor; exits converte",
+          "sha": "e44a9caa"
+        },
+        {
+          "type": "Art",
+          "subject": "record bolt approval and review painted lava vent warning concept",
+          "sha": "9a9e3047"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (FDC02 generator trial)",
+          "sha": "14790407"
+        },
+        {
+          "type": "chore",
+          "subject": "QB-237: lava vent mounts on the raw cell under it even when that cell was removed from the painted grid (FDC02 vent was skipped as off-arena)",
+          "sha": "6ff49d72"
+        },
+        {
+          "type": "Cinderback",
+          "subject": "turn-aware reach + approach move + idle guard (mex8p/QB-236); area-attack log effects attach to their own recipient (xyz3e/QB-235)",
+          "sha": "11fdfb91"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (vent mount fix + Cinderback idle/log fixes)",
+          "sha": "392d5f3c"
+        },
+        {
+          "type": "Art",
+          "subject": "animate painted lava vent in reusable timed GIF review",
+          "sha": "c4323f69"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback hi-res art: re-bake at 192px frames + per-unit spriteDetailScale display shrink",
+          "sha": "9eeb994b"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: item 13 Elias straight-line attack sheets (Up/Down/Left/Right)",
+          "sha": "609c7a90"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Cinderback 192px art)",
+          "sha": "1cf4e6db"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback magic_hit 1->30 so Fire Breath usually lands (owner 2026-12-12)",
+          "sha": "a9708a1c"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback combat scale: prebuilt-unit snapshot (SceneTemplate/ArenaBench) now carries detail_scale design scale",
+          "sha": "76f22c6e"
+        },
+        {
+          "type": "Art",
+          "subject": "approve lava vent and preview Fireball charge and detonation",
+          "sha": "8dab53ab"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Cinderback combat scale + magic hit)",
+          "sha": "90e5efe1"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: item 14 Cinderback up-facing redraw (QB-234)",
+          "sha": "2da8723e"
+        },
+        {
+          "type": "Art",
+          "subject": "shape Fireball as one sphere with curling dissipation flames",
+          "sha": "25f446af"
+        },
+        {
+          "type": "bake",
+          "subject": "opt-in grid_align for enemy sheets; align Cinderback body axis to iso grid (30.26 deg), fit 1x2 footprint",
+          "sha": "0724549c"
+        },
+        {
+          "type": "Art",
+          "subject": "add rolling smoke and larger Fireball aftermath flames",
+          "sha": "d6855c09"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Cinderback grid-aligned sprites)",
+          "sha": "ca12bf7d"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback Fire Breath: grid-align breath sheets (30.26 deg, idle-matched size, shared pivot), jet Mouth on the lane axis, sideways-attack backstop",
+          "sha": "058e86b8"
+        },
+        {
+          "type": "chore",
+          "subject": "Update Cinderback fire breath test for grid-aligned 192px breath sheets",
+          "sha": "e0c8dbd0"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Fireball and propose Mia downed combat pose",
+          "sha": "5e09eba2"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback Fire Breath: no lift/teleport. Breath actor rests at the idle sprite's midpoint (within 1.5px), slides smoothly to the lane-aligned pose before the jet and back",
+          "sha": "a7c16c25"
+        },
+        {
+          "type": "chore",
+          "subject": "Sootskulk hi-res art: re-bake at 132px frames (3x, lanczos) + spriteDetailScale 3 (Cinderback treatment)",
+          "sha": "dce61d40"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava Vent: install approved v002 painted art; fix visible wall cube on vent cell (ChroniclesOfNesis-0ives)",
+          "sha": "651f192d"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (aligned Fire Breath)",
+          "sha": "becc959d"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Swap Relic uses the standard Relic.tscn (action/red) like other relics; drop the Treasure relic_texture hack. FDC02 event 602 no longer forces combat on entry (owner 2026-12-12)",
+          "sha": "9828bfcd"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat walks: stride-locked leg cycle, constant-speed 2x1 turn steps, turn cross-fade, flip-safe x anchor",
+          "sha": "334aa3f1"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Mia downed pose and preview victory animation",
+          "sha": "de427ad5"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (partial deploy 1.0.3145)",
+          "sha": "432d3d50"
+        },
+        {
+          "type": "Art",
+          "subject": "fold Mia victory arms and animate a wind-blown cape",
+          "sha": "5b79d554"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3146 (clean full rebuild: walks, relic, vent art, Sootskulk art, breath anchor, FDC02 no forced fight)",
+          "sha": "9ea44eb8"
+        },
+        {
+          "type": "Cinderback",
+          "subject": "equal body length across facings (124px per sheet) via grid_align equal_length; breath re-baked against new idle",
+          "sha": "e7e7847b"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves kill XP: Sootskulk 48, Cinderback 72, Pyreheart 100 (were falling back to 3) — owner 2026-12-12",
+          "sha": "22f574ce"
+        },
+        {
+          "type": "Art",
+          "subject": "transition Mia from battle stance to a forward-facing victory pose",
+          "sha": "19572c3d"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Mia victory and verify original idle-facing reuse",
+          "sha": "b190da25"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (Cinderback equal size + Fire Caves XP)",
+          "sha": "0d58ea2e"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy sight: facing cone + range gate chase; suppressed during events; FDC02 Cinderback range 400",
+          "sha": "4f43231b"
+        },
+        {
+          "type": "Art",
+          "subject": "add Ignited shader loop and tick-puff review",
+          "sha": "abfb5240"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (enemy sight cone + chase)",
+          "sha": "a0841ca3"
+        },
+        {
+          "type": "Cinderback",
+          "subject": "bring straight overworld sheets (Down/Up/Right + Idle + BattleTransition aliases) to the same 124px body length as the diagonals (straight_length bake option)",
+          "sha": "4b986eaa"
+        },
+        {
+          "type": "Art",
+          "subject": "bind Ignited flames to animated sprites and vary flares",
+          "sha": "c1f7e240"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy sight: derive cone facing from the DRAWN pose (CharacterSprite IDLE_MAP+FLIPH_MAP), not the raw iso look key; 8-facing tier15 table",
+          "sha": "5c19ddce"
+        },
+        {
+          "type": "Art",
+          "subject": "enlarge Ignited flames and increase density",
+          "sha": "2b740d3e"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (sight cone drawn-facing fix + Cinderback overworld sizes)",
+          "sha": "3ad8ebf6"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Ignited and add Chilled sprite frost preview",
+          "sha": "63998054"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy overworld facing follows movement: pick the look key whose drawn pose is closest to heading (ground plane), 15deg hysteresis; tier15 table",
+          "sha": "7b3727fa"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC02 lava vent: paint its cell (0,-4); vent cell is an inspect-only 'Lava Vent' wall tile",
+          "sha": "10ada116"
+        },
+        {
+          "type": "chore",
+          "subject": "Walk cadence / foot-slide analysis (overworld + combat) with accel/friction scope; measurement tools",
+          "sha": "bf93e7c5"
+        },
+        {
+          "type": "Art",
+          "subject": "approve Chilled and add poison and acid sprite effects",
+          "sha": "9fe526b4"
+        },
+        {
+          "type": "Art",
+          "subject": "approve toxin effects and preview Pyreheart fire healing",
+          "sha": "9a11b5d4"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (overworld facing + FDC02 vent cell)",
+          "sha": "16e4f02a"
+        },
+        {
+          "type": "chore",
+          "subject": "Walk cadence: velocity-tied walk playback, velocity idle, wired FRICTION glide, per-unit combat stride",
+          "sha": "cbda1d74"
+        },
+        {
+          "type": "TestBridgeDev",
+          "subject": "dev-only unit-trace recorder (per-frame overworld+combat unit sampler for walk-cadence QA)",
+          "sha": "a31b26f6"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: item 15 Aether Swap skill icon (two swap arrows, existing skill-icon style)",
+          "sha": "0e451068"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump (walk cadence + friction fix)",
+          "sha": "dc78115e"
+        },
+        {
+          "type": "Art",
+          "subject": "shelve absorb preview and animate Searing Grasp pull",
+          "sha": "9412dcb2"
+        },
+        {
+          "type": "Combat",
+          "subject": "generic objective system (defeat_all / reach_cells) with timed intro window, goal-cell highlight, HUD line; FDC25 escape reads as a win",
+          "sha": "06a7c4c9"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3152 (unit trace recorder)",
+          "sha": "de30fbb0"
+        },
+        {
+          "type": "art",
+          "subject": "grow Searing Grasp into a flaming claw and brief ground rakes",
+          "sha": "f8a90406"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC sweep: entry markers, single-shape exits, vents 0.8, hand enemies -> BattlerSpawns, zone rows, requiresCondition gate",
+          "sha": "25b4fde3"
+        },
+        {
+          "type": "art",
+          "subject": "record the owner approval of Searing Grasp v002",
+          "sha": "da44662d"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3153 (Fire Caves sweep + combat objective window)",
+          "sha": "48bf663d"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves: post-dragon turn-back event, quakes, dragon-impact debris",
+          "sha": "e683ddcc"
+        },
+        {
+          "type": "chore",
+          "subject": "Rowan art list: item 16 falling cave debris",
+          "sha": "bf06fe49"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat objective: all_party reach_cells fails (LOSS) on any ally death; snapshot objective.failed/fail_reason",
+          "sha": "3a6e87bc"
+        },
+        {
+          "type": "chore",
+          "subject": "Dragon escape: slam+taunt turn rotation, generic in-combat dialogue (CombatOverlay.show_combat_dialogue), taunt lines in core_CombatDialogue.json",
+          "sha": "54adb4f1"
+        },
+        {
+          "type": "chore",
+          "subject": "Followers run at the leader's run speed until in range, then stop (no slow-down while closing the gap) — owner 2026-12-13",
+          "sha": "76354378"
+        },
+        {
+          "type": "Combat",
+          "subject": "empty web cells are attack targets; attacks tear and fire burns web; HUD terrain box consistent single-word widget",
+          "sha": "87d98455"
+        },
+        {
+          "type": "chore",
+          "subject": "Wire XP Mod: +5% kill XP per point for the recipient (was computed/displayed but never applied) — owner 2026-12-13",
+          "sha": "31601989"
+        },
+        {
+          "type": "chore",
+          "subject": "Player idles when wall-stalled (physics tex update no longer re-applies walk tex); followers show walk pose from first moving frame. Refs ChroniclesOfNesis-h0m21",
+          "sha": "8a206ba4"
+        },
+        {
+          "type": "chore",
+          "subject": "XP Mod: +2% kill XP per point (owner retune from +5%)",
+          "sha": "4d87e6f7"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava Vent inspect polish: fit name, queue-consistent slot, vent icon/title in details, hide skills/equipment for hazards. Refs ChroniclesOfNesis-ripwm",
+          "sha": "9a3a92b6"
+        },
+        {
+          "type": "chore",
+          "subject": "Vent gets its own turn header + structured log records (warn/burst) so the Combat Log panel shows them and its fire damage no longer folds into the previous bite line. Refs ChroniclesOfNesis-5r9jz, Ch",
+          "sha": "16929f20"
+        },
+        {
+          "type": "chore",
+          "subject": "Details Known Skills: supplement from attack_profile rows without skill_id + active_skills (Cinder Bite etc.), generic for enemies. Refs ChroniclesOfNesis-9vioa",
+          "sha": "a56e6f21"
+        },
+        {
+          "type": "chore",
+          "subject": "To-be-continued panel uses ModernGoth; Title BOOT DIAG reports real autosave presence (Dal.hasAutoSave). Refs ChroniclesOfNesis-6u54t",
+          "sha": "59816d3b"
+        },
+        {
+          "type": "chore",
+          "subject": "Add SKILL_TIER_AUDIT.md: per-tier wiring audit, EP pacing, threshold recommendations (analysis only)",
+          "sha": "dcd7219e"
+        },
+        {
+          "type": "art",
+          "subject": "prepare owner-authorized game-size Mia casting review",
+          "sha": "471dcc43"
+        },
+        {
+          "type": "XP",
+          "subject": "kill XP to every living party member; L7-9 thresholds 2000/2500/3000 (owner 2026-12-13)",
+          "sha": "228719da"
+        },
+        {
+          "type": "art",
+          "subject": "approve converted Mia casting and prepare defeated-pose review",
+          "sha": "a54b9f30"
+        },
+        {
+          "type": "docs",
+          "subject": "correct defeated-pose review artifact link",
+          "sha": "0c74920e"
+        },
+        {
+          "type": "chore",
+          "subject": "Dwarven Ruin load time: cap import size (2048) of the hidden 3700-6540px original backgrounds that were decoded on every load; downscale the huge shown Spiting nest + Entrance tree layers to 2048 with",
+          "sha": "de728c44"
+        },
+        {
+          "type": "art",
+          "subject": "approve converted Mia defeated pose and prepare victory review",
+          "sha": "9c1287ef"
+        },
+        {
+          "type": "chore",
+          "subject": "Remove hidden original Background nodes (22 scenes) and archive their images to art/originals so they are no longer exported or downloaded; camera limit now prefers the visible Background_Generated, f",
+          "sha": "4487ca44"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3154 (dragon taunts, turn-back + quakes, web, XP, follower speed, small bugs, DR load)",
+          "sha": "bedf96e3"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC v3154 QA fixes: visible ambient quakes (+[Quake] log), gold exit cells above breath overlay, vent heal wording + victim dedupe",
+          "sha": "61793270"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves spawn fixes: entry-event rooms spawn after the event and unlock enemies; rooms stay cleared until Eidrune rest or leaving the caves; mount planner (no stacking, min distance 2 from party, F",
+          "sha": "3d28fc2a"
+        },
+        {
+          "type": "chore",
+          "subject": "Skill tiers: pacing (T2 by end of DR for frequent use), fix Smite T4, Push/Charge/Frost/Cure tiers, hide Parry, single-tier EP gate",
+          "sha": "a3592620"
+        },
+        {
+          "type": "art",
+          "subject": "sharpen Mia victory conversion and show smaller pixel preview",
+          "sha": "c1f9c972"
+        },
+        {
+          "type": "art",
+          "subject": "record approval of sharper Mia victory conversion",
+          "sha": "164548e7"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump: v1.0.3155 deployed",
+          "sha": "cec3406d"
+        },
+        {
+          "type": "chore",
+          "subject": "Owner EP ladder rule: use-based skills 25/65/115/175, Item 10/30/70/150; FC kill XP x2 (Closes ChroniclesOfNesis-fuh0r)",
+          "sha": "ac5fdf39"
+        },
+        {
+          "type": "Deepgate",
+          "subject": "back standing stones y-sort with actors (cut from the gate texture into Bodies); platform stays under",
+          "sha": "6a54afb5"
+        },
+        {
+          "type": "art",
+          "subject": "record validated Mia64 conjuring implementation snapshot",
+          "sha": "668b549e"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump: v1.0.3156 deployed",
+          "sha": "d5b2993e"
+        },
+        {
+          "type": "chore",
+          "subject": "Party walks (Elias/Falmri/Mia) back to the fixed legacy cadence; velocity-tied cadence kept for enemies — owner 2026-12-13",
+          "sha": "5f13f8e4"
+        },
+        {
+          "type": "Combat",
+          "subject": "0-damage resisted floater reads 'Immune' (fire_immune Cinderback/Sootskulk); Sootskulk anchored by body footprint so it sits in its cell — owner 2026-12-13",
+          "sha": "0116ab2c"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat floater word comes from the mitigating passive trait (Fire Immunity -> Immune, *Resistance -> Resisted, Absorb) via DamageEvent.mitigation_skill + CombatSkill.floater_word; replaces the amount=",
+          "sha": "fcf97352"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3157 (party walk revert, Sootskulk cell anchor, trait-driven Immune/Resisted floater)",
+          "sha": "e1afaf90"
+        },
+        {
+          "type": "FDC01",
+          "subject": "owner collision on the broken Deepgate stones (editor null-property noise stripped)",
+          "sha": "6f21a718"
+        },
+        {
+          "type": "art",
+          "subject": "save Elias cardinal right attack motion pilot for review",
+          "sha": "342b3f90"
+        },
+        {
+          "type": "chore",
+          "subject": "Barbados Extract clears Acid Covered out of combat (party stub has no setAcidCovered; mirrors Valerian fw5kt) + tier15 checks; FC pre-placed enemies spawn at load (only roamers/jump-ins wait for the e",
+          "sha": "1eda5c6b"
+        },
+        {
+          "type": "chore",
+          "subject": "Defend T3 label 'Free' (was retired 'AP-'); escape exit box gold + HUD fire text matches drawn colors — Quinn v3156 findings",
+          "sha": "2546a0a3"
+        },
+        {
+          "type": "Combat",
+          "subject": "area effects hit a multi-cell unit once per covered footprint cell (general rule)",
+          "sha": "6da3693f"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3158 (Barbados acid cure, FC prespawn at load, Pyreheart ring, Defend label, escape gold exit)",
+          "sha": "919a1c09"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3159 (per-cell area hits on multi-cell units)",
+          "sha": "8a40c280"
+        },
+        {
+          "type": "art",
+          "subject": "refine Elias attack stance and contours with explicit foot registration",
+          "sha": "1afca141"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC02-12: owner hand-placed entry markers/exits/grid edits (replaces playerPositions fallback)",
+          "sha": "fe8308e4"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3160 (owner FDC01-12 placements)",
+          "sha": "4c855de8"
+        },
+        {
+          "type": "chore",
+          "subject": "Per-cell hits polish (Quinn v3160): hits on a unit killed earlier in the same cast are dropped (target_dead), not logged as misses; player AoE presents the death on the killing hit; per-cell floaters ",
+          "sha": "405367b3"
+        },
+        {
+          "type": "art",
+          "subject": "carry Elias sword overhead before forward downswing",
+          "sha": "e5b2813c"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC26 'Collapsed Waymark' (room-14 art reused) + post-dragon cave-in: event 610 on first arrival in FDC15 (heavy quake, cond 71) opens ToFireDragonCave26 (isActive gated); FDC26 bottom passage permane",
+          "sha": "50fdf054"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC13-26: owner hand-placed entry markers/exits/grid edits",
+          "sha": "c5e9ad91"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3161 (owner FDC13-26 placements, FDC26 + cave-in, per-cell polish, ring z)",
+          "sha": "84628a8f"
+        },
+        {
+          "type": "chore",
+          "subject": "Load-time fix: 32 entry_* spawn markers overlapped their exits, so SceneTemplate._await_player_settled held the black reveal for the full 4s READY_TIMEOUT on every such arrival. Markers nudged clear (",
+          "sha": "330176db"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3162 (spawn markers clear of exits: 4s reveal stall removed; SceneTiming log)",
+          "sha": "3d0c0529"
+        },
+        {
+          "type": "chore",
+          "subject": "Entry-event rooms spawn NO enemies (pre-placed, roamers, jump-ins) until the event ends; other rooms keep pre-placed enemies on the first ready frame — owner 2026-12-13",
+          "sha": "9ddb3624"
+        },
+        {
+          "type": "art",
+          "subject": "record Elias Right approval and prepare Up attack review",
+          "sha": "d590cc34"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3163 (entry-event rooms spawn no enemies until the event ends)",
+          "sha": "604d24d6"
+        },
+        {
+          "type": "art",
+          "subject": "sharpen Elias Up strike and keep blade vertical in every pose",
+          "sha": "ae9dfe48"
+        },
+        {
+          "type": "art",
+          "subject": "hide Elias Up sword on far side after downswing",
+          "sha": "343afa0d"
+        },
+        {
+          "type": "art",
+          "subject": "remove Elias Up sword outline and narrow visible blade",
+          "sha": "d6019b4c"
+        },
+        {
+          "type": "art",
+          "subject": "remove Elias Up body outline using original material edges",
+          "sha": "69b35d41"
+        },
+        {
+          "type": "FDC15",
+          "subject": "ToFireDragonCave26 cave-in exit (bottom gap, inactive until cond 71) + entry_FireDragonCave26 marker — Arc stubs, owner adjusts",
+          "sha": "84a194b6"
+        },
+        {
+          "type": "chore",
+          "subject": "Spiting (DR22 boss) slightly harder: max_hp 200->230, physical_attack 20->22, magic_attack 25->27 — owner 2026-12-14 ('playtesters have beaten spiting... difficulty could increase slightly')",
+          "sha": "c65cd1c0"
+        },
+        {
+          "type": "art",
+          "subject": "approve Elias Up and prepare front Down with shared sprite rules",
+          "sha": "5a23e3a0"
+        },
+        {
+          "type": "art",
+          "subject": "refine Elias Down overhead grip while preserving reviewed poses",
+          "sha": "d8f9b169"
+        },
+        {
+          "type": "art",
+          "subject": "record the owner approval for Elias Down attack",
+          "sha": "8d0509ab"
+        },
+        {
+          "type": "chore",
+          "subject": "Install approved Rowan effects into live combat: Searing Grasp v002, status loops, Fireball v003, Ice Wall v004, Mia bolts v001 (ChroniclesOfNesis-6y7lj)",
+          "sha": "fe261f17"
+        },
+        {
+          "type": "art",
+          "subject": "complete Elias cardinal art with approved Right reuse for Left",
+          "sha": "ceea29eb"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3164 (approved Rowan effects live, FDC15 cave-in exit stubs, Spiting +slight)",
+          "sha": "19965e46"
+        },
+        {
+          "type": "art",
+          "subject": "preview approved Elias Right with existing combat slash shader",
+          "sha": "9df94ab7"
+        },
+        {
+          "type": "chore",
+          "subject": "Per-scene Grid.scale: transform-aware CombatGrid/camera, FDC25 grid x2 + resampled cells, columns follow Body polygon",
+          "sha": "09572d77"
+        },
+        {
+          "type": "art",
+          "subject": "crop Elias Right slash along the sword lower edge",
+          "sha": "df9aa35f"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 escape: dragon breath is a 3-turn cycle (inhale -> heat builds -> breath) and kills anyone not behind stone; rescue cutscene + escape start stage the party together on sheltered cells behind the",
+          "sha": "02f9e667"
+        },
+        {
+          "type": "chore",
+          "subject": "Aether Swap + Preemptive Attack get the default expertise ladder (cumulative 25/65/115): Aether Swap Range 5 / MP 4 / Range 6, +1 EP per swap; Preemptive Damage x1.15/1.3/1.5, +1 EP per landed strike ",
+          "sha": "f91bab61"
+        },
+        {
+          "type": "art",
+          "subject": "refine Elias attack faces toward original Right sprite",
+          "sha": "a47b7324"
+        },
+        {
+          "type": "art",
+          "subject": "lock Elias eye size and position to each unchanged face",
+          "sha": "39caf3ca"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3165 (FDC25 grid 2x, column cover from body, 3-turn instant-death breath, escape staged in cover, Aether Swap/Preemptive ladders)",
+          "sha": "184024f2"
+        },
+        {
+          "type": "chore",
+          "subject": "walk_to reaches every Fire Caves exit: 23 exit EntryShapes nudged 4-20px inward so the nav-reachable point overlaps the trigger by >=12px (all 52 exits now pass); 18 entry markers re-cleared; DR10 arr",
+          "sha": "5c3e125c"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3166 (Fire Caves exits reachable by walk_to, DR10 arrival, input_ready trace)",
+          "sha": "89806443"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemy Known Skills shows 'Scan (Lv 3) to reveal' below Scan 3 (gp6wd); relic stat bumps grow every tier: Move Relic moveRange 1/2, Preemptive-Attack Relic physicalAttack 8/12/16/20 — owner 2026-12-14",
+          "sha": "9daca503"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves exits: LeaveArea node origin == trigger centre (EntryShape offset folded into the node position, shape at 0,0) for all 50 exits outside FDC25 - walk_to drives to the node origin, so offsets",
+          "sha": "25506e1c"
+        },
+        {
+          "type": "art",
+          "subject": "register Elias eyes against independent head landmarks",
+          "sha": "26848896"
+        },
+        {
+          "type": "art",
+          "subject": "assemble Elias eight-direction attack review reel",
+          "sha": "4abff040"
+        },
+        {
+          "type": "chore",
+          "subject": "Save fixtures: regenerate fdc01_aether/post_wake/fdc23_mia_kit L7; add fdc01_frost_barbados, fdc02_exits, fdc23_mia_defend (+specs) and e1 story_complete_cond11 capture; tier15 test pins Aether Swap +",
+          "sha": "6b7fd167"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3167 (post-reset full-pack redeploy: Fire Caves exit node-origin fix, DR10 arrival, gp6wd Scan reveal, relic tier bumps)",
+          "sha": "eb0a2a8d"
+        },
+        {
+          "type": "art",
+          "subject": "refine Elias cardinal attack steps and body consistency for review",
+          "sha": "6dd92cf9"
+        },
+        {
+          "type": "art",
+          "subject": "clean Elias Down faces and register original one-by-two eyes",
+          "sha": "28f61124"
+        },
+        {
+          "type": "chore",
+          "subject": "Pyreheart hi-res art: re-bake at 288px frames (3x, lanczos) + spriteDetailScale 3 (Cinderback/Sootskulk treatment); new per-unit spriteScaleY (sprite-only Y squash, feet stay anchored) — Pyreheart 0.7",
+          "sha": "4215c144"
+        },
+        {
+          "type": "art",
+          "subject": "hand final Elias eight-way attacks to Arc and start Falmri pilot",
+          "sha": "0f03042c"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves: placeable JumpTrigger box (EnemyTriggers/JumpTrigger, 160x100, armed=false) in all 24 rooms with spawnMode=jump enemies, for owner hand-placement — owner 2026-12-14",
+          "sha": "73b50cc0"
+        },
+        {
+          "type": "chore",
+          "subject": "Jump-ins: multiple EnemyDestination boxes (EnemyDestination2, 3, ...) — enemy from EnemyEntranceN lands in EnemyDestinationN, else a random destination; trigger reveal + combat-mount join — owner 2026",
+          "sha": "bf80c4a7"
+        },
+        {
+          "type": "art",
+          "subject": "create Falmri rotating eight-direction attack review",
+          "sha": "3bdb50f4"
+        },
+        {
+          "type": "art",
+          "subject": "record the owner approval of Falmri eight-way attacks",
+          "sha": "a5cd55be"
+        },
+        {
+          "type": "chore",
+          "subject": "Enemies placed before reveal in every Fire Caves room, entry event or not (8mam0) — only EnemyTriggers jump-ins appear after the scene is shown; rule recorded in SCENE_AND_GAME_READY_CONTRACT row 4 — ",
+          "sha": "43ecaf83"
+        },
+        {
+          "type": "chore",
+          "subject": "Scene-start enemies (prespawn + roamers) never placed within chase range of the party's arrival point — FDC03 from FDC02 opened straight into combat because the widened EnemyPrespawn box covers entry_",
+          "sha": "26a1cb4d"
+        },
+        {
+          "type": "chore",
+          "subject": "Sootskulk combat anchor: cap paw drop below cell centre at 0.24 frame height so back-facing poses no longer hang past the cell's bottom vertex; down poses unchanged (jbyxv, Quinn v3167 measure) — owne",
+          "sha": "f53ff89d"
+        },
+        {
+          "type": "chore",
+          "subject": "Combat log: player-facing narration reaches the panel (narrate_to_combat_log -> 'narration' record). FDC25 escape breath warnings, column-shatter, objective outcome, and a new 'The dragon's fire engul",
+          "sha": "a4393ba1"
+        },
+        {
+          "type": "combat",
+          "subject": "install approved cardinal attacks and align eight-way slash effects",
+          "sha": "ecf232b7"
+        },
+        {
+          "type": "chore",
+          "subject": "Pack mirrors: sync SceneTemplate.gd + CharacterSprite.gd to bootstrap (multi-destination, scene-start spawn clearance, spriteScaleY) — redeploy dual-copy preflight",
+          "sha": "1c0ac369"
+        },
+        {
+          "type": "combat",
+          "subject": "constrain Falmri slashes to axe reach and disable Up Down",
+          "sha": "c5008a2e"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves: owner hand-placed JumpTrigger boxes, enemy prespawn/entrance/destination boxes and entry markers (all arrivals clear of exits; audit 0 offenders) + Pyreheart re-bake import refresh — owner",
+          "sha": "5a9130cd"
+        },
+        {
+          "type": "art",
+          "subject": "record Mia approval and defer Falmri slash refinement",
+          "sha": "5fd6866f"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3168 (batch: Pyreheart hi-res + Y squash, Sootskulk cell, enemies placed before reveal, spawn clear of arrival, JumpTriggers + multi-destination, escape narration, Elias/Falmri ca",
+          "sha": "d72b5d9b"
+        },
+        {
+          "type": "chore",
+          "subject": "No pre-placed/roaming enemies in a room whose entry event plays on load (all scenes; FDC also on save-load) — only EnemyTriggers jump-ins, and JumpTrigger ignores the player while isInEvent (stays arm",
+          "sha": "f92b89eb"
+        },
+        {
+          "type": "chore",
+          "subject": "Readiness contract row 4: entry-event rooms get no prespawn/roamers (owner 2026-12-14)",
+          "sha": "2df937da"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves fallen soldiers: x0.8 size (sprite_scale 0.06->0.048), flat body collision box, and examining a dead soldier makes the party leader say 'Looks like scorch marks and signs of combat did this",
+          "sha": "53b5b605"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves JumpTrigger boxes default Armed (drop scene armed=false overrides; script default true) — hidden jump-ins appear on box walk-over or combat start in the room — owner 2026-12-14",
+          "sha": "ed45534c"
+        },
+        {
+          "type": "chore",
+          "subject": "Per-scene camera_zoom_scale (SceneTemplate) applied to exploration camera + every combat zoom step; FDC25 dragon room = 0.5 (2x zoomed out), story-camera beats scaled to match — owner 2026-12-14",
+          "sha": "47789cc3"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 dragon room: party members draw 1.5x (sprite-only; bodies/collision/nav and enemies unchanged; reapplied after follower sync and Mia's recruit; combat hand-off carries it) — owner 2026-12-14",
+          "sha": "4067910c"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 dragon room flipped: enter from the right (from FDC23), escape out the left opening (to FDC17) — exit roles/markers/playerPositions/facings swapped, escape exit_rect moved to the left opening (1",
+          "sha": "33888ca9"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3169 (armed JumpTriggers, entry-event rooms enemy-free, fallen soldiers, FDC25 2x zoom-out)",
+          "sha": "bf59fea3"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 dragon room: every character sprite 1.5x (party, Mia, wounded soldiers, enemies incl. late jump-ins via Bodies.child_entered_tree), dragon 2x — sprite-only, collision/nav unchanged — owner 2026-",
+          "sha": "16f72ee8"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3170 (FDC25 flip + party 1.5x)",
+          "sha": "6cb44dd7"
+        },
+        {
+          "type": "FDC25",
+          "subject": "owner column/Mia/rescue-trigger placement + restore escape exit_rect to the left opening (dropped by an inline # line in the .tscn) — owner 2026-12-14",
+          "sha": "1ae3db1f"
+        },
+        {
+          "type": "chore",
+          "subject": "Falmri base AGI 4 -> 6 (±1 roll 5..7): move_range = 2 + round(AGI/10) + round(DEX/15) now guarantees 3 cells (was 2 unless AGI rolled exactly 5) — owner 2026-12-14",
+          "sha": "0e11aaad"
+        },
+        {
+          "type": "art",
+          "subject": "prepare six Fire Caves stalagmite props for owner review",
+          "sha": "175de9ea"
+        },
+        {
+          "type": "FDC25",
+          "subject": "place one of each Rowan stalagmite prop (7ysf3 v001: Tall, Twin, Cluster, Stump, Fallen, Rubble) under Bodies/CoverColumns for owner arrangement — art at background-ratio scale, Body = Rowan's ground ",
+          "sha": "044b756a"
+        },
+        {
+          "type": "art",
+          "subject": "prepare three Fire Caves lava-pit floor decals for review",
+          "sha": "94e3ce74"
+        },
+        {
+          "type": "effects",
+          "subject": "animate existing painted cave lava with masked directional flow",
+          "sha": "3f151f75"
+        },
+        {
+          "type": "docs",
+          "subject": "trim native lava shader parse log",
+          "sha": "1c3e116c"
+        },
+        {
+          "type": "FDC25",
+          "subject": "drop the always-on gold exit box (exit shows only in combat as per-cell gold outlines via the objective goal layer); dying soldiers 2x in the dragon room — owner 2026-12-14",
+          "sha": "1bc421ef"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION bump 1.0.3171 (FDC25 sprites 1.5x/dragon+soldiers 2x, stalagmite props, no exit box outside combat, Falmri AGI 6, Rowan lava)",
+          "sha": "8cec0a49"
+        },
+        {
+          "type": "chore",
+          "subject": "Fire Caves owner layout: FDC25 stalagmite/column placement (escape cover OK, worst leg 4 at move 3), FDC02 stalagmite + wall-collision wrap, FDC04 stalagmite cluster (reparented from the JumpTrigger s",
+          "sha": "1a9005c5"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 rescue (event 606) fires on scene entry (scene_entry_auto, was RescueTrigger area) with owner sequence: Elias/Falmri exclaim + run up, Mia faces the dragon, dragon taunts, Mia yells back, 'SWALL",
+          "sha": "5d478dc7"
+        },
+        {
+          "type": "chore",
+          "subject": "JumpTrigger ignores the player while scene-change locked (arrival -> entry-event start window) — FDC10 from FDC23 had a Sootskulk jump in during event 604 (Quinn v3171) — owner 2026-12-14",
+          "sha": "1daef60b"
+        },
+        {
+          "type": "chore",
+          "subject": "Scene camera zoom applies at camera creation (before reveal): SceneTemplate.camera_zoom_scale is now an export saved in the .tscn, PlayerCharacter.setCamera applies it from the owning scene; FDC25 set",
+          "sha": "d89c8454"
+        },
+        {
+          "type": "FDC25",
+          "subject": "owner dragon placement (933,-84) + layout nudge — owner 2026-12-14",
+          "sha": "c2335cb0"
+        },
+        {
+          "type": "chore",
+          "subject": "Boss difficulty up (owner 2026-12-14): Hill Troll HP 600->900, PA 210->242; Spiting HP 230->345, PA 22->25, MA 27->31 (x1.5 HP, +15% damage; Crush/Sweep and acid burst scale off these)",
+          "sha": "9ce6564f"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 rescue (event 606) owner revisions: Elias+Falmri run in together to ~(1864,418), look up (apart), exclaim, then run up toward Mia; a wounded soldier begs Mia to run; rescue reorder (Falmri to co",
+          "sha": "5366d1c8"
+        },
+        {
+          "type": "chore",
+          "subject": "Cinderback Bite hits any adjacent cell; only Fire Breath / Cinder Ram stay locked to the long-axis lane (CombatSkillResolver.attack_needs_lane) until side-attack animations exist — owner 2026-12-14",
+          "sha": "8f7b302b"
+        },
+        {
+          "type": "Sootskulk",
+          "subject": "same visible height in every facing (bake option equal_height_px=72) — source front/back views were ~1.5x taller than the side views, so it changed size as it turned — owner 2026-12-14",
+          "sha": "eb4bc992"
+        },
+        {
+          "type": "chore",
+          "subject": "Sootskulk Maim: new 'maimed' status (35% on ember_claws, stacking halved walking budget, 1-turn refresh)",
+          "sha": "b5de3432"
+        },
+        {
+          "type": "chore",
+          "subject": "Maim corrected (owner 2026-12-14): stacks like Chilled — any stacks halve movement once (no compounding), 1 stack drains at the end of the unit's turn, apply chance 35% +15% per existing stack (cap 95",
+          "sha": "3379c438"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava vent: expanding lava shockwave on every pop grows to the exact damage reach (splash ellipse out of combat, combat_radius cells in combat) so the damage range is readable; owner FDC23 layout updat",
+          "sha": "d47b8122"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3175 (local deploy)",
+          "sha": "61caa0c1"
+        },
+        {
+          "type": "chore",
+          "subject": "FDC25 rescue fixes (Quinn v3175): cover spots never stack Elias in front of Mia (Elias prefers her right side, no shared screen column); Falmri steps out from behind the stalagmite (to Mia's left) bef",
+          "sha": "2c4cefb5"
+        },
+        {
+          "type": "chore",
+          "subject": "Sootskulk equal_height_px 72 -> 64: side views overhung the 1x1 combat cell by ~15% (Quinn v3175); all facings stay equal height",
+          "sha": "e2805bb0"
+        },
+        {
+          "type": "chore",
+          "subject": "Lava vent burst ring drawn on child nodes above the combat grid tint (z 40) and held 0.85s so it reads in combat too; absorbed hits (negative damage, e.g. Pyreheart in a burst) show as a +N heal inste",
+          "sha": "08546137"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3176 (local deploy)",
+          "sha": "9bde297f"
+        },
+        {
+          "type": "chore",
+          "subject": "Boss retune (owner 2026-12-14: Troll near-impossible until L10, Spiting moderate at L7; playtesters reach both at L7): Spiting initiative 3->6, MA 31->42, PA 25->32; Hill Troll HP 900->1100, move 3->4",
+          "sha": "431aac38"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION \"1.0.3177\" (local deploy)",
+          "sha": "83140cf7"
+        },
+        {
+          "type": "chore",
+          "subject": "Verify approved lava flow across all Fire Caves lava rooms",
+          "sha": "31b621e6"
+        },
+        {
+          "type": "chore",
+          "subject": "Review room 15 widened right-cave path before installation",
+          "sha": "43a72def"
+        },
+        {
+          "type": "chore",
+          "subject": "Install approved room 15 path art and refit existing lava flow",
+          "sha": "c437ea33"
+        },
+        {
+          "type": "FDC15",
+          "subject": "refit lava-pool collision (Hole01) to Rowan's approved widened-path art (c437ea33) — pool rim moved ~48px down; + 2 combat cells on the freed floor strip above the pool — owner 2026-12-15",
+          "sha": "a85496bb"
+        },
+        {
+          "type": "chore",
+          "subject": "Deliver approved flush working Deepgate with registered floor center",
+          "sha": "c4b34989"
+        },
+        {
+          "type": "Deepgate",
+          "subject": "install Rowan's approved flush-floor Working gate (c4b34989) — texture -> DeepgateWorking_generated.png, stone occluder crops end at the proposed feet; (0,-50) offset kept (it centres the floor ring o",
+          "sha": "8f9c13e5"
+        },
+        {
+          "type": "GENERATED_ASSET_CONVENTION",
+          "subject": "art resolution/aesthetic tiers (owner canon 2026-12-15): sprites match existing sprite pixel density (not FC/troll), bosses scale frame size not density, shaders may be high-res, backgrounds detailed+",
+          "sha": "85e8347a"
+        },
+        {
+          "type": "chore",
+          "subject": "Review reusable Aether Swap and Deepgate light envelopes",
+          "sha": "3c199993"
+        },
+        {
+          "type": "chore",
+          "subject": "Wire owner-approved Aether Swap light (Rowan 3c199993, the owner approved 2026-12-15): combat swap grows a column over both units in sync, trades cells at full cover, vanishes (blink kept as fallback); FDC",
+          "sha": "d374baf8"
+        },
+        {
+          "type": "chore",
+          "subject": "Review one Sootskulk frame at existing sprite density before animation",
+          "sha": "c23a237d"
+        },
+        {
+          "type": "chore",
+          "subject": "Review one block-art Sootskulk redraw after Gate A feedback",
+          "sha": "04648e50"
+        },
+        {
+          "type": "chore",
+          "subject": "WEB_VERSION 1.0.3178 (local deploy: Room15 art, flush Deepgate, Aether Swap light, boss retune)",
+          "sha": "9e7fdad2"
+        },
+        {
+          "type": "chore",
+          "subject": "Sootskulk skill Ember Claws -> Ember Bite (id ember_bite; same stats + Maim rider) — owner 2026-12-15 (its attack is now a bite; Rowan making the 8-direction bite animation)",
+          "sha": "13d2bafd"
+        },
+        {
+          "type": "chore",
+          "subject": "Review one Sootskulk idle direction with approved face and paws preserved",
+          "sha": "405ddc7f"
+        }
+      ]
+    },
     {
       "version": "v1.0.3122",
       "date": "2026-12-11",

@@ -20,12 +20,14 @@ interface Props {
   /** Accepted for call-site compatibility; there is no sibling nav to mark. */
   active?: string;
 }
+// The devlog belongs to the studio. Everything else with this header belongs to the game.
+const home = Astro.props.active === "/devlog/" ? "/" : "/nesis/";
 ---
 
 <header class="nav"><div class="nav-in">
-  <a class="brand" href="/"><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte</span></a>
+  <a class="brand" href={home}><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte</span></a>
   <nav class="links">
-    <span class="navgroup"><a href="/">Home</a></span>
+    <span class="navgroup"><a href={home}>Home</a></span>
     <NavAuth client:load />
     <button class="theme-toggle" onclick="__abTheme.toggle(this)" aria-label="Toggle theme">☾</button>
   </nav>

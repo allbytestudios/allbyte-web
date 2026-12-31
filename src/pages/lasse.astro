@@ -1,0 +1,74 @@
+---
+/** Lasse Engine's own page. The look comes from its editor. What it says follows the engine's README. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ACADEMY, LASSE_SOURCE } from "../lib/products";
+// From apps/playground/room/neighbour.ts in the engine's repository.
+const code = `private ask(visitor: Character): void {
+  this.lookAt(visitor);
+  const beside = [visitor, this.node], who = "Robin",
+    choices = ["Yes, please", "No, thank you"];
+  this.talk({
+    who, portrait: "neighbour", beside, choices,
+    lines: [
+      "Good morning! I'm watering the plants …",
+      "Would you like a cup of tea?",
+    ],
+    then: (choice) => { … },
+  });
+}`;
+---
+<BaseLayout title="Lasse Engine | AllByte Studios" description="Lasse Engine is an open-source 2D game engine for TypeScript. Build and play your game in the same browser tab." image="/studio/lasse-room.png">
+  <div class="le">
+    <header class="in top"><a class="word" href="/lasse/">Lasse Engine</a><nav aria-label="Main"><a href={LASSE_SOURCE}>Source code</a><a href="/">AllByte Studios</a></nav></header>
+    <main>
+      <div class="in hero">
+        <h1>Lasse Engine</h1>
+        <p>A 2D game engine for TypeScript. You build your game in the browser, and play it in the same tab.</p>
+        <p class="go"><a class="main" href={LASSE_SOURCE}>Get the source</a><a href={ACADEMY}>Learn with it at Jacquard Academy</a></p>
+      </div>
+      <section class="show"><div class="in">
+        <figure><figcaption>This script…</figcaption><pre tabindex="0"><code>{code}</code></pre></figure>
+        <figure><figcaption>…asks the question in this room</figcaption><img width="1200" height="900" src="/studio/lasse-room.png" alt="A room in a small game. Robin asks: Would you like a cup of tea? The answers are Yes, please and No, thank you." /></figure>
+      </div></section>
+      <section class="in">
+        <h2>What it has today</h2>
+        <dl>
+          <div><dt>Rooms and characters</dt><dd>Rooms are built from nodes and small scripts, with collision, animation, cameras, sound and conversations.</dd></div>
+          <div><dt>A visual editor</dt><dd>Sprite sheets, animations, collision shapes and rooms, all edited in the browser.</dd></div>
+          <div><dt>A code editor</dt><dd>It compiles TypeScript on the page and runs it in a sandbox. There’s a Vim mode too.</dd></div>
+          <div><dt>Notebooks</dt><dd>Text, programs, results and tests in one file. The Academy’s new lessons are written in them.</dd></div>
+          <div><dt>Games that repeat exactly</dt><dd>The same keys and the same seed always give the same game, so you can record it, replay it and test it.</dd></div>
+          <div><dt>A WebAssembly core</dt><dd>Collision, animation and drawing order run in WebAssembly. You write your game in TypeScript.</dd></div>
+        </dl>
+      </section>
+      <section class="in early">
+        <h2>It’s early</h2>
+        <p>Lasse is new, and everything can still change. There’s no npm package yet, so for now you use it from the source. It’s made for 2D games in the browser, and nothing else.</p>
+        <p>It’s free to use under the MIT license.</p>
+      </section>
+    </main>
+    <footer><div class="in"><span>© AllByte Studios</span><a href="/">The studio</a><a href="/nesis/">Chronicles of Nesis</a><a href={ACADEMY}>Jacquard Academy</a><a href="/privacy/">Privacy</a></div></footer>
+  </div>
+</BaseLayout>
+<style>
+  .le { --amber: #e5b94e; --line: #39404c; background: #1e222a; color: #d7dae0; min-height: 100vh; font: 1.0625rem/1.6 system-ui, "Segoe UI", sans-serif; }
+  .in { max-width: 72rem; margin: 0 auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+  a { color: inherit; text-underline-offset: .2em; } :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  p { margin: 0; }
+  .top { display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; align-items: center; padding-block: 1rem; }
+  .word { font-weight: 700; text-decoration: none; } nav { display: flex; gap: 1.5rem; } nav a { text-decoration: none; padding: .3rem 0; } nav a:hover { text-decoration: underline; }
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+  h1 { font: 400 clamp(2.8rem, 9vw, 6.5rem)/1.05 "AllByteCustom", Georgia, serif; margin: 0; color: var(--amber); }
+  .hero > p { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.5; max-width: 38rem; margin-top: 1.4rem; }
+  .hero .go { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; font-size: 1.0625rem; margin-top: 1.8rem; max-width: none; }
+  .main { background: var(--amber); color: #1e222a; font-weight: 600; text-decoration: none; padding: .7rem 1.3rem; border-radius: 3px; } .main:hover { filter: brightness(1.1); }
+  .show { background: #16191f; border-block: 1px solid var(--line); } .show .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 3vw, 2.4rem); padding-block: clamp(2rem, 5vw, 3.5rem); }
+  figure { margin: 0; min-width: 0; display: flex; flex-direction: column; } figcaption { padding-bottom: .7rem; color: #a9b1bd; }
+  pre { flex: 1; margin: 0; padding: 1.2rem; overflow: auto; background: #1e222a; border-top: 3px solid var(--amber); font: .9rem/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; } img { display: block; width: 100%; height: auto; border-top: 3px solid var(--amber); }
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 0; font-weight: 650; } section.in { padding-block: clamp(2.2rem, 6vw, 4rem); }
+  dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(1.5rem, 5vw, 4rem); margin: 1.4rem 0 0; } dl div { border-top: 1px solid var(--line); padding: 1.1rem 0 1.4rem; }
+  dt { font-weight: 650; } dd { margin: .25rem 0 0; color: #b4bbc6; }
+  .early { padding-top: 0 !important; } .early p { max-width: 42rem; margin-top: .9rem; }
+  footer { border-top: 1px solid var(--line); color: #a9b1bd; font-size: .95rem; } footer .in { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding-block: 1.4rem 2rem; }
+  @media (max-width: 48rem) { .show .in, dl { grid-template-columns: 1fr; } }
+</style>

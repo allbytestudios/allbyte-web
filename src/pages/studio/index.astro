@@ -1,0 +1,104 @@
+---
+/** The studio's page. Each product wears its own look here; the studio itself stays plain, so the three can differ. */
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ACADEMY, LASSE, NESIS, STUDIO } from "../../lib/products";
+const SITE_BUILD: string = __SITE_BUILD__;
+const SERIES: Record<string, string> = { chronicles: "Chronicles of Nesis", "godot-and-claude": "Godot & Claude", studio: "Studio" };
+const posts = (await getCollection("devlogs", ({ data }) => !data.draft && !data.unlisted))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 6);
+const day = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+---
+<BaseLayout title="AllByte Studios" description="The studio behind The Chronicles of Nesis, a tactical RPG you can play in your browser, Lasse Engine, a 2D game engine, and Jacquard Academy, a free programming course.">
+  <div class="st">
+    <header class="top"><div class="in">
+      <a class="word" href={STUDIO}>AllByte Studios</a>
+      <nav aria-label="Main"><a href={NESIS}>Chronicles of Nesis</a><a href={LASSE}>Lasse Engine</a><a href={ACADEMY}>Jacquard Academy</a><a href="/devlog/">Devlog</a></nav>
+    </div></header>
+    <main>
+      <div class="in intro">
+        <h1>AllByte Studios</h1>
+        <p>I’m a solo developer. I make a fantasy RPG, a game engine that runs in the browser, and a free course that teaches people to build games of their own.</p>
+      </div>
+
+      <section class="band nesis" aria-labelledby="nesis"><div class="in">
+        <a class="pic" href={NESIS} tabindex="-1" aria-hidden="true"><video width="1200" height="870" src="/home/frontroad-hero.mp4" poster="/home/frontroad-hero-poster.jpg" autoplay loop muted playsinline preload="metadata"></video></a>
+        <div class="txt">
+          <h2 id="nesis">The Chronicles of Nesis</h2>
+          <p>A tactical RPG in the spirit of the 90s. Elias pulls a forgotten sword from an ancient grave, and sets out to learn what his world has lost.</p>
+          <p class="go"><a class="main" href="/play/">Play free in your browser</a><a href={NESIS}>About the game</a></p>
+        </div>
+      </div></section>
+
+      <section class="band lasse" aria-labelledby="lasse"><div class="in">
+        <a class="pic" href={LASSE} tabindex="-1" aria-hidden="true"><img width="1200" height="900" src="/studio/lasse-room.png" alt="" loading="lazy" /></a>
+        <div class="txt">
+          <h2 id="lasse">Lasse Engine</h2>
+          <p>A 2D game engine for TypeScript. You build and play your game in the same browser tab. It’s open source, and still early.</p>
+          <p class="go"><a class="main" href={LASSE}>See what it does</a></p>
+        </div>
+      </div></section>
+
+      <section class="band academy" aria-labelledby="academy"><div class="in">
+        <a class="pic" href={ACADEMY} tabindex="-1" aria-hidden="true"><img width="1280" height="850" src="/studio/academy-lesson.png" alt="" loading="lazy" /></a>
+        <div class="txt">
+          <h2 id="academy">Jacquard Academy</h2>
+          <p>A free programming course for beginners. Short lessons with code you can run on the page, and small games you build as you learn.</p>
+          <p class="go"><a class="main" href={ACADEMY}>Start learning</a></p>
+        </div>
+      </div></section>
+
+      <section class="in log" aria-labelledby="log">
+        <h2 id="log">Devlog</h2>
+        <p>How it all gets made, including what goes wrong.</p>
+        <ul>
+          {posts.map(({ id, data }) => <li><a href={`/devlog/${id}/`}>{data.title}</a><span>{SERIES[data.devlog]}, <time datetime={data.pubDate.toISOString()}>{day(data.pubDate)}</time></span></li>)}
+        </ul>
+        <p><a href="/devlog/">All posts</a></p>
+      </section>
+    </main>
+    <footer><div class="in"><span>© AllByte Studios</span><a href="/artwork/">Artwork</a><a href="/music/">Music</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span class="build">site {SITE_BUILD}</span></div></footer>
+  </div>
+</BaseLayout>
+<style>
+  .st { --ground: #eceff1; --ink: #1b2530; --soft: #51606e; --line: #c4ccd3; --title: "AllByteCustom", Georgia, serif;
+    background: var(--ground); color: var(--ink); min-height: 100vh; font: 1.0625rem/1.6 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Segoe UI", sans-serif; }
+  :global([data-theme="dark"]) .st { --ground: #161c23; --ink: #e3e8ec; --soft: #a3b0bb; --line: #35414c; }
+  .in { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.5rem); }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .top .in { display: flex; flex-wrap: wrap; gap: .4rem 2rem; align-items: center; justify-content: space-between; padding-block: 1rem; }
+  .word { font: 1.2rem var(--title); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; } nav a { text-decoration: none; padding: .3rem 0; } nav a:hover { text-decoration: underline; }
+  .intro { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.2rem, 6vw, 4rem); }
+  .intro h1 { font-size: clamp(2.8rem, 9vw, 6.5rem); }
+  .intro p { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 40rem; margin-top: 1.4rem; color: var(--soft); }
+
+  .band .in { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.2rem, 6vw, 4.5rem); }
+  .band h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); }
+  .txt > p { margin-top: 1rem; max-width: 34rem; }
+  .txt .go { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; margin-top: 1.6rem; }
+  .main { background: var(--act); color: var(--on); text-decoration: none; padding: .7rem 1.3rem; border-radius: 3px; } .main:hover { filter: brightness(1.12); }
+  .pic { display: block; } .pic :is(img, video) { display: block; width: 100%; height: auto; }
+
+  .nesis { --act: #8a2b21; --on: #f8edd2; color: #3a2c1b; background: #e7dcbd url("/home/1f41ebc796.jpg") center / cover; }
+  .nesis, .nesis .main { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+  .nesis h2 { color: #8a2b21; } .nesis .go { font-family: var(--title); } .nesis .main { font-family: var(--title); }
+  .nesis .pic { border: 1px solid #9a7736; padding: 5px; }
+
+  .lasse { --act: #e5b94e; --on: #1e222a; background: #1e222a; color: #d7dae0; }
+  .lasse .in { grid-template-columns: 5fr 7fr; } .lasse .pic { order: 2; border-top: 3px solid #e5b94e; }
+
+  .academy { --act: #15574a; --on: #f3f8f3; background: #cfe0cf; color: #16332c; }
+  .academy .pic { border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(21, 87, 74, .28); }
+
+  .log { padding-block: clamp(2.5rem, 7vw, 5rem); } .log h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); } .log > p { margin-top: .8rem; color: var(--soft); } .log > p a { color: var(--ink); }
+  ul { list-style: none; margin: 1.6rem 0; padding: 0; border-top: 1px solid var(--line); }
+  li { display: flex; gap: .2rem 2rem; justify-content: space-between; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  li a { font-size: 1.15rem; text-decoration: none; } li a:hover { text-decoration: underline; } li span { color: var(--soft); white-space: nowrap; font-size: .95rem; }
+  footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; } footer .in { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding-block: 1.4rem 2rem; }
+  .build { margin-left: auto; font: .78rem ui-monospace, Consolas, monospace; user-select: all; align-self: center; }
+  @media (max-width: 48rem) { .band .in, .lasse .in { grid-template-columns: 1fr; } .lasse .pic { order: 0; } li { flex-direction: column; } li span { white-space: normal; } .build { margin-left: 0; } }
+</style>

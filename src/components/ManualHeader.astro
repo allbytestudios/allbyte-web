@@ -21,7 +21,7 @@ interface Props {
   active?: string;
 }
 // The devlog belongs to the studio. Everything else with this header belongs to the game.
-const home = Astro.props.active === "/devlog/" ? "/" : "/nesis/";
+const home = Astro.props.active === "/devlog/" ? "/studio/" : "/";
 ---
 
 <header class="nav"><div class="nav-in">

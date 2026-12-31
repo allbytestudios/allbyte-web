@@ -1412,6 +1412,8 @@ export default defineConfig({
   // Scenarios moved into Saves; Players + Traffic merged into Audience; the
   // rest fall back to the console home.
   redirects: {
+    // The game had this address for a day, and may get it back.
+    "/nesis/": "/",
     "/test/scenarios/": "/test/saves/",
     "/test/play-funnel/": "/test/audience/",
     "/test/traffic/": "/test/audience/",

@@ -22,7 +22,7 @@ const fixture = Astro.url.searchParams.get("fixture") ?? undefined;
 >
   <main class="play-page">
     <nav class="play-nav">
-      <a href="/" class="back-link">&larr; Back</a>
+      <a href="/nesis/" class="back-link">&larr; Back</a>
       {fixture && <span class="fixture-label">Fixture: {fixture}</span>}
     </nav>
     <GodotEmbed client:load {fixture} />

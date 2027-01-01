@@ -2,39 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const devlogs = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/devlogs" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    category: z.enum(["engineering", "workflow", "strategy", "narrative", "craft"]),
-    devlog: z.enum(["chronicles", "godot-and-claude", "studio"]),
-    tags: z.array(z.string()).default([]),
-    heroImage: z.string().optional(),
-    draft: z.boolean().optional().default(false),
-    // Keep the post's page reachable by URL but hide it from every listing
-    // (devlog index + landing count). For posts parked indefinitely.
-    unlisted: z.boolean().optional().default(false),
-    // Target focus group — drives where the post gets syndicated and whether
-    // AI framing is allowed. "gamedev"/"players" posts must stay AI-free
-    // (the game-dev audience is AI-sensitive); "ai-dev" leans into it.
-    // `scripts/devlog-plan.js` reads this to say what to post where.
-    // "manifesto" (added 2026-07-21) is deliberately NOT a syndication target.
-    // These are the big-picture pieces that combine everything — gamedev, Godot,
-    // AI, test infra, the day-job-to-dream arc. The audience for that combination
-    // is vanishingly narrow today: they're written for the retrospective, worth a
-    // lot IF the studio succeeds and close to nothing before that. Tagging them
-    // as a normal audience made them look like un-posted backlog on the
-    // distribution board, which is why they kept surfacing as work to do.
-    // They get no venues by design — see private/marketing/devlog-distribution.json.
-    audience: z
-      .enum(["ai-dev", "gamedev", "players", "manifesto", "general"])
-      .optional()
-      .default("general"),
-  }),
-});
-
 // Walkthrough — one file per scene, synced from Quinn's authoring dir by
 // `npm run sync:walkthrough`. Contract with Quinn (2026-07-20):
 //
@@ -116,4 +83,4 @@ const walkthrough = defineCollection({
     .strict(),
 });
 
-export const collections = { devlogs, walkthrough };
+export const collections = { walkthrough };

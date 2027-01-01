@@ -52,7 +52,7 @@ shipping a Godot game to the browser — grab any piece on its own (all
 |------|--------------|
 | **[Web game build & deploy pipeline](#-the-web-game-pipeline-for-game-devs)** | Godot source → a cross-origin-isolated, key-obfuscated, browser-playable build on a CDN, hands-off: runtime-published channels, edge-gating for paid content, and deploys that boot-test themselves. Porting guide: [`docs/BRING_YOUR_OWN_GAME.md`](./docs/BRING_YOUR_OWN_GAME.md); runbook: [`DEPLOY.md`](./DEPLOY.md). |
 | **[Godot web-export key obfuscator](./scripts/obfuscate-godot-export.js)** | Godot ships the PCK script-encryption key as 32 bytes inside `index.wasm`, where static scanners can lift it. This XORs those bytes with a per-release mask and injects a fetch-time shim that un-masks them in memory — the WASM on disk yields nothing. Idempotent; drops into any Godot 4 web export. |
-| **[Godot 3 → 4 `.tscn` / `.tres` migrator](./scripts/migrate_g3_to_g4_tscn.py)** | Mechanizes the *silent-failure* class of G3→G4 breakage — the renames that parse cleanly in Godot 4 but quietly do nothing (`Sprite`→`Sprite2D`, `custom_*`→`theme_override_*`, `shader_param`→`shader_parameter`, StyleBoxTexture margins, missing font-size overrides, …). `--check` dry-runs, `--apply` rewrites. The story: [Godot 3.6 → 4.6: A Migration Built on Silent Failures](https://allbyte.studio/devlog/godot-3-to-4-retrospective/). |
+| **[Godot 3 → 4 `.tscn` / `.tres` migrator](./scripts/migrate_g3_to_g4_tscn.py)** | Mechanizes the *silent-failure* class of G3→G4 breakage — the renames that parse cleanly in Godot 4 but quietly do nothing (`Sprite`→`Sprite2D`, `custom_*`→`theme_override_*`, `shader_param`→`shader_parameter`, StyleBoxTexture margins, missing font-size overrides, …). `--check` dry-runs, `--apply` rewrites. The story: [Godot 3.6 → 4.6: A Migration Built on Silent Failures](./src/content/devlogs/godot-3-to-4-retrospective.md). |
 
 The pipeline's own supporting scripts (deploy, analytics, smoke tests) live under [the pipeline section](#-the-web-game-pipeline-for-game-devs) and in [`DEPLOY.md`](./DEPLOY.md).
 
@@ -63,25 +63,14 @@ The pipeline's own supporting scripts (deploy, analytics, smoke tests) live unde
 ### Public site
 | Page | What it is |
 |------|-----------|
-| [`/`](https://allbyte.studio/) | **Landing page** — an illuminated‑manual presentation of the game: hero video, the world, four gameplay pillars, the cast, and a small studio section at the foot. |
+| [`/`](https://allbyte.studio/) | **AllByte Studios** — the three products: The Chronicles of Nesis, [Jacquard Academy](https://jacquardacademy.com/) and Lasse Engine. |
+| [`/nesis`](https://allbyte.studio/nesis/) | **The game's page** — an illuminated‑manual presentation: hero video, the world, four gameplay pillars and the cast. |
+| [`/lasse-engine`](https://allbyte.studio/lasse-engine/) | **Lasse Engine** — what the 2D engine does and what it is used for. |
 | [`/play`](https://allbyte.studio/play/) | **Play in browser** — the Godot 4 WebAssembly build in a cross‑origin‑isolated iframe. One public build for everyone; a boot watchdog with stale‑cache self‑heal, mobile tap‑to‑fullscreen, and anonymous play‑depth beacons. |
 | [`/manual`](https://allbyte.studio/manual/) | **Instruction booklet** — a 90s‑boxed‑set manual teaching the game's systems. |
 | [`/chronicles_of_nesis`](https://allbyte.studio/chronicles_of_nesis/) | The game's story/pitch page. |
-| [`/walkthrough`](https://allbyte.studio/walkthrough/) | A scene‑by‑scene visual map of the game (video + stills of every scene, magazine‑scroll layout). |
-| [`/artwork`](https://allbyte.studio/artwork/) | Sprite gallery — Allies / Enemies / Bosses, animated GIFs generated from sprite sheets. |
-| [`/artwork#music`](https://allbyte.studio/artwork/#music) | Original soundtrack, with a music player that persists across page navigation. (Folded into Artwork in June 2026; `/music/` is now a redirect stub.) |
-| [`/fonts`](https://allbyte.studio/fonts/) | Showcase of **ModernGoth**, the studio's hand‑built typeface. |
-
-### Devlog
-A three‑stream devlog; every post gets an auto‑generated table of contents.
-| Page | Stream |
-|------|--------|
-| [`/devlog`](https://allbyte.studio/devlog/) | Hub / all posts |
-| [`/devlog/chronicles`](https://allbyte.studio/devlog/chronicles/) | Chronicles of Nesis game development |
-| [`/devlog/godot-and-claude`](https://allbyte.studio/devlog/godot-and-claude/) | Godot + AI pair‑programming |
-| [`/devlog/studio`](https://allbyte.studio/devlog/studio/) | Studio platform & infrastructure |
-| [`/self-hosting-with-claude`](https://allbyte.studio/self-hosting-with-claude/) | Long‑form architecture + cost writeup of this whole stack |
 | [`/changelog`](https://allbyte.studio/changelog/) | Deploy history / release notes |
+| [`/walkthrough`](https://allbyte.studio/walkthrough/) | A scene‑by‑scene visual map of the game (video + stills of every scene, magazine‑scroll layout). |
 
 ### Membership & community
 | Page | What it is |
@@ -129,13 +118,10 @@ An engine‑themed dashboard that surfaces the game‑side agent's live project 
   a **Heart** theme (warm/artisan); components take a `theme` prop to match context.
 - **Music player** — a cross‑page singleton driven by custom events, state in
   `sessionStorage`, exposed on `window` for cross‑component sync.
-- **Content collections** — devlog posts are Markdown with a typed frontmatter
-  schema (`category`, `devlog` stream, `tags`, `heroImage`, `draft`).
+- **Content collections** — the walkthrough is Markdown with a typed frontmatter schema.
 - **Cross‑origin isolation** — `/play` sets COOP/COEP so the Godot iframe can use
   `SharedArrayBuffer` (required by the WASM build). Enforced by CloudFront in
   prod and dev middleware locally.
-
-Full narrative + cost breakdown: **[Self‑Hosting with Claude](https://allbyte.studio/self-hosting-with-claude/)**.
 
 ---
 
@@ -340,9 +326,9 @@ node scripts/push-channel.js --manifest <path> [--promote] [--dry-run]
 src/
   pages/        Astro routes (see Feature tour)
   components/   Svelte islands + Astro components
-  layouts/      BaseLayout, ManualLayout (manual/devlog), ConsoleLayout (/test/)
+  layouts/      BaseLayout, ManualLayout (changelog, walkthrough), ConsoleLayout (/test/)
   lib/          reactive stores (auth, saves), data layer, gameVersions, tiers
-  content/      devlog Markdown collections
+  content/      walkthrough Markdown; devlog posts (source only, not on the site)
   data/         generated game/version/asset metadata (committed)
 scripts/        asset sync, obfuscation, deploy pipeline, Godot 3→4 migrator
 deploy/         reusable game-deploy IaC (CodeBuild exporter + image-CI role)

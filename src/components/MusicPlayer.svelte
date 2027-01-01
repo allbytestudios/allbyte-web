@@ -235,7 +235,7 @@
         &#x21BB;
       </button>
 
-      <a href="/music/" class="track-title" title="Go to music page">{formatName(currentTrack.name)}</a>
+      <span class="track-title">{formatName(currentTrack.name)}</span>
 
       <input
         type="range"

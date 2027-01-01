@@ -1,7 +1,7 @@
 ---
 /**
  * ManualLayout.astro — one wrapper for every "illuminated manual" page that
- * isn't the homepage: /changelog/, /devlog/, /walkthrough/, /artwork/.
+ * isn't the game's page (/nesis/): /changelog/, /walkthrough/.
  *
  * Before this, those pages used BaseLayout + PageHeader and picked up none of
  * the redesign — no parchment, no ink palette, no serif display type, no theme
@@ -25,8 +25,7 @@ interface Props {
   description?: string;
   /** Route to mark current in the nav, e.g. "/changelog/". */
   active?: string;
-  /** Forwarded to BaseLayout — used by DRAFT devlog posts, which are built and
-   *  reachable for in-place admin preview but must stay out of search. */
+  /** Forwarded to BaseLayout: reachable, but kept out of search. */
   noindex?: boolean;
 }
 const { title, description, active, noindex } = Astro.props;
@@ -41,12 +40,12 @@ const { title, description, active, noindex } = Astro.props;
     <footer><div class="wrap">
       <div class="fnav">
         <a href="/play/">Play</a>
-        <a href="/#pitch">Gameplay</a>
-        <a href="/#creation">Characters</a>
+        <a href="/nesis/#pitch">Gameplay</a>
+        <a href="/nesis/#creation">Characters</a>
         <a href="/manual/">Game Manual</a>
         {/* Strategy Guide removed from player-facing nav 2026-10-07 (unfinished);
             still reachable by URL and from the Dev Console. */}
-        <a href="/studio/">AllByte Studios</a>
+        <a href="/">AllByte Studios</a>
       </div>
       <div class="cr">The Chronicles of Nesis · © AllByte Studios · Made and shared in the open.</div>
     </div></footer>

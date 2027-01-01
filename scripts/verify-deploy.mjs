@@ -48,17 +48,15 @@ const PLAYER_PAGES = [
   "/",
   "/play/",
   "/manual/",
-  "/artwork/",
+  "/nesis/",
+  "/lasse-engine/",
   "/walkthrough/",
   "/chronicles_of_nesis/",
   "/changelog/",
-  // Hidden from search but must still RESOLVE — it is linked from the README,
-  // which is where its readers come from, and it redirects to /devlog/studio/.
-  "/self-hosting-with-claude/",
 ];
 
 /** One of each, to prove the search-visibility rules actually shipped. */
-const MUST_BE_HIDDEN = "/devlog/";
+const MUST_BE_HIDDEN = "/changelog/";
 const MUST_BE_VISIBLE = "/manual/";
 
 const results = [];

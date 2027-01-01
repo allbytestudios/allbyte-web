@@ -22,6 +22,9 @@ class AuthStore {
 export const auth = new AuthStore();
 
 export function oauthLogin(provider: "google" | "discord" | "patreon") {
+  // The login always comes back to "/", the studio's page. Remember where it
+  // started, so that someone who logs in from the game's page gets back there.
+  try { sessionStorage.setItem("allbyte_login_from", window.location.pathname); } catch { /* lands on "/" */ }
   window.location.href = `${API}/auth/oauth/${provider}`;
 }
 
@@ -47,6 +50,7 @@ export async function initAuth() {
 
   // Check for OAuth callback token in URL hash
   const hash = window.location.hash;
+  let cameFromLogin = false;
   if (hash) {
     const params = new URLSearchParams(hash.substring(1));
     const oauthToken = params.get("token");
@@ -54,6 +58,7 @@ export async function initAuth() {
     history.replaceState(null, "", window.location.pathname + window.location.search);
     if (oauthToken) {
       localStorage.setItem("allbyte_token", oauthToken);
+      cameFromLogin = true;
     }
   }
 
@@ -77,6 +82,18 @@ export async function initAuth() {
     // API unreachable
   }
   auth.authReady = true;
+
+  if (cameFromLogin && auth.currentUser) {
+    let from: string | null = null;
+    try {
+      from = sessionStorage.getItem("allbyte_login_from");
+      sessionStorage.removeItem("allbyte_login_from");
+    } catch { /* stay here */ }
+    if (from && /^\/(?!\/)/.test(from) && from !== window.location.pathname) {
+      window.location.replace(from);
+      return;
+    }
+  }
 
   // Handle pending action from OAuth redirect
   if (auth.currentUser) {

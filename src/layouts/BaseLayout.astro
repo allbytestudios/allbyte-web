@@ -169,7 +169,7 @@ const robots = noindex || isNoIndexPath(Astro.url.pathname) ? "noindex,follow" :
           }
           var justAuthed = false;
           try { justAuthed = sessionStorage.getItem("ab_oauth_landing") === "1"; } catch (e) {}
-          if (inStandalone && window.location.pathname === "/" && !justAuthed) {
+          if (inStandalone && (window.location.pathname === "/" || window.location.pathname === "/nesis/") && !justAuthed) {
             window.location.replace("/play/");
           }
         } catch (e) {}

@@ -1,7 +1,7 @@
 ---
 /**
  * ManualHeader.astro — the illuminated-manual header for every page that isn't
- * the homepage (/changelog/, /devlog/, /walkthrough/, /artwork/, /test/*).
+ * the homepage (/changelog/, /walkthrough/, /test/*).
  *
  * Owner 2026-08-07: from inside one of these pages, the only navigation that
  * makes sense is getting back out. It used to mirror the homepage's nav and
@@ -20,8 +20,8 @@ interface Props {
   /** Accepted for call-site compatibility; there is no sibling nav to mark. */
   active?: string;
 }
-// The devlog belongs to the studio. Everything else with this header belongs to the game.
-const home = Astro.props.active === "/devlog/" ? "/studio/" : "/";
+// Every page with this header belongs to the game.
+const home = "/nesis/";
 ---
 
 <header class="nav"><div class="nav-in">

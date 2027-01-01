@@ -1122,7 +1122,7 @@
       }, 200);
     } else {
       // Browser tab — go home.
-      window.location.href = "/";
+      window.location.href = "/nesis/";
     }
   }
 
@@ -3216,7 +3216,7 @@
     <DownloadGate
       mode={gateMode}
       oncontinue={consentToDownload}
-      oncancel={() => (window.location.href = "/")}
+      oncancel={() => (window.location.href = "/nesis/")}
     />
   {:else if !allowed}
     <!-- INSTANT BOOT SHELL. `allowed` only flips inside onMount, and the

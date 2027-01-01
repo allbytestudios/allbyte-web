@@ -26,6 +26,21 @@ const code = `private ask(visitor: Character): void {
         <p>A 2D game engine for TypeScript. You build your game in the browser, and play it in the same tab.</p>
         <p class="go"><a class="main" href={LASSE_SOURCE}>Get the source</a><a href={ACADEMY}>Learn with it at Jacquard Academy</a></p>
       </div>
+      <section class="in uses">
+        <h2>What you can use it for</h2>
+        <div class="use">
+          <img width="1600" height="879" src="/studio/lasse-play.webp" alt="A small game in the browser. Its rule for damage is open on the left, and the running game with a fox and a bear is on the right." />
+          <div><h3>Make a small game in a tab</h3><p>Code, scenes and the running game sit side by side. Change a rule, press Run, and play the result.</p></div>
+        </div>
+        <div class="use">
+          <img width="1280" height="850" src="/studio/academy-lesson.png" alt="A lesson about loops at Jacquard Academy, with a program and its output." loading="lazy" />
+          <div><h3>Learn to program</h3><p>Jacquard Academy runs on it. Lessons are notebooks with programs to run, and the milestones are small games you build one function at a time.</p><p><a href={ACADEMY}>Visit Jacquard Academy</a></p></div>
+        </div>
+        <div class="two">
+          <div><h3>Let a program play</h3><p>The same steps and the same keys always give the same game. So a game can be recorded, repeated and tested, and an AI can play it through the same controls as a person.</p></div>
+          <div><h3>Draw rooms and shapes by eye</h3><p>Sprite sheets, animations, collision shapes and rooms have a visual editor in the browser.</p></div>
+        </div>
+      </section>
       <section class="show"><div class="in">
         <figure><figcaption>This script…</figcaption><pre tabindex="0"><code>{code}</code></pre></figure>
         <figure><figcaption>…asks the question in this room</figcaption><img width="1200" height="900" src="/studio/lasse-room.png" alt="A room in a small game. Robin asks: Would you like a cup of tea? The answers are Yes, please and No, thank you." /></figure>
@@ -34,10 +49,8 @@ const code = `private ask(visitor: Character): void {
         <h2>What it has today</h2>
         <dl>
           <div><dt>Rooms and characters</dt><dd>Rooms are built from nodes and small scripts, with collision, animation, cameras, sound and conversations.</dd></div>
-          <div><dt>A visual editor</dt><dd>Sprite sheets, animations, collision shapes and rooms, all edited in the browser.</dd></div>
           <div><dt>A code editor</dt><dd>It compiles TypeScript on the page and runs it in a sandbox. There’s a Vim mode too.</dd></div>
           <div><dt>Notebooks</dt><dd>Text, programs, results and tests in one file. The Academy’s new lessons are written in them.</dd></div>
-          <div><dt>Games that repeat exactly</dt><dd>The same keys and the same seed always give the same game, so you can record it, replay it and test it.</dd></div>
           <div><dt>A WebAssembly core</dt><dd>Collision, animation and drawing order run in WebAssembly. You write your game in TypeScript.</dd></div>
         </dl>
       </section>
@@ -66,9 +79,12 @@ const code = `private ask(visitor: Character): void {
   figure { margin: 0; min-width: 0; display: flex; flex-direction: column; } figcaption { padding-bottom: .7rem; color: #a9b1bd; }
   pre { flex: 1; margin: 0; padding: 1.2rem; overflow: auto; background: #1e222a; border-top: 3px solid var(--amber); font: .9rem/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; } img { display: block; width: 100%; height: auto; border-top: 3px solid var(--amber); }
   h2 { font-size: 1.6rem; line-height: 1.2; margin: 0; font-weight: 650; } section.in { padding-block: clamp(2.2rem, 6vw, 4rem); }
+  h3 { font-size: 1.3rem; line-height: 1.25; margin: 0; font-weight: 650; } .uses p { margin-top: .6rem; color: #b4bbc6; } .uses a { color: var(--amber); }
+  .use { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(1.6rem, 4vw, 2.8rem); } .use + .use { grid-template-columns: 5fr 7fr; } .use + .use img { order: 2; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(1.5rem, 5vw, 4rem); margin-top: clamp(1.8rem, 5vw, 3.2rem); }
   dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(1.5rem, 5vw, 4rem); margin: 1.4rem 0 0; } dl div { border-top: 1px solid var(--line); padding: 1.1rem 0 1.4rem; }
   dt { font-weight: 650; } dd { margin: .25rem 0 0; color: #b4bbc6; }
   .early { padding-top: 0 !important; } .early p { max-width: 42rem; margin-top: .9rem; }
   footer { border-top: 1px solid var(--line); color: #a9b1bd; font-size: .95rem; } footer .in { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding-block: 1.4rem 2rem; }
-  @media (max-width: 48rem) { .show .in, dl { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) { .show .in, dl, .use, .use + .use, .two { grid-template-columns: 1fr; } .use + .use img { order: 0; } }
 </style>

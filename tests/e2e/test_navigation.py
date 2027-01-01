@@ -5,14 +5,9 @@ import pytest
 PAGES = [
     ("/", "index"),
     ("/play/", "play"),
-    ("/music/", "music"),
-    ("/artwork/", "artwork"),
-    ("/fonts/", "fonts"),
+    ("/nesis/", "nesis"),
+    ("/lasse-engine/", "lasse-engine"),
     ("/subscribe/", "subscribe"),
-    ("/self-hosting-with-claude/", "self-hosting"),
-    ("/devlog/chronicles/", "devlog chronicles"),
-    ("/devlog/godot-and-claude/", "devlog godot-and-claude"),
-    ("/devlog/studio/", "devlog studio"),
 ]
 
 
@@ -27,5 +22,32 @@ def test_page_loads(page, base_url, path, name):
 
 def test_trailing_slash_redirect(page, base_url):
     """Pages without trailing slash should redirect to trailing slash version."""
-    resp = page.goto(f"{base_url}/music", wait_until="domcontentloaded")
-    assert "/music/" in page.url, f"Expected trailing slash redirect, got {page.url}"
+    resp = page.goto(f"{base_url}/subscribe", wait_until="domcontentloaded")
+    assert "/subscribe/" in page.url, f"Expected trailing slash redirect, got {page.url}"
+
+
+def test_front_page_links_to_each_product(page, base_url):
+    """The front page describes the three products and links to each one."""
+    page.goto(f"{base_url}/", wait_until="domcontentloaded")
+    for heading, href in [
+        ("The Chronicles of Nesis", "/nesis/"),
+        ("Jacquard Academy", "https://jacquardacademy.com/"),
+        ("Lasse Engine", "/lasse-engine/"),
+    ]:
+        band = page.locator("section", has=page.get_by_role("heading", name=heading))
+        assert band.locator(f'.txt a[href="{href}"]').count() == 1, f"{heading} has no link to {href}"
+
+
+@pytest.mark.parametrize("old,new", [
+    ("/studio/", "/"),
+    ("/devlog/", "/"),
+    ("/devlog/from-zero-to-steam/", "/"),
+    ("/self-hosting-with-claude/", "/"),
+    ("/artwork/", "/nesis/"),
+    ("/music/", "/nesis/"),
+    ("/fonts/", "/nesis/"),
+])
+def test_old_addresses_lead_on(page, base_url, old, new):
+    """Pages that came off the site lead to the page that took their place."""
+    page.goto(f"{base_url}{old}", wait_until="domcontentloaded")
+    page.wait_for_url(f"{base_url}{new}")

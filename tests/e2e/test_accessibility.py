@@ -135,12 +135,6 @@ def test_images_have_alt_attributes(page, base_url):
 
 
 PAGES_WITH_BACK = [
-    "/devlog/chronicles/",
-    "/devlog/godot-and-claude/",
-    "/devlog/studio/",
-    "/artwork/",
-    "/music/",
-    "/fonts/",
     "/subscribe/",
     "/play/",
 ]
@@ -174,66 +168,13 @@ def test_back_button_touch_target_mobile(browser, base_url, path):
         context.close()
 
 
-def test_breadcrumbs_visible_on_desktop(browser, base_url):
-    """At 1280px viewport, devlog post pages show breadcrumbs."""
-    context = browser.new_context(viewport={"width": 1280, "height": 800})
-    p = context.new_page()
-    try:
-        p.goto(f"{base_url}/devlog/from-zero-to-steam/", wait_until="domcontentloaded")
-        breadcrumbs = p.query_selector(".breadcrumbs")
-        assert breadcrumbs is not None, "Breadcrumbs nav not found on devlog post page"
-        # Verify it's actually visible (not display:none)
-        is_visible = p.evaluate("(el) => getComputedStyle(el).display !== 'none'", breadcrumbs)
-        assert is_visible, "Breadcrumbs are hidden at desktop viewport"
-        # Should have at least one breadcrumb link
-        crumb_links = p.query_selector_all(".breadcrumbs a")
-        assert len(crumb_links) >= 1, "Breadcrumbs has no links"
-    finally:
-        context.close()
-
-
-def test_breadcrumbs_hidden_on_mobile(browser, base_url):
-    """At 375px viewport, breadcrumbs are hidden in favor of mobile back button."""
-    context = browser.new_context(viewport={"width": 375, "height": 667})
-    p = context.new_page()
-    try:
-        p.goto(f"{base_url}/devlog/from-zero-to-steam/", wait_until="domcontentloaded")
-        breadcrumbs = p.query_selector(".breadcrumbs")
-        if breadcrumbs:
-            # Check if any ancestor has display:none (breadcrumbs are inside .header-nav-desktop)
-            box = breadcrumbs.bounding_box()
-            assert box is None or box["width"] == 0, "Breadcrumbs should be hidden at mobile viewport"
-        # Mobile back button should be visible (has a bounding box)
-        mobile_back = p.query_selector(".back-link-mobile")
-        assert mobile_back is not None, "No mobile back button on devlog post page"
-        box = mobile_back.bounding_box()
-        assert box is not None and box["width"] > 0, "Mobile back button is hidden"
-    finally:
-        context.close()
-
-
-def test_breadcrumb_links_navigate(page, base_url):
-    """Clicking a breadcrumb navigates to the right page."""
-    page.set_viewport_size({"width": 1280, "height": 800})
-    page.goto(f"{base_url}/devlog/from-zero-to-steam/", wait_until="domcontentloaded")
-    # Verify the breadcrumb link points to the right place (rather than clicking
-    # which can be intercepted by Astro view transitions in the test runner)
-    home_link = page.query_selector('.breadcrumbs a[href="/"]')
-    assert home_link is not None, "Home breadcrumb link not found"
-    href = home_link.get_attribute("href")
-    assert href == "/", f"Expected breadcrumb to point to /, got {href}"
-
-
 # === Phase 3: Font Sizes & Heading Hierarchy ===
 
 
 PAGES_FOR_FONTS = [
     "/",
-    "/devlog/chronicles/",
-    "/devlog/from-zero-to-steam/",
-    "/artwork/",
-    "/music/",
-    "/fonts/",
+    "/nesis/",
+    "/lasse-engine/",
     "/subscribe/",
 ]
 
@@ -267,7 +208,7 @@ def test_no_text_below_12px(page, base_url, path):
     assert too_small == [], f"Text below 12px on {path}: {too_small}"
 
 
-@pytest.mark.parametrize("path", ["/", "/devlog/chronicles/", "/devlog/from-zero-to-steam/", "/artwork/", "/subscribe/"])
+@pytest.mark.parametrize("path", ["/", "/nesis/", "/lasse-engine/", "/subscribe/"])
 def test_heading_hierarchy(page, base_url, path):
     """Headings should not skip levels (e.g., h1 → h3)."""
     page.goto(f"{base_url}{path}", wait_until="domcontentloaded")
@@ -290,7 +231,7 @@ def test_no_horizontal_scroll_mobile(browser, base_url):
     context = browser.new_context(viewport={"width": 375, "height": 667})
     p = context.new_page()
     try:
-        for path in ["/", "/devlog/chronicles/", "/devlog/from-zero-to-steam/", "/music/", "/subscribe/"]:
+        for path in ["/", "/nesis/", "/lasse-engine/", "/subscribe/"]:
             p.goto(f"{base_url}{path}", wait_until="domcontentloaded")
             p.wait_for_load_state("networkidle")
             scroll_width = p.evaluate("document.documentElement.scrollWidth")

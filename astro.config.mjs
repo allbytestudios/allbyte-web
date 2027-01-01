@@ -11,46 +11,15 @@ import remarkWalkthroughDirectives from "./scripts/remark-walkthrough-directives
 import { isNoIndexPath } from "./src/lib/seo.mjs";
 import { deployTrigger } from "./scripts/lib/deploy-endpoint.mjs";
 
-// Draft devlog URLs, derived from frontmatter at BUILD time.
-//
-// Drafts are deliberately BUILT and deployed — an admin previews them in place
-// at their real URL, with the body CSS-gated behind body.is-admin (see
-// devlog/[...slug].astro). So they are reachable, which is exactly why they
-// must be kept out of the sitemap and carry noindex: a half-written post is the
-// worst possible thing for a stranger to meet in search results.
-//
-// Scanned rather than hand-listed so un-drafting a post removes it from this
-// set automatically, with no second place to remember to edit. The route is
-// /devlog/<file-id>/ (flat .md files, slug === post.id) and trailingSlash is
-// "always", so the trailing slash here is not optional.
-function draftDevlogPaths() {
-  const dir = new URL("./src/content/devlogs/", import.meta.url);
-  let files = [];
-  try {
-    files = readdirSync(dir).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
-  } catch {
-    return new Set(); // no collection dir (fresh clone / partial checkout)
-  }
-  const drafts = new Set();
-  for (const file of files) {
-    let raw = "";
-    try {
-      raw = readFileSync(new URL(file, dir), "utf8");
-    } catch {
-      continue;
-    }
-    // Only inspect the frontmatter block — "draft: true" appearing in prose
-    // (these posts discuss drafting) must not pull a published post out.
-    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw);
-    if (!fm) continue;
-    if (/^draft:\s*true\s*$/m.test(fm[1])) {
-      drafts.add(`/devlog/${file.replace(/\.mdx?$/, "")}/`);
-    }
-  }
-  return drafts;
-}
-
-const DRAFT_DEVLOG_PATHS = draftDevlogPaths();
+// The devlog came off the site on 2027-01-01. Its posts are still in
+// src/content/devlogs/, and each old address leads to the front page: a missing
+// page gets the front page with a 200 anyway, and a redirect says so honestly.
+const OLD_DEVLOG = Object.fromEntries(
+  ["", "chronicles/", "godot-and-claude/", "studio/",
+    ...readdirSync(new URL("./src/content/devlogs/", import.meta.url))
+      .filter((f) => f.endsWith(".md")).map((f) => `${f.slice(0, -3)}/`),
+  ].map((path) => [`/devlog/${path}`, "/"]),
+);
 
 // SITE build stamp — distinct from the GAME version in game-version.json.
 // The two move independently: a site deploy ships new Astro/Svelte output while
@@ -1412,8 +1381,13 @@ export default defineConfig({
   // Scenarios moved into Saves; Players + Traffic merged into Audience; the
   // rest fall back to the console home.
   redirects: {
-    // The game had this address for a day, and may get it back.
-    "/nesis/": "/",
+    // The front page is the studio's since 2027-01-01, and the game's is /nesis/.
+    "/studio/": "/",
+    "/artwork/": "/nesis/",
+    "/music/": "/nesis/",
+    "/fonts/": "/nesis/",
+    "/self-hosting-with-claude/": "/",
+    ...OLD_DEVLOG,
     "/test/scenarios/": "/test/saves/",
     "/test/play-funnel/": "/test/audience/",
     "/test/traffic/": "/test/audience/",
@@ -1431,7 +1405,7 @@ export default defineConfig({
     // Sitemap: the public, indexable surface only.
     //
     // The filter is a PREDICATE, not a maintained blocklist — adding a page
-    // under /test/ or drafting a devlog post removes it from the sitemap with
+    // under /test/ removes it from the sitemap with
     // no edit here. It shares isNoIndexPath() with the <meta name="robots">
     // tag in BaseLayout, so a page can never be noindex-ed and simultaneously
     // advertised for crawling.
@@ -1450,7 +1424,6 @@ export default defineConfig({
           /* already a path */
         }
         if (isNoIndexPath(path)) return false;
-        if (DRAFT_DEVLOG_PATHS.has(path)) return false;
         return true;
       },
       // Relative emphasis across the pages that ARE indexed (owner 2026-10-06).
@@ -1469,15 +1442,13 @@ export default defineConfig({
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         const priority =
-          path === "/" || path === "/play/"
+          ["/", "/nesis/", "/play/"].includes(path)
             ? 1.0
             : path === "/manual/"
               ? 0.9
-              : path === "/artwork/"
-                ? 0.8
-                : ["/walkthrough/", "/chronicles_of_nesis/", "/fonts/"].includes(path)
-                  ? 0.6
-                  : 0.5;
+              : ["/lasse-engine/", "/chronicles_of_nesis/"].includes(path)
+                ? 0.6
+                : 0.5;
         return { ...item, priority };
       },
     }),

@@ -66,6 +66,10 @@ export interface Traffic {
   game_minutes_daily?: [string, number][];
   /** Longest sessions as [day, minutes], no addresses. Aggregate only. */
   game_sessions?: [string, number][];
+  /** Per address: [host, visits, page views]. Missing in aggregates from before 2027-01-01. */
+  sites?: [string, number, number][];
+  /** Everything each distribution served, bots and files included. The Academy has only this: no visits are logged there. */
+  totals?: { name: string; requests: number; bytes: number }[];
   top_pages: [string, number, string][];
   section_totals: [string, number][];
   entry_sources: [string, number][];
@@ -78,11 +82,12 @@ export interface Traffic {
 // chart (page section) and the Sankey (node colouring is baked server-side).
 export const SECTION_COLOR: Record<string, string> = {
   home: "#a7f3d0", play: "#5eead4", devlog: "#7dd3fc",
-  console: "#c4b5fd", other: "#fcd34d",
+  console: "#c4b5fd", other: "#fcd34d", nesis: "#fda4af", lasse: "#fbbf24",
 };
 export const SECTION_LABEL: Record<string, string> = {
   home: "Home", play: "Play", devlog: "Devlog",
   console: "Dev console", other: "Other pages",
+  nesis: "Chronicles of Nesis", lasse: "Lasse Engine",
 };
 
 /** Admin-gated fetch. Returns null when there's no aggregate yet. */

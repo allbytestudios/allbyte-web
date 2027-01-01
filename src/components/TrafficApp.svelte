@@ -92,6 +92,34 @@
       </div>
     </div>
 
+    {#if data.sites && data.totals}
+      <section>
+        <h3>By site</h3>
+        <div class="cols2">
+          <table>
+            <thead><tr><th>Address</th><th class="tnum">Visits</th><th class="tnum">Page views</th></tr></thead>
+            <tbody>
+              {#each data.sites as [host, visits, views] (host)}
+                <tr><td>{host}</td><td class="tnum">{visits.toLocaleString()}</td><td class="tnum">{views.toLocaleString()}</td></tr>
+              {/each}
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th>Everything served</th><th class="tnum">Requests</th><th class="tnum">GB</th></tr></thead>
+            <tbody>
+              {#each data.totals as t (t.name)}
+                <tr><td>{t.name}</td><td class="tnum">{t.requests.toLocaleString()}</td><td class="tnum">{(t.bytes / 1e9).toFixed(1)}</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+        <p class="cap after">
+          The right side counts bots, files and game downloads too. Jacquard Academy is only there, because its privacy
+          page promises that no log of visits is kept.
+        </p>
+      </section>
+    {/if}
+
     <!-- Top pages -->
     <section>
       <h3>Pages hit most <span class="sub">(human page views · <code>/test/</code> is this console, not public)</span></h3>
@@ -218,6 +246,7 @@
   section { margin-top: 1.9rem; }
   h3 { color: var(--crimson); font-size: 1rem; margin: 0 0 0.6rem; font-weight: 700; }
   .cap { color: var(--ink-soft); font-size: 0.82rem; margin: 0 0 0.9rem; max-width: 78ch; line-height: 1.5; }
+  .cap.after { margin: 0.7rem 0 0; }
   .cap b, .foot b { color: var(--ink-soft); }
   code { background: var(--paperblend); padding: 0 0.3rem; border-radius: 3px; }
 

@@ -70,6 +70,19 @@ export interface Traffic {
   sites?: [string, number, number][];
   /** Everything each distribution served, bots and files included. The Academy has only this: no visits are logged there. */
   totals?: { name: string; requests: number; bytes: number }[];
+  /**
+   * Jacquard Academy's own daily totals. A browser counts once a day, and no one is identified, so these are browsers
+   * and not people. The last 30 days, and `months` a year. `days` is [day, visitors, new, started or finished a
+   * lesson, minutes in lessons], `sessions` is [minutes, how many lasted at least that], and `lessons` is
+   * [name, started, finished, minutes].
+   */
+  academy?: {
+    since: string | null;
+    days: [string, number, number, number, number][];
+    months: [string, number][];
+    sessions: [number, number][];
+    lessons: [string, number, number, number][];
+  };
   top_pages: [string, number, string][];
   section_totals: [string, number][];
   entry_sources: [string, number][];

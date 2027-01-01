@@ -114,9 +114,63 @@
           </table>
         </div>
         <p class="cap after">
-          The right side counts bots, files and game downloads too. Jacquard Academy is only there, because its privacy
-          page promises that no log of visits is kept.
+          The right side counts bots, files and game downloads too. Jacquard Academy keeps no log of visits, so it has
+          its own totals below.
         </p>
+      </section>
+    {/if}
+
+    {#if data.academy}
+      {@const a = data.academy}
+      {@const sum = (i: 1 | 2 | 3 | 4) => a.days.reduce((n, day) => n + day[i], 0)}
+      {@const top = Math.max(1, ...a.days.map((d) => d[1]))}
+      {@const sessions = a.sessions[0][1]}
+      {@const most = Math.max(1, ...a.lessons.map((l) => l[3]))}
+      <section>
+        <h3>Jacquard Academy <span class="sub">(last 30 days)</span></h3>
+        {#if !a.since}
+          <p class="cap">Nothing counted yet.</p>
+        {:else}
+          <div class="cards">
+            <div class="card accent">
+              <div class="num">{(a.months.at(-1)?.[1] ?? 0).toLocaleString()}</div>
+              <div class="lbl">Visitors in {a.months.at(-1)?.[0]} <span class="sub">each browser once; {sum(2).toLocaleString()} new in 30 days</span></div>
+            </div>
+            <div class="card"><div class="num">{sessions.toLocaleString()}</div><div class="lbl">Lesson sessions <span class="sub">a minute or more</span></div></div>
+            <div class="card"><div class="num">{sessions ? Math.round(sum(4) / sessions) : 0}<span class="pctsign"> min</span></div><div class="lbl">Average session <span class="sub">active time in lessons</span></div></div>
+            <div class="card"><div class="num">{(sum(4) / 60).toFixed(1)}<span class="pctsign"> h</span></div><div class="lbl">In lessons <span class="sub">all visitors together</span></div></div>
+          </div>
+          <div class="days" role="img" aria-label="Academy visitors per day, and how many of them started or finished a lesson">
+            {#each a.days as [day, visitors, fresh, learners, minutes] (day)}
+              <div class="day" title="{day}: {visitors} visitors, {fresh} new, {learners} started or finished a lesson, {minutes} minutes in lessons">
+                <i style="height:{(visitors / top) * 100}%"></i><b style="height:{(Math.min(learners, visitors) / top) * 100}%"></b>
+              </div>
+            {/each}
+          </div>
+          <p class="cap">Visitors per day, up to {top}. The dark part started or finished a lesson that day.</p>
+          <p class="cap">
+            How long sessions last:
+            {#each a.sessions.slice(1) as [minutes, n], i (minutes)}{i ? ", " : " "}<b>{sessions ? Math.round((n / sessions) * 100) : 0}%</b> reach {minutes} min{/each}.
+          </p>
+          <table>
+            <thead><tr><th>Lesson</th><th>Time spent</th><th class="tnum">Minutes</th><th class="tnum">Started</th><th class="tnum">Finished</th></tr></thead>
+            <tbody>
+              {#each a.lessons as [name, started, finished, minutes] (name)}
+                <tr>
+                  <td>{name}</td>
+                  <td class="spent"><div class="bar"><div class="fill learn" style="width:{(minutes / most) * 100}%"></div></div></td>
+                  <td class="tnum">{minutes.toLocaleString()}</td><td class="tnum">{started.toLocaleString()}</td><td class="tnum">{finished.toLocaleString()}</td>
+                </tr>
+              {:else}
+                <tr><td colspan="5">No lesson used yet.</td></tr>
+              {/each}
+            </tbody>
+          </table>
+          <p class="cap after">
+            Counted since {a.since}. These are browsers, not people: someone on two devices counts twice, and a
+            shared computer counts once. Browsers that ask not to be tracked aren’t counted.
+          </p>
+        {/if}
       </section>
     {/if}
 
@@ -236,7 +290,7 @@
   .btn:hover { background: var(--paperblend); }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
-  .card { background: #131a26; border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; }
+  .card { background: var(--paperblend); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; }
   .num { font-size: 1.7rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .card.accent .num { color: var(--crimson); }
   .pctsign { font-size: 1rem; }
@@ -271,6 +325,12 @@
   :global(.traffic .nl) { fill: var(--ink); font-size: 11.5px; paint-order: stroke; stroke: #0c1420; stroke-width: 3px; }
   :global(.traffic .nlm) { fill: #cfe6ff; }
   :global(.traffic .nlp) { fill: var(--ink-soft); font-size: 10px; }
+
+  .days { display: flex; gap: 3px; height: 90px; margin: 1.1rem 0 0.5rem; border-bottom: 1px solid var(--rule); }
+  .day { flex: 1; position: relative; }
+  .day i, .day b { position: absolute; inset: auto 0 0; border-radius: 2px 2px 0 0; background: #9dbfae; }
+  .day b, .fill.learn { background: #1f6f54; }
+  td.spent { width: 32%; padding-right: 1rem; }
 
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }

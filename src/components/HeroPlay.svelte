@@ -7,6 +7,7 @@
   import { onMount } from "svelte";
   import { auth } from "../lib/auth.svelte.ts";
   import { isAdmin } from "../lib/tier.ts";
+  import { SITE, onOwnAddress } from "../lib/products";
   import {
     GAME_VERSIONS,
     defaultVersion,
@@ -21,6 +22,7 @@
   let open = $state(false);
 
   onMount(async () => {
+    if (onOwnAddress()) return;
     try {
       const r = await fetch("/godot/channels.json", { cache: "no-store" });
       if (r.ok) runtime = await r.json();
@@ -34,6 +36,7 @@
   // ~300ms DOM rasterization. Re-primed on Play hover/press (below); dropped on
   // resize so a wrong-sized snapshot is never reused.
   onMount(() => {
+    if (onOwnAddress()) return;
     const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 1200));
     const cancelIdle = (window as any).cancelIdleCallback || clearTimeout;
     const handle = idle(() => {
@@ -101,9 +104,15 @@
   let pagePrefetched = false;
   /** Idempotent — safe to call from hover, press and click alike. */
   function warmPlayPage(id: string) {
-    if (pagePrefetched) return;
+    if (pagePrefetched || onOwnAddress()) return;
     pagePrefetched = true;
     prefetchPlayPage(`/play/?v=${encodeURIComponent(id)}`);
+  }
+
+  function warm(id: string) {
+    if (onOwnAddress()) return;
+    primeHeroSnapshot();
+    warmPlayPage(id);
   }
 
   function prefetchGame(id: string) {
@@ -158,7 +167,16 @@
     }
   }
 
+  /** On chroniclesofnesis.com, Play leads to allbyte.studio, where the saves are. The page can't warm the game up or
+   *  hand the dissolve over from here, and /play/ picks the build itself. The ?ref= tag of the visit goes along. */
+  function playFromOwnAddress() {
+    let ref: string | null = null;
+    try { ref = sessionStorage.getItem("ab_ref"); } catch { /* no tag */ }
+    window.location.href = `${SITE}/play/` + (ref ? `?ref=${encodeURIComponent(ref)}` : "");
+  }
+
   function play(id: string) {
+    if (onOwnAddress()) return playFromOwnAddress();
     pendingUrl = `/play/?v=${encodeURIComponent(id)}`;
     transitionSeed = Math.floor(Math.random() * 2_000_000_000) || 1;
     try {
@@ -187,8 +205,8 @@
     class="btn btn-primary btn-lg play-main"
     class:split={admin}
     onclick={() => play(def.id)}
-    onpointerenter={() => { primeHeroSnapshot(); warmPlayPage(def.id); }}
-    onpointerdown={() => { primeHeroSnapshot(); warmPlayPage(def.id); }}
+    onpointerenter={() => warm(def.id)}
+    onpointerdown={() => warm(def.id)}
   >
     {primaryLabel}
   </button>

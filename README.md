@@ -64,8 +64,8 @@ The pipeline's own supporting scripts (deploy, analytics, smoke tests) live unde
 | Page | What it is |
 |------|-----------|
 | [`/`](https://allbyte.studio/) | **AllByte Studios** — the three products: The Chronicles of Nesis, [Jacquard Academy](https://jacquardacademy.com/) and Lasse Engine. |
-| [`/nesis`](https://allbyte.studio/nesis/) | **The game's page** — an illuminated‑manual presentation: hero video, the world, four gameplay pillars and the cast. |
-| [`/lasse-engine`](https://allbyte.studio/lasse-engine/) | **Lasse Engine** — what the 2D engine does and what it is used for. |
+| [`/nesis`](https://chroniclesofnesis.com/) | **The game's page** — an illuminated‑manual presentation: hero video, the world, four gameplay pillars and the cast. |
+| [`/lasse-engine`](https://lasseengine.com/) | **Lasse Engine** — what the 2D engine does and what it is used for. |
 | [`/play`](https://allbyte.studio/play/) | **Play in browser** — the Godot 4 WebAssembly build in a cross‑origin‑isolated iframe. One public build for everyone; a boot watchdog with stale‑cache self‑heal, mobile tap‑to‑fullscreen, and anonymous play‑depth beacons. |
 | [`/manual`](https://allbyte.studio/manual/) | **Instruction booklet** — a 90s‑boxed‑set manual teaching the game's systems. |
 | [`/chronicles_of_nesis`](https://allbyte.studio/chronicles_of_nesis/) | The game's story/pitch page. |

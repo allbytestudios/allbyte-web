@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import NavAuth from "../components/NavAuth.svelte";
 import HeroPlay from "../components/HeroPlay.svelte";
 import RelicDeck from "../components/RelicDeck.svelte";
+import { NESIS, SITE, STUDIO } from "../lib/products";
 import EmailSignup from "../components/EmailSignup.svelte";
 import { SIGNUP_ENABLED } from "../lib/emailSignup";
 import gameVersion from "../data/game-version.json";
@@ -17,12 +18,12 @@ const SITE_BUILD: string = __SITE_BUILD__;
 const GAME_VERSION: string = gameVersion.version;
 ---
 
-<BaseLayout title="The Chronicles of Nesis | AllByte Studios" description="A world that has forgotten its heroes. Play The Chronicles of Nesis free in your browser, a tactical RPG with pre-rendered scenes from AllByte Studios.">
+<BaseLayout title="The Chronicles of Nesis | AllByte Studios" description="A world that has forgotten its heroes. Play The Chronicles of Nesis free in your browser, a tactical RPG with pre-rendered scenes from AllByte Studios." address={NESIS}>
   <div class="home">
 <header class="nav"><div class="nav-in">
-  <a class="brand" href="/"><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte Studios</span></a>
+  <a class="brand" href={STUDIO}><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte Studios</span></a>
   <nav class="links">
-    <span class="navgroup"><a href="#play">The Chronicles of Nesis</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href="/">Studio</a></span>
+    <span class="navgroup"><a href="#play">The Chronicles of Nesis</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href={STUDIO}>Studio</a></span>
     <NavAuth client:load />
     <button class="theme-toggle" onclick="__abTheme.toggle(this)" aria-label="Toggle theme">☾</button>
   </nav>
@@ -38,9 +39,9 @@ const GAME_VERSION: string = gameVersion.version;
     </div>
     <div class="hero-frame frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-tr" src="/home/95b8e10d61.png" alt=""><img class="fl fl-bl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video class="hero-video" width="1200" height="870" src="/home/frontroad-hero.mp4" poster="/home/frontroad-hero-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="Elias runs the front road of Laria — a parallax landscape of windmill, distant mountains, and a reflecting stream"></video></div>
     <div class="hero-plate hero-cta-plate">
-      <div class="hero-banner-cta"><HeroPlay client:load /><a class="btn btn-ghost btn-lg" href="/manual/">Read the Manual</a></div>
+      <div class="hero-banner-cta"><HeroPlay client:load /><a class="btn btn-ghost btn-lg" href={`${SITE}/manual/`}>Read the Manual</a></div>
       <p class="hero-cta-caption">No install. No account. Works on desktop, tablet, and phone.</p>
-      <a class="hero-version" href="/changelog/">{gameVersion.version} &middot; What&rsquo;s new &rsaquo;</a>
+      <a class="hero-version" href={`${SITE}/changelog/`}>{gameVersion.version} &middot; What&rsquo;s new &rsaquo;</a>
     </div>
   </div>
 </div></div>
@@ -65,7 +66,7 @@ const GAME_VERSION: string = gameVersion.version;
     <div class="charcard"><div class="charstage"><div class="sprite sm falmri" role="img" aria-label="Falmri"></div></div><h3>Falmri</h3><p class="quote">“The right path is always simple… if you’re an idiot.”</p></div>
     <div class="charcard"><div class="charstage"><div class="sprite mia" role="img" aria-label="Mia"></div></div><h3>Mia</h3><p class="quote">“Fate is just an easy excuse for inaction.”</p></div>
   </div>
-  <div style="text-align:center;margin-top:1.8rem"><a class="btn btn-ghost" href="/manual/#ch2">Meet the Characters</a></div>
+  <div style="text-align:center;margin-top:1.8rem"><a class="btn btn-ghost" href={`${SITE}/manual/#ch2`}>Meet the Characters</a></div>
 </div></section>
 
 <hr class="rule">
@@ -76,7 +77,7 @@ const GAME_VERSION: string = gameVersion.version;
 <section id="studio" class="studio"><div class="wrap">
   <div class="studioline">
     <div class="eyebrow">The Studio Behind the World</div>
-    <div class="who"><a href="/" style="text-decoration:none">AllByte Studios</a></div>
+    <div class="who"><a href={STUDIO} style="text-decoration:none">AllByte Studios</a></div>
     <div class="tag">Building Big Worlds with Small Teams</div>
     <p class="sub">I also make Lasse Engine, a 2D game engine, and Jacquard Academy, a free programming course.</p>
   </div>
@@ -106,7 +107,7 @@ const GAME_VERSION: string = gameVersion.version;
       is still linked from the Dev Console; it is just not advertised.
       An Astro expression comment, not an HTML one, so it is not sent to the
       browser on every page load. */}
-  <div class="fnav"><a href="/play/">Play</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href="/manual/">Game Manual</a><a href="/">AllByte Studios</a></div>
+  <div class="fnav"><a href={`${SITE}/play/`}>Play</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href={`${SITE}/manual/`}>Game Manual</a><a href={STUDIO}>AllByte Studios</a></div>
   <div class="cr">The Chronicles of Nesis · © AllByte Studios · Made and shared in the open.</div>
   <!-- Build stamp. Site and game versions ship independently, so both are
        shown: knowing one never tells you the other, which is exactly what

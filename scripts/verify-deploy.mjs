@@ -48,11 +48,15 @@ const PLAYER_PAGES = [
   "/",
   "/play/",
   "/manual/",
-  "/nesis/",
-  "/lasse-engine/",
   "/walkthrough/",
   "/chronicles_of_nesis/",
   "/changelog/",
+];
+
+/** Products with their own domain. Each shows a page of this site, through a CloudFront distribution of its own. */
+const PRODUCT_DOMAINS = [
+  ["https://chroniclesofnesis.com/", "/nesis/"],
+  ["https://lasseengine.com/", "/lasse-engine/"],
 ];
 
 /** One of each, to prove the search-visibility rules actually shipped. */
@@ -199,6 +203,24 @@ async function checkPages() {
   record("player pages respond", bad.length === 0, bad.length ? bad.join(", ") : `${PLAYER_PAGES.length} pages OK`);
 }
 
+// A missing file on allbyte.studio answers with the front page, so look for the page's own address in it.
+async function checkProductDomains() {
+  if (BASE !== "https://allbyte.studio") return;
+  for (const [address, page] of PRODUCT_DOMAINS) {
+    const name = `${new URL(address).hostname} shows its page`;
+    try {
+      const signal = AbortSignal.timeout(TIMEOUT_MS);
+      const res = await fetch(address, { signal });
+      const own = res.ok && (await res.text()).includes(`rel="canonical" href="${address}"`);
+      const moved = await fetch(BASE + page, { signal, redirect: "manual" });
+      const leads = moved.headers.get("location") === address;
+      record(name, own && leads, !own ? `status ${res.status}, or the wrong page` : leads ? "page and redirect OK" : `${page} doesn't lead there`);
+    } catch (e) {
+      record(name, false, e.message);
+    }
+  }
+}
+
 // 4. /play/ needs cross-origin isolation or the engine cannot use
 // SharedArrayBuffer and the game does not boot. The headers live in a
 // CloudFront policy OUTSIDE this repo, so a deploy here cannot fix them — but an
@@ -304,6 +326,7 @@ async function main() {
   await checkDeployLanded();
   await checkVersions();
   await checkPages();
+  await checkProductDomains();
   await checkIsolationHeaders();
   await checkHsts();
   await checkVisibility(await checkCrawlerFiles());

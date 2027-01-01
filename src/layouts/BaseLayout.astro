@@ -25,6 +25,8 @@ interface Props {
    *  are categorically non-player (Dev Console, admin, changelog) are detected
    *  automatically by isNoIndexPath() and need no prop. */
   noindex?: boolean;
+  /** Set on a page that has its own domain (see lib/products.ts): its public address. */
+  address?: string;
 }
 
 const {
@@ -34,13 +36,14 @@ const {
   image = "/og-image.jpg",
   type = "website",
   noindex = false,
+  address,
 } = Astro.props;
 
 const cardTitle = ogTitle ?? title;
 
 // Absolute URLs for link-preview cards (OG/Twitter require absolute, https).
 const SITE = "https://allbyte.studio";
-const canonical = new URL(Astro.url.pathname, SITE).href;
+const canonical = new URL(address ?? Astro.url.pathname, SITE).href;
 const imageAbs = new URL(image, SITE).href;
 
 // Search visibility. Either the path is categorically non-player (Dev Console,
@@ -125,7 +128,8 @@ const robots = noindex || isNoIndexPath(Astro.url.pathname) ? "noindex,follow" :
 
     <!-- PWA: manifest + theme color drive Android install eligibility and
          the address-bar tint on mobile. -->
-    <link rel="manifest" href="/manifest.json" />
+    {/* The installed app starts at /play/, which a page on its own domain doesn't have. */}
+    {!address && <link rel="manifest" href="/manifest.json" />}
     <meta name="theme-color" content="#0a0e17" />
 
     <!-- iOS PWA forward-compat (not optimized for iOS yet, but adding the
@@ -227,6 +231,7 @@ const robots = noindex || isNoIndexPath(Astro.url.pathname) ? "noindex,follow" :
       <MusicPlayer client:load />
     </div>
     <script>
+      import { onOwnAddress } from "../lib/products";
       // Set body.is-hero-plus / body.is-admin once auth resolves, so CSS
       // rules gated on those classes (draft devlog previews, deep test
       // inspection, etc.) can reveal tier-gated content without a server
@@ -268,7 +273,8 @@ const robots = noindex || isNoIndexPath(Astro.url.pathname) ? "noindex,follow" :
       // Service worker: caches /godot/* so repeat visits to /play/ skip the
       // ~60MB download and WASM compile. Registered globally so it's live
       // before the user first navigates to /play/.
-      if ("serviceWorker" in navigator && location.protocol === "https:") {
+      // Not on a product's own domain: the game isn't played there.
+      if ("serviceWorker" in navigator && location.protocol === "https:" && !onOwnAddress()) {
         // localhost falls through with protocol "http:" — don't register
         // there because the SW would intercept dev-server requests and
         // mask Vite HMR / live-reload behavior.

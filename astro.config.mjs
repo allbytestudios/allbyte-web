@@ -1381,11 +1381,11 @@ export default defineConfig({
   // Scenarios moved into Saves; Players + Traffic merged into Audience; the
   // rest fall back to the console home.
   redirects: {
-    // The front page is the studio's since 2027-01-01, and the game's is /nesis/.
+    // The front page is the studio's since 2027-01-01, and the game has its own address.
     "/studio/": "/",
-    "/artwork/": "/nesis/",
-    "/music/": "/nesis/",
-    "/fonts/": "/nesis/",
+    "/artwork/": "https://chroniclesofnesis.com/",
+    "/music/": "https://chroniclesofnesis.com/",
+    "/fonts/": "https://chroniclesofnesis.com/",
     "/self-hosting-with-claude/": "/",
     ...OLD_DEVLOG,
     "/test/scenarios/": "/test/saves/",
@@ -1424,6 +1424,8 @@ export default defineConfig({
           /* already a path */
         }
         if (isNoIndexPath(path)) return false;
+        // These two have their own domains.
+        if (["/nesis/", "/lasse-engine/"].includes(path)) return false;
         return true;
       },
       // Relative emphasis across the pages that ARE indexed (owner 2026-10-06).
@@ -1442,11 +1444,11 @@ export default defineConfig({
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         const priority =
-          ["/", "/nesis/", "/play/"].includes(path)
+          ["/", "/play/"].includes(path)
             ? 1.0
             : path === "/manual/"
               ? 0.9
-              : ["/lasse-engine/", "/chronicles_of_nesis/"].includes(path)
+              : path === "/chronicles_of_nesis/"
                 ? 0.6
                 : 0.5;
         return { ...item, priority };

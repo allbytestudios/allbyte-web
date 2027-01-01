@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { NESIS } from "../lib/products";
 import Footer from "../components/Footer.astro";
 import GodotEmbed from "../components/GodotEmbed.svelte";
 
@@ -22,7 +23,7 @@ const fixture = Astro.url.searchParams.get("fixture") ?? undefined;
 >
   <main class="play-page">
     <nav class="play-nav">
-      <a href="/nesis/" class="back-link">&larr; Back</a>
+      <a href={NESIS} class="back-link">&larr; Back</a>
       {fixture && <span class="fixture-label">Fixture: {fixture}</span>}
     </nav>
     <GodotEmbed client:load {fixture} />

@@ -30,9 +30,9 @@ def test_front_page_links_to_each_product(page, base_url):
     """The front page describes the three products and links to each one."""
     page.goto(f"{base_url}/", wait_until="domcontentloaded")
     for heading, href in [
-        ("The Chronicles of Nesis", "/nesis/"),
+        ("The Chronicles of Nesis", "https://chroniclesofnesis.com/"),
         ("Jacquard Academy", "https://jacquardacademy.com/"),
-        ("Lasse Engine", "/lasse-engine/"),
+        ("Lasse Engine", "https://lasseengine.com/"),
     ]:
         band = page.locator("section", has=page.get_by_role("heading", name=heading))
         assert band.locator(f'.txt a[href="{href}"]').count() == 1, f"{heading} has no link to {href}"
@@ -43,11 +43,11 @@ def test_front_page_links_to_each_product(page, base_url):
     ("/devlog/", "/"),
     ("/devlog/from-zero-to-steam/", "/"),
     ("/self-hosting-with-claude/", "/"),
-    ("/artwork/", "/nesis/"),
-    ("/music/", "/nesis/"),
-    ("/fonts/", "/nesis/"),
+    ("/artwork/", "https://chroniclesofnesis.com/"),
+    ("/music/", "https://chroniclesofnesis.com/"),
+    ("/fonts/", "https://chroniclesofnesis.com/"),
 ])
 def test_old_addresses_lead_on(page, base_url, old, new):
     """Pages that came off the site lead to the page that took their place."""
     page.goto(f"{base_url}{old}", wait_until="domcontentloaded")
-    page.wait_for_url(f"{base_url}{new}")
+    page.wait_for_url(new if new.startswith("https:") else f"{base_url}{new}")

@@ -84,9 +84,11 @@ export async function initAuth() {
   auth.authReady = true;
 
   if (cameFromLogin && auth.currentUser) {
-    let from: string | null = null;
+    // No starting page is recorded when the login began on the game's own
+    // address, which has its own storage. Lead those players to the game.
+    let from: string | null = "/play/";
     try {
-      from = sessionStorage.getItem("allbyte_login_from");
+      from = sessionStorage.getItem("allbyte_login_from") ?? from;
       sessionStorage.removeItem("allbyte_login_from");
     } catch { /* stay here */ }
     if (from && /^\/(?!\/)/.test(from) && from !== window.location.pathname) {

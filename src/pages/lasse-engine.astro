@@ -1,7 +1,7 @@
 ---
 /** Lasse Engine's own page. The look comes from its editor. What it says follows the engine's README. */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { ACADEMY, LASSE_SOURCE, NESIS, STUDIO } from "../lib/products";
+import { ACADEMY, LASSE, LASSE_SOURCE, NESIS, SITE, STUDIO } from "../lib/products";
 // From apps/playground/room/neighbour.ts in the engine's repository.
 const code = `private ask(visitor: Character): void {
   this.lookAt(visitor);
@@ -17,9 +17,9 @@ const code = `private ask(visitor: Character): void {
   });
 }`;
 ---
-<BaseLayout title="Lasse Engine | AllByte Studios" description="Lasse Engine is an open-source 2D game engine for TypeScript. Build and play your game in the same browser tab." image="/studio/lasse-room.png">
+<BaseLayout title="Lasse Engine | AllByte Studios" description="Lasse Engine is an open-source 2D game engine for TypeScript. Build and play your game in the same browser tab." image="/studio/lasse-room.png" address={LASSE}>
   <div class="le">
-    <header class="in top"><a class="word" href="/lasse-engine/">Lasse Engine</a><nav aria-label="Main"><a href={LASSE_SOURCE}>Source code</a><a href={STUDIO}>AllByte Studios</a></nav></header>
+    <header class="in top"><a class="word" href={LASSE}>Lasse Engine</a><nav aria-label="Main"><a href={LASSE_SOURCE}>Source code</a><a href={STUDIO}>AllByte Studios</a></nav></header>
     <main>
       <div class="in hero">
         <h1>Lasse Engine</h1>
@@ -60,7 +60,7 @@ const code = `private ask(visitor: Character): void {
         <p>It’s free to use under the MIT license.</p>
       </section>
     </main>
-    <footer><div class="in"><span>© AllByte Studios</span><a href={STUDIO}>The studio</a><a href={NESIS}>Chronicles of Nesis</a><a href={ACADEMY}>Jacquard Academy</a><a href="/privacy/">Privacy</a></div></footer>
+    <footer><div class="in"><span>© AllByte Studios</span><a href={STUDIO}>The studio</a><a href={NESIS}>Chronicles of Nesis</a><a href={ACADEMY}>Jacquard Academy</a><a href={`${SITE}/privacy/`}>Privacy</a></div></footer>
   </div>
 </BaseLayout>
 <style>

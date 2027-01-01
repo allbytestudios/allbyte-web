@@ -15,13 +15,14 @@
  * manual.css, so both are styled by the same rules.
  */
 import NavAuth from "./NavAuth.svelte";
+import { NESIS } from "../lib/products";
 
 interface Props {
   /** Accepted for call-site compatibility; there is no sibling nav to mark. */
   active?: string;
 }
 // Every page with this header belongs to the game.
-const home = "/nesis/";
+const home = NESIS;
 ---
 
 <header class="nav"><div class="nav-in">

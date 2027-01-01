@@ -5,6 +5,7 @@
   import { installGameVisibility } from "../lib/native-file-prompt";
   import { initDevSession, teardownDevSession } from "../lib/devSession";
   import { auth } from "../lib/auth.svelte.ts";
+  import { NESIS } from "../lib/products";
   import { isAdmin, isTierAtLeast } from "../lib/tier";
   import VirtualGamepad from "./VirtualGamepad.svelte";
   import ManualLetterboxPanel from "./ManualLetterboxPanel.svelte";
@@ -1122,7 +1123,7 @@
       }, 200);
     } else {
       // Browser tab — go home.
-      window.location.href = "/nesis/";
+      window.location.href = NESIS;
     }
   }
 
@@ -3216,7 +3217,7 @@
     <DownloadGate
       mode={gateMode}
       oncontinue={consentToDownload}
-      oncancel={() => (window.location.href = "/nesis/")}
+      oncancel={() => (window.location.href = NESIS)}
     />
   {:else if !allowed}
     <!-- INSTANT BOOT SHELL. `allowed` only flips inside onMount, and the

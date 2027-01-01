@@ -18,6 +18,7 @@
  */
 import BaseLayout from "./BaseLayout.astro";
 import ManualHeader from "../components/ManualHeader.astro";
+import { NESIS } from "../lib/products";
 import "../styles/manual.css";
 
 interface Props {
@@ -40,8 +41,8 @@ const { title, description, active, noindex } = Astro.props;
     <footer><div class="wrap">
       <div class="fnav">
         <a href="/play/">Play</a>
-        <a href="/nesis/#pitch">Gameplay</a>
-        <a href="/nesis/#creation">Characters</a>
+        <a href={`${NESIS}#pitch`}>Gameplay</a>
+        <a href={`${NESIS}#creation`}>Characters</a>
         <a href="/manual/">Game Manual</a>
         {/* Strategy Guide removed from player-facing nav 2026-10-07 (unfinished);
             still reachable by URL and from the Dev Console. */}

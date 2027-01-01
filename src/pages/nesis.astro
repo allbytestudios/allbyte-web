@@ -18,7 +18,7 @@ const SITE_BUILD: string = __SITE_BUILD__;
 const GAME_VERSION: string = gameVersion.version;
 ---
 
-<BaseLayout title="The Chronicles of Nesis | AllByte Studios" description="A world that has forgotten its heroes. Play The Chronicles of Nesis free in your browser, a tactical RPG with pre-rendered scenes from AllByte Studios." address={NESIS}>
+<BaseLayout title="The Chronicles of Nesis | AllByte Studios" description="A tactical JRPG where the world you explore becomes the battlefield. Play The Chronicles of Nesis free in your browser." address={NESIS}>
   <div class="home">
 <header class="nav"><div class="nav-in">
   <a class="brand" href={STUDIO}><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte Studios</span></a>
@@ -34,8 +34,8 @@ const GAME_VERSION: string = gameVersion.version;
   <div class="hero-stage">
     <div class="hero-plate hero-title-plate">
       <h1>The Chronicles of Nesis</h1>
-      <div class="subtitle">A classic fantasy RPG, <br class="sub-br2">built in the spirit of 90s JRPGs, <br class="sub-br1">with the possibilities of modern technology.</div>
-      <p class="hero-lede">Grid-based combat, a hand-built world, and the freedom to shape your journey.</p>
+      <div class="subtitle">A tactical JRPG where the world you explore becomes the battlefield.</div>
+      <p class="hero-lede">Explore a forgotten world, fight turn-based battles shaped by your surroundings, and discover relics that carry the abilities and memories of those who came before you.</p>
     </div>
     <div class="hero-frame frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-tr" src="/home/95b8e10d61.png" alt=""><img class="fl fl-bl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video class="hero-video" width="1200" height="870" src="/home/frontroad-hero.mp4" poster="/home/frontroad-hero-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="Elias runs the front road of Laria — a parallax landscape of windmill, distant mountains, and a reflecting stream"></video></div>
     <div class="hero-plate hero-cta-plate">
@@ -50,10 +50,10 @@ const GAME_VERSION: string = gameVersion.version;
 
 <!-- WHAT IT PLAYS LIKE -->
 <section id="pitch"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">The World of Nesis</div><h2>A World That Remembers the People History Forgot</h2><p class="lede">Trade routes have vanished. Kingdoms stand isolated. Ancient cities lie in ruins.</p><p class="lede">When Elias pulls a forgotten sword from an ancient grave, he begins a journey across Nesis to uncover what remains of a world slowly losing its past. Join Elias as he uncovers relics of the past, mastering new abilities while uncovering the forgotten stories woven into each one.</p></div>
-  <div class="frow"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video width="1120" height="810" src="/home/combat-section1.mp4" poster="/home/combat-section1-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Real tactical combat in a Waterway: a VSlime strikes Elias and poisons him, the poison ticks down on his turn, and Elias answers with Smite for a critical nine physical and five radiant damage"></video></div><div class="txt"><div class="fnum">I</div><h3>Tactical Combat</h3><p>Turn-based tactical battles where positioning is everything. Every unit, terrain tile, and status effect can change the outcome of a fight.</p></div></div>
-  <div class="frow rev"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video width="1270" height="920" src="/home/church-zoom.mp4" poster="/home/church-zoom-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Real in-game footage: the church square, then the camera zooms straight into tactical combat on the same ground — no scene cut — and Elias strikes an adjacent slime."></video></div><div class="txt"><div class="fnum">II</div><h3>Seamless Exploration &amp; Combat</h3><p>Wander pre-rendered villages, forests, and dungeons. Enemies roam the same world you explore, and every encounter unfolds directly within the environment. Where you engage, how you approach, and the battlefield around you all become part of the strategy.</p></div></div>
-  <div class="frow"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><img width="1052" height="744" src="/home/skilltree.webp" alt="The skill tree, unlock nodes to grow each hero"></div><div class="txt"><div class="fnum">III</div><h3>Class Skill Trees</h3><p>Unlock permanent skills from each class tree and invest in the attributes that fit your strategy. Each hero retains their unique class identity while giving you the freedom to shape them to your playstyle.</p></div></div><div class="frow"><div class="txt"><div class="fnum">IV</div><h3>Relics of the Past</h3><p>Discover relics hidden throughout Nesis and wield them as powerful skills in battle. As your expertise grows, each relic reveals fragments of the story behind it, uncovering choices, sacrifices, and lives that shaped the world long before Elias's journey began.</p></div><div class="relic-visual"><RelicDeck client:visible /></div></div>
+  <div class="sec-head"><div class="eyebrow">The World of Nesis</div><h2>A World That Remembers the People History Forgot</h2><p class="lede">Trade routes have vanished. Kingdoms stand isolated. Ancient cities lie in ruins, and the world is slowly losing its own history.</p><p class="lede">When Elias pulls a forgotten sword from an ancient grave, he sets out across Nesis to learn what remains.</p></div>
+  <div class="frow"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video width="1270" height="920" src="/home/church-zoom.mp4" poster="/home/church-zoom-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Real in-game footage: the church square, then the camera zooms straight into tactical combat on the same ground — no scene cut — and Elias strikes an adjacent slime."></video></div><div class="txt"><div class="fnum">I</div><h3>The World Is the Battlefield</h3><p>Wander villages, forests, and dungeons where enemies roam the same paths you do. When you meet one, the battle begins right where you stand, on the same ground you were just exploring. Where you engage and how you approach are your first tactical choices.</p></div></div>
+  <div class="frow rev"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><video width="1120" height="810" src="/home/combat-section1.mp4" poster="/home/combat-section1-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Real tactical combat in a Waterway: a VSlime strikes Elias and poisons him, the poison ticks down on his turn, and Elias answers with Smite for a critical nine physical and five radiant damage"></video></div><div class="txt"><div class="fnum">II</div><h3>Tactical Combat</h3><p>Battles are turn-based and fought on a grid, where positioning is everything. Every unit, terrain tile, and status effect can change the outcome of a fight.</p></div></div>
+  <div class="frow"><div class="shot frame"><img class="fl fl-tl" src="/home/95b8e10d61.png" alt=""><img class="fl fl-br" src="/home/95b8e10d61.png" alt=""><img width="1052" height="744" src="/home/skilltree.webp" alt="The skill tree, unlock nodes to grow each hero"></div><div class="txt"><div class="fnum">III</div><h3>Class Skill Trees</h3><p>Unlock permanent skills from each class tree and invest in the attributes that fit your strategy. Each hero retains their unique class identity while giving you the freedom to shape them to your playstyle.</p></div></div><div class="frow"><div class="txt"><div class="fnum">IV</div><h3>Relics of the Past</h3><p>Relics lie hidden throughout Nesis, and each one grants a skill you can use in battle. As your expertise with a relic grows, it reveals the story of the life behind it: the choices and sacrifices that shaped the world long before Elias’s journey began.</p></div><div class="relic-visual"><RelicDeck client:visible /></div></div>
 </div></section>
 
 <hr class="rule">
@@ -76,10 +76,7 @@ const GAME_VERSION: string = gameVersion.version;
 <!-- STUDIO: small, at the bottom -->
 <section id="studio" class="studio"><div class="wrap">
   <div class="studioline">
-    <div class="eyebrow">The Studio Behind the World</div>
-    <div class="who"><a href={STUDIO} style="text-decoration:none">AllByte Studios</a></div>
-    <div class="tag">Building Big Worlds with Small Teams</div>
-    <p class="sub">I also make Lasse Engine, a 2D game engine, and Jacquard Academy, a free programming course.</p>
+    <p class="who">Made by <a href={STUDIO}>AllByte Studios</a></p>
   </div>
 </div></section>
 
@@ -254,9 +251,7 @@ const GAME_VERSION: string = gameVersion.version;
   .notify-band :global(.signup){ margin:0 auto; }
   .notify-band :global(.row){ justify-content:center; }
   .studioline{ text-align:center; }
-  .studioline .who{ font-family:"AllByteCustom",Georgia,serif; color:var(--crimson); font-size:1.7rem; }
-  .studioline .tag{ font-family:"AllByteCustom",Georgia,serif; color:var(--gilt-deep); letter-spacing:.03em; font-size:1.05rem; margin-top:.15rem; }
-  .studioline .sub{ color:var(--ink-soft); max-width:52ch; margin:.6rem auto 0; font-size:.98rem; }
+  .studioline .who{ font-family:"AllByteCustom",Georgia,serif; color:var(--crimson); font-size:1.5rem; margin:0; }
   .relic-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--relic); vertical-align:middle; margin-left:.35rem; animation:pulse 2.6s ease-out infinite; }
   @keyframes pulse{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb,var(--relic) 60%,transparent);} 70%{ box-shadow:0 0 0 9px transparent;} 100%{ box-shadow:0 0 0 0 transparent;} }
 

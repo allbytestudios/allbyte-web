@@ -4,43 +4,50 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { ACADEMY, LASSE, LASSE_SOURCE, NESIS } from "../lib/products";
 const SITE_BUILD: string = __SITE_BUILD__;
 ---
-<BaseLayout title="AllByte Studios" description="The studio behind The Chronicles of Nesis, a tactical RPG you can play in your browser, Lasse Engine, a 2D game engine, and Jacquard Academy, a free programming course.">
+<BaseLayout title="AllByte Studios" description="Making games, building the tools, and teaching the craft: The Chronicles of Nesis, a tactical JRPG you can play in your browser, Lasse Engine, and Jacquard Academy.">
   <div class="st">
     <header class="top">
       <h1>AllByte Studios</h1>
-      <p>I’m a solo developer. I make a fantasy RPG, a free programming course, and a game engine that runs in the browser.</p>
+      <p class="motto">Making games, building the tools, and teaching the craft.</p>
+      <p>I develop games for the web, build open-source tools for making them, and teach the software engineering behind both.</p>
     </header>
     <main>
       <section class="card nesis" aria-labelledby="nesis">
+        <h2 id="nesis">The Chronicles of Nesis</h2>
         <a class="pic" href={NESIS} tabindex="-1" aria-hidden="true"><video width="1200" height="870" src="/home/frontroad-hero.mp4" poster="/home/frontroad-hero-poster.jpg" autoplay loop muted playsinline preload="metadata"></video></a>
         <div class="txt">
-          <h2 id="nesis">The Chronicles of Nesis</h2>
-          <p class="lead">A classic fantasy RPG, built in the spirit of 90s JRPGs, with the possibilities of modern technology.</p>
-          <p>Grid-based combat, a hand-built world, and the freedom to shape your journey.</p>
+          <p class="lead">A tactical JRPG where the world you explore becomes the battlefield.</p>
+          <p>Discover forgotten histories, develop your characters, and fight turn-based battles across a world inspired by the RPGs of the 90s.</p>
           <p class="go"><a class="main" href="/play/">Play free in your browser</a><a href={NESIS}>About the game</a></p>
         </div>
       </section>
 
-      <section class="card academy" aria-labelledby="academy">
-        <a class="pic" href={ACADEMY} tabindex="-1" aria-hidden="true"><img width="1280" height="960" src="/studio/academy-curriculum.webp" alt="" /></a>
+      <section class="card lasse" aria-labelledby="lasse">
+        <h2 id="lasse">Lasse Engine</h2>
+        <a class="pic" href={LASSE} tabindex="-1" aria-hidden="true"><img width="1280" height="960" src="/studio/lasse-card.webp" alt="" /></a>
         <div class="txt">
-          <h2 id="academy">Jacquard Academy</h2>
-          <p class="lead">Learn to code the way professionals do.</p>
-          <p>Write real code from your first lesson. Learn to design, build, test, and organize software, starting with simple games and working toward complex systems. These are the foundations of software development, whether you write the code yourself or work with AI.</p>
-          <p class="go"><a class="main" href={ACADEMY}>Start learning</a></p>
+          <p class="lead">An open-source 2D game engine for the web.</p>
+          <p>Write games in TypeScript, design scenes visually, and build, test and play them in your browser.</p>
+          <p class="go"><a class="main" href={LASSE}>Explore the engine</a><a href={LASSE_SOURCE}>Source code</a></p>
         </div>
       </section>
 
-      <section class="card lasse" aria-labelledby="lasse">
-        <a class="pic" href={LASSE} tabindex="-1" aria-hidden="true"><img width="1280" height="960" src="/studio/lasse-card.webp" alt="" /></a>
+      <section class="card academy" aria-labelledby="academy">
+        <h2 id="academy">Jacquard Academy</h2>
+        <a class="pic" href={ACADEMY} tabindex="-1" aria-hidden="true"><img width="1280" height="960" src="/studio/academy-curriculum.webp" alt="" /></a>
         <div class="txt">
-          <h2 id="lasse">Lasse Engine</h2>
-          <p class="lead">An open-source 2D game engine, written and optimized for browser development and deployment.</p>
-          <p>Write your game in TypeScript, press Run, and play it in the same tab.</p>
-          <p class="go"><a class="main" href={LASSE}>See what it does</a><a href={LASSE_SOURCE}>Source code</a></p>
+          <p class="lead">Learn to code the way professionals do.</p>
+          <p>Start with small games and work toward complex software systems, learning how to design, build, test and organize code along the way.</p>
+          <p>Free and open to everyone.</p>
+          <p class="go"><a class="main" href={ACADEMY}>Start learning</a></p>
         </div>
       </section>
     </main>
+    <section class="together" aria-labelledby="together">
+      <h2 id="together">How they fit together</h2>
+      <p>Making games presents real engineering problems. Building tools helps solve them. Teaching those solutions makes them useful to others.</p>
+      <p>The three projects grow out of the same work. Experience developing Nesis informs Lasse, and Lasse already powers the interactive lessons at Jacquard Academy.</p>
+    </section>
     <footer><div class="in"><span>© AllByte Studios</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span class="build">site {SITE_BUILD}</span></div></footer>
   </div>
 </BaseLayout>
@@ -53,18 +60,18 @@ const SITE_BUILD: string = __SITE_BUILD__;
   h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
   p { margin: 0; }
   .top { padding: clamp(1.2rem, 3vh, 2rem) clamp(1.1rem, 2.5vw, 2.5rem); text-align: center; }
-  .top h1 { font-size: clamp(2rem, 4vw, 3rem); } .top p { margin-top: .5rem; color: var(--soft); font-size: 1.1rem; text-wrap: balance; }
+  .top h1 { font-size: clamp(2rem, 4vw, 3rem); } .top p { margin-top: .4rem; color: var(--soft); font-size: 1.1rem; text-wrap: balance; } .top .motto { color: var(--ink); font-size: 1.3rem; }
 
   /* Three cards side by side. The rows are shared, so names, texts and buttons line up. */
-  main { flex: 1; width: 100%; max-width: 92rem; box-sizing: border-box; margin: 0 auto; padding: .4rem clamp(1.1rem, 2.5vw, 2.5rem) 2rem;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: start; gap: 0 clamp(1.1rem, 2vw, 2rem); }
-  .card { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; overflow: hidden; border: 1px solid var(--edge); border-radius: var(--round); background: var(--face); color: var(--text);
+  main { width: 100%; max-width: 92rem; box-sizing: border-box; margin: 0 auto; padding: .4rem clamp(1.1rem, 2.5vw, 2.5rem) 2rem;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; align-content: start; gap: 0 clamp(1.1rem, 2vw, 2rem); }
+  .card { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; overflow: hidden; border: 1px solid var(--edge); border-radius: var(--round); background: var(--face); color: var(--text);
     box-shadow: 0 1px 2px rgba(20, 28, 36, .2), 0 10px 26px -8px rgba(20, 28, 36, .38); transition: transform .18s ease-out, box-shadow .18s ease-out; }
   .card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(20, 28, 36, .2), 0 20px 38px -10px rgba(20, 28, 36, .5); }
-  .pic { display: block; overflow: hidden; border-bottom: var(--seam); } .pic :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  .pic { display: block; overflow: hidden; border-block: var(--seam); } .pic :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
   .txt { display: flex; flex-direction: column; padding: clamp(1.1rem, 1.7vw, 1.7rem); }
-  .card h2 { font-size: clamp(1.55rem, 2.15vw, 2.15rem); color: var(--name); } .lead { font-weight: 600; }
-  .txt > p { margin-top: .7rem; }
+  .card h2 { font-size: clamp(1.55rem, 2.15vw, 2.15rem); color: var(--name); padding: clamp(.8rem, 1.1vw, 1.1rem) clamp(1.1rem, 1.7vw, 1.7rem); align-self: center; } .lead { font-weight: 600; }
+  .txt > p + p:not(.go) { margin-top: .7rem; }
   .txt .go { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-top: auto; padding-top: 1.3rem; }
   .main { background: var(--act); color: var(--on); text-decoration: none; padding: .6rem 1.1rem; border-radius: calc(var(--round) / 2); } .main:hover { filter: brightness(1.12); }
 
@@ -83,7 +90,10 @@ const SITE_BUILD: string = __SITE_BUILD__;
   .lasse h2 { font-family: inherit; font-weight: 700; letter-spacing: -.025em; } .lasse .lead { color: #e6e9ee; } .lasse .main { font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 
+  .together { flex: 1; width: 100%; max-width: 46rem; box-sizing: border-box; margin: 0 auto; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem) 2.4rem; text-align: center; }
+  .together h2 { font-size: 1.7rem; } .together p { margin-top: .7rem; text-wrap: pretty; }
+
   footer { color: var(--soft); font-size: .9rem; } footer .in { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem); }
   .build { margin-left: auto; font: .78rem ui-monospace, Consolas, monospace; user-select: all; align-self: center; }
-  @media (max-width: 52rem) { main { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.4rem; max-width: 34rem; } .card { grid-template-rows: auto auto; } .card h2 { font-size: 1.9rem; } .build { margin-left: 0; } }
+  @media (max-width: 52rem) { main { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.4rem; max-width: 34rem; } .card { grid-template-rows: auto auto auto; } .card h2 { font-size: 1.9rem; } .build { margin-left: 0; } }
 </style>

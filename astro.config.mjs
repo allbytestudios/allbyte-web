@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { createReadStream, existsSync, statSync, appendFileSync, readFileSync, writeFileSync, realpathSync, watch as fsWatch, readdirSync } from "node:fs";
+import { createReadStream, existsSync, statSync, appendFileSync, readFileSync, writeFileSync, realpathSync, watch as fsWatch } from "node:fs";
 import { join, normalize, resolve, sep, relative } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import chokidar from "chokidar";
@@ -10,16 +10,6 @@ import remarkDirective from "remark-directive";
 import remarkWalkthroughDirectives from "./scripts/remark-walkthrough-directives.mjs";
 import { isNoIndexPath } from "./src/lib/seo.mjs";
 import { deployTrigger } from "./scripts/lib/deploy-endpoint.mjs";
-
-// The devlog came off the site on 2027-01-01. Its posts are still in
-// src/content/devlogs/, and each old address leads to the front page: a missing
-// page gets the front page with a 200 anyway, and a redirect says so honestly.
-const OLD_DEVLOG = Object.fromEntries(
-  ["", "chronicles/", "godot-and-claude/", "studio/",
-    ...readdirSync(new URL("./src/content/devlogs/", import.meta.url))
-      .filter((f) => f.endsWith(".md")).map((f) => `${f.slice(0, -3)}/`),
-  ].map((path) => [`/devlog/${path}`, "/"]),
-);
 
 // SITE build stamp — distinct from the GAME version in game-version.json.
 // The two move independently: a site deploy ships new Astro/Svelte output while
@@ -1383,11 +1373,7 @@ export default defineConfig({
   redirects: {
     // The front page is the studio's since 2027-01-01, and the game has its own address.
     "/studio/": "/",
-    "/artwork/": "https://chroniclesofnesis.com/",
-    "/music/": "https://chroniclesofnesis.com/",
-    "/fonts/": "https://chroniclesofnesis.com/",
-    "/self-hosting-with-claude/": "/",
-    ...OLD_DEVLOG,
+    "/self-hosting-with-claude/": "/devlog/studio/",
     "/test/scenarios/": "/test/saves/",
     "/test/play-funnel/": "/test/audience/",
     "/test/traffic/": "/test/audience/",
@@ -1448,7 +1434,7 @@ export default defineConfig({
             ? 1.0
             : path === "/manual/"
               ? 0.9
-              : path === "/chronicles_of_nesis/"
+              : ["/chronicles_of_nesis/", "/artwork/", "/fonts/"].includes(path)
                 ? 0.6
                 : 0.5;
         return { ...item, priority };

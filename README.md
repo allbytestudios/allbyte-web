@@ -328,7 +328,7 @@ src/
   components/   Svelte islands + Astro components
   layouts/      BaseLayout, ManualLayout (changelog, walkthrough), ConsoleLayout (/test/)
   lib/          reactive stores (auth, saves), data layer, gameVersions, tiers
-  content/      walkthrough Markdown; devlog posts (source only, not on the site)
+  content/      walkthrough Markdown; devlog posts
   data/         generated game/version/asset metadata (committed)
 scripts/        asset sync, obfuscation, deploy pipeline, Godot 3→4 migrator
 deploy/         reusable game-deploy IaC (CodeBuild exporter + image-CI role)

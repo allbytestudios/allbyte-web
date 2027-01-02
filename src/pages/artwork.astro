@@ -1,0 +1,1234 @@
+---
+import ManualLayout from "../layouts/ManualLayout.astro";
+import spriteGifs from "../data/sprite-gifs.json";
+import manifest from "../../scripts/asset-manifest.json";
+import screenshotsData from "../data/screenshots.json";
+import recordingsData from "../data/recordings.json";
+import assetIndex from "../data/asset-index.json";
+
+// Music (folded in from the former /music page)
+const GATED_TRACKS = new Set([
+  "Anthem3", "Anthem4", "DwarvenRuins", "ImpendingConclusion", "Sleep", "Victory",
+]);
+function formatTrackName(name: string): string {
+  return name
+    .replace(/([A-Z])/g, " $1")
+    .replace(/(\d+)/g, " $1")
+    .replace(/_/g, " ")
+    .replace(/^rest zapsplat.*/, "Rest Theme")
+    .trim();
+}
+
+// Title and description name the SOUNDTRACK explicitly, because this page is
+// where the music lives: /music/ was folded in here (2026-06-18) and is now a
+// redirect stub, so this is the only indexable home for it. The music tab's
+// content was already server-rendered and crawlable, but neither the title nor
+// the description contained the word "soundtrack" — so the page could not be
+// found by anyone searching for it, which made the music effectively invisible
+// despite being indexed.
+const title = "Art & Soundtrack — The Chronicles of Nesis | AllByte Studios";
+const description =
+  "The pre-rendered backgrounds, pixel-art sprites, animations, and original soundtrack of The Chronicles of Nesis.";
+
+interface ScreenshotItem {
+  id: string;
+  title: string;
+  description?: string;
+  src?: string;
+  scene?: string;
+  category?: string;
+  captured_at?: string;
+  draft?: boolean;
+  proposed?: boolean;
+  blocked_on?: string;
+}
+interface RecordingItem extends ScreenshotItem {
+  youtube_id?: string | null;
+  duration_s?: number;
+}
+
+const screenshotItems = (screenshotsData.screenshots as ScreenshotItem[]) ?? [];
+const recordingItems = (recordingsData.recordings as RecordingItem[]) ?? [];
+
+// Character Map data — mirrors the Typography section block on /fonts/.
+// Kept in sync by hand; both pages render the same four rows.
+const alphabet = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z";
+const alphabetLower = "a b c d e f g h i j k l m n o p q r s t u v w x y z";
+const numbers = "0 1 2 3 4 5 6 7 8 9";
+const symbols = "! @ # $ % & * ( ) - + = [ ] { } : ; \" ' , . ? /";
+
+// Group sprites by character
+const byCharacter: Record<string, { animation: string; file: string }[]> = {};
+for (const sprite of spriteGifs) {
+  if (!byCharacter[sprite.character]) byCharacter[sprite.character] = [];
+  byCharacter[sprite.character].push({ animation: sprite.animation, file: sprite.file });
+}
+
+// Get category info from manifest
+const characterMeta: Record<string, { category: string; hidden?: boolean }> = {};
+for (const [name, config] of Object.entries(manifest.spriteGifs)) {
+  characterMeta[name] = { category: (config as any).category, hidden: (config as any).hidden };
+}
+
+const allies = Object.entries(byCharacter).filter(([name]) => characterMeta[name]?.category === "ally" && !characterMeta[name]?.hidden);
+const enemies = Object.entries(byCharacter).filter(([name]) => characterMeta[name]?.category === "enemy" && !characterMeta[name]?.hidden);
+const bosses = Object.entries(byCharacter).filter(([name]) => characterMeta[name]?.category === "boss" && !characterMeta[name]?.hidden);
+
+// Hidden characters — show as mystery placeholders
+const hiddenAllies = Object.entries(characterMeta).filter(([, m]) => m.category === "ally" && m.hidden);
+const hiddenBosses = Object.entries(characterMeta).filter(([, m]) => m.category === "boss" && m.hidden);
+
+// Locked animations per character (abilities not yet shown)
+const lockedAnimations: Record<string, string[]> = {
+  "Elias": ["Smite Line", "Smite Line (alt)"],
+};
+
+// Characters gated behind subscription tiers. Server-side tagged on the
+// character card; client-side script unlocks after auth check passes.
+const GATED_CHARACTERS: Record<string, "initiate" | "hero" | "legend"> = {
+  // Names match the lowercase keys in sprite-gifs.json (the asset-manifest
+  // uses the directory casing, which is mostly lowercase except Falmri).
+  // All sprites are unlocked at Initiate — matches the subscribe page
+  // promise "All game assets unlocked" at the Initiate tier.
+  eastwood: "initiate",
+  Falmri: "initiate",
+  spiting: "initiate",
+  spiter: "initiate",
+  vepir: "initiate",
+};
+
+// Per-character animations gated behind a tier. Keyed by character name,
+// then a set of animation names (raw, not display-formatted).
+const GATED_ANIMATIONS: Record<string, Record<string, "initiate" | "hero" | "legend">> = {
+  Elias: {
+    SweepAttackDownRight: "initiate",
+    SweepAttackUpLeft: "initiate",
+    Casting: "initiate",
+  },
+};
+
+function gateInfoFor(name: string): { gated: boolean; tier: string; label: string } {
+  const tier = GATED_CHARACTERS[name];
+  if (!tier) return { gated: false, tier: "", label: "" };
+  const label = tier[0].toUpperCase() + tier.slice(1) + "+";
+  return { gated: true, tier, label };
+}
+
+function animationGateFor(character: string, animation: string): {
+  gated: boolean;
+  tier: string;
+  label: string;
+} {
+  const tier = GATED_ANIMATIONS[character]?.[animation];
+  if (!tier) return { gated: false, tier: "", label: "" };
+  const label = tier[0].toUpperCase() + tier.slice(1) + "+";
+  return { gated: true, tier, label };
+}
+---
+
+<ManualLayout title={title} description={description} active="/artwork/">
+  <div class="page">
+    <header class="page-header">
+      <img src="/Flourish.png" alt="" class="flourish flourish-left" />
+      <img src="/Flourish.png" alt="" class="flourish flourish-right" />
+      <div class="header-text">
+        <h1 class="page-title">Artwork</h1>
+        <p class="page-sub">Pre-rendered scenes, pixel-art sprites, animations, and recordings</p>
+      </div>
+      <div class="header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <main class="content">
+      <nav class="art-tabs" role="tablist" aria-label="Artwork sections">
+        <button class="art-tab active" data-tab="sprites" role="tab" aria-selected="true">Sprites</button>
+        <button class="art-tab" data-tab="screenshots" role="tab" aria-selected="false">Screenshots</button>
+        <button class="art-tab" data-tab="music" role="tab" aria-selected="false">Music</button>
+        <button class="art-tab" data-tab="typography" role="tab" aria-selected="false">Typography</button>
+      </nav>
+
+      <div class="tab-panel active" data-panel="sprites" role="tabpanel">
+      <!-- Allies -->
+      <section class="category-section">
+        <h2 class="category-title">Allies</h2>
+        <div class="characters">
+          {allies.map(([name, sprites]) => {
+            const charGate = gateInfoFor(name);
+            return (
+              <div
+                class={`character-card${charGate.gated ? " gated" : ""}`}
+                data-gated={charGate.gated ? "true" : "false"}
+                data-required-tier={charGate.tier}
+              >
+                {charGate.gated && (
+                  <Fragment>
+                    <div class="sprite-showcase gated-placeholder">
+                      <div class="mystery-sprite">?</div>
+                    </div>
+                    <p class="mystery-text">&#128274; Unlock with {charGate.label}</p>
+                  </Fragment>
+                )}
+                <h3 class="character-name">
+                  {name}
+                  {charGate.gated && <span class="gate-badge">&#128274; {charGate.label}</span>}
+                </h3>
+                <div class={`sprite-showcase${charGate.gated ? " real-content" : ""}`}>
+                  <img src={sprites.find(s => s.animation === "IdleDown")?.file || sprites[0].file} alt={`${name} idle`} class="sprite-hero" />
+                </div>
+                <div class={`sprite-grid${charGate.gated ? " real-content" : ""}`}>
+                  {sprites.map(s => {
+                    const animGate = animationGateFor(name, s.animation);
+                    return (
+                      <div
+                        class={`sprite-cell${animGate.gated ? " gated-cell" : ""}`}
+                        data-gated={animGate.gated ? "true" : "false"}
+                        data-required-tier={animGate.tier}
+                      >
+                        {animGate.gated && (
+                          <div class="cell-locked-placeholder">
+                            <div class="locked-sprite-small">&#128274;</div>
+                            <span class="sprite-label">{s.animation.replace(/([A-Z])/g, " $1").trim()}</span>
+                            <span class="cell-gate-badge">&#128274; {animGate.label}</span>
+                          </div>
+                        )}
+                        <img src={s.file} alt={`${name} ${s.animation}`} class={`sprite-gif${animGate.gated ? " real-cell-content" : ""}`} loading="lazy" />
+                        <span class={`sprite-label${animGate.gated ? " real-cell-content" : ""}`}>{s.animation.replace(/([A-Z])/g, " $1").trim()}</span>
+                      </div>
+                    );
+                  })}
+                  {(lockedAnimations[name] || []).map(label => (
+                    <div class="sprite-cell locked-cell">
+                      <div class="locked-sprite-small">&#128274;</div>
+                      <span class="sprite-label">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
+          {hiddenAllies.map(([name]) => (
+            <div class="character-card mystery-card">
+              <h3 class="character-name">???</h3>
+              <div class="sprite-showcase">
+                <div class="mystery-sprite">?</div>
+              </div>
+              <p class="mystery-text">This ally hasn't been revealed yet.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Enemies -->
+      <section class="category-section">
+        <h2 class="category-title">Enemies</h2>
+        <div class="characters characters-masonry">
+          {enemies.map(([name, sprites]) => {
+            const charGate = gateInfoFor(name);
+            return (
+              <div
+                class={`character-card${charGate.gated ? " gated" : ""}`}
+                data-gated={charGate.gated ? "true" : "false"}
+                data-required-tier={charGate.tier}
+              >
+                {charGate.gated && (
+                  <Fragment>
+                    <div class="sprite-showcase gated-placeholder">
+                      <div class="mystery-sprite">?</div>
+                    </div>
+                    <p class="mystery-text">&#128274; Unlock with {charGate.label}</p>
+                  </Fragment>
+                )}
+                <h3 class="character-name">
+                  {name}
+                  {charGate.gated && <span class="gate-badge">&#128274; {charGate.label}</span>}
+                </h3>
+                <div class={`sprite-showcase${charGate.gated ? " real-content" : ""}`}>
+                  <img src={sprites.find(s => s.animation === "IdleDown")?.file || sprites[0].file} alt={`${name} idle`} class="sprite-hero" />
+                </div>
+                <div class={`sprite-grid${charGate.gated ? " real-content" : ""}`}>
+                  {sprites.map(s => (
+                    <div class="sprite-cell">
+                      <img src={s.file} alt={`${name} ${s.animation}`} class="sprite-gif" loading="lazy" />
+                      <span class="sprite-label">{s.animation.replace(/([A-Z])/g, " $1").trim()}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
+          <!-- Locked enemy placeholder -->
+          <div class="character-card locked-card">
+            <h3 class="character-name">???</h3>
+            <div class="sprite-showcase">
+              <div class="locked-sprite">&#128274;</div>
+            </div>
+            <p class="locked-text">More enemies coming soon.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bosses -->
+      <section class="category-section">
+        <h2 class="category-title">Bosses</h2>
+        <div class="characters">
+          {bosses.map(([name, sprites]) => {
+            const charGate = gateInfoFor(name);
+            return (
+              <div
+                class={`character-card${charGate.gated ? " gated" : ""}`}
+                data-gated={charGate.gated ? "true" : "false"}
+                data-required-tier={charGate.tier}
+              >
+                {charGate.gated && (
+                  <Fragment>
+                    <div class="sprite-showcase gated-placeholder">
+                      <div class="mystery-sprite">?</div>
+                    </div>
+                    <p class="mystery-text">&#128274; Unlock with {charGate.label}</p>
+                  </Fragment>
+                )}
+                <h3 class="character-name">
+                  {name}
+                  {charGate.gated && <span class="gate-badge">&#128274; {charGate.label}</span>}
+                </h3>
+                <div class={`sprite-showcase${charGate.gated ? " real-content" : ""}`}>
+                  <img src={sprites.find(s => s.animation === "IdleDown")?.file || sprites[0].file} alt={`${name} idle`} class="sprite-hero" />
+                </div>
+                <div class={`sprite-grid${charGate.gated ? " real-content" : ""}`}>
+                  {sprites.map(s => (
+                    <div class="sprite-cell">
+                      <img src={s.file} alt={`${name} ${s.animation}`} class="sprite-gif" loading="lazy" />
+                      <span class="sprite-label">{s.animation.replace(/([A-Z])/g, " $1").trim()}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
+          <!-- Locked boss placeholder -->
+          <div class="character-card locked-card">
+            <h3 class="character-name">???</h3>
+            <div class="sprite-showcase">
+              <div class="locked-sprite">&#128274;</div>
+            </div>
+            <p class="locked-text">More bosses to discover.</p>
+          </div>
+        </div>
+      </section>
+      </div><!-- /sprites panel -->
+
+      <div class="tab-panel" data-panel="screenshots" role="tabpanel" hidden>
+      <!-- Screenshots — JSON-driven from src/data/screenshots.json.
+           Items with draft:true render only for admins (revealed via the
+           same client-side tier check the rest of this page uses).
+           Items with proposed:true are AppC pitch suggestions awaiting
+           a captured file; rendered as description-only "pitch" cards
+           with no image. Real captures land via the autoplay-capture
+           pipeline once that ships. -->
+      <section class="category-section">
+        <h2 class="category-title">Screenshots</h2>
+        {screenshotItems.length === 0 && (
+          <p class="section-note">Coming soon — populated by the autoplay-capture pipeline.</p>
+        )}
+        <div class="bg-grid">
+          {screenshotItems.map((s) => (
+            <div
+              class={`bg-card${s.draft ? " draft-card" : ""}${s.proposed ? " proposed-card" : ""}`}
+              data-draft={s.draft ? "true" : "false"}
+              data-proposed={s.proposed ? "true" : "false"}
+              data-id={s.id}
+            >
+              {s.proposed ? (
+                <div class="proposed-placeholder">
+                  <div class="proposed-icon">&#128172;</div>
+                  <span class="proposed-label">PITCH</span>
+                </div>
+              ) : (
+                s.src && <img src={s.src} alt={s.title} class="bg-image" loading="lazy" />
+              )}
+              <div class="bg-meta">
+                <span class="bg-label">{s.title}</span>
+                {s.description && <p class="bg-description">{s.description}</p>}
+                {(s.scene || s.category) && (
+                  <div class="bg-tags">
+                    {s.scene && <span class="bg-tag">{s.scene}</span>}
+                    {s.category && <span class="bg-tag bg-tag-cat">{s.category}</span>}
+                  </div>
+                )}
+                {s.draft && <span class="draft-badge">DRAFT</span>}
+                {s.blocked_on && <span class="blocked-badge">{s.blocked_on}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Recordings — JSON-driven from src/data/recordings.json.
+           If youtube_id is populated, render as YouTube embed; else if
+           src is populated, render as <video>; else if proposed, render
+           as pitch card. Drafts are admin-only via client-side reveal.
+           Approval flow: AppC captures via autoplay-capture pipeline →
+           writes to recordings.json with draft:true + src → the owner
+           approves → AppC uploads to YouTube (unlisted) → youtube_id
+           populated, draft flips to false. -->
+      <section class="category-section">
+        <h2 class="category-title">Recordings</h2>
+        {recordingItems.length === 0 && (
+          <p class="section-note">Coming soon — populated by the autoplay-capture pipeline.</p>
+        )}
+        <div class="recording-grid">
+          {recordingItems.map((r) => (
+            <div
+              class={`recording-card${r.draft ? " draft-card" : ""}${r.proposed ? " proposed-card" : ""}`}
+              data-draft={r.draft ? "true" : "false"}
+              data-proposed={r.proposed ? "true" : "false"}
+              data-id={r.id}
+            >
+              {r.youtube_id ? (
+                <div class="recording-media">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${r.youtube_id}`}
+                    title={r.title}
+                    frameborder="0"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              ) : r.src ? (
+                <div class="recording-media">
+                  <video src={r.src} controls preload="metadata" loading="lazy"></video>
+                </div>
+              ) : (
+                <div class="proposed-placeholder">
+                  <div class="proposed-icon">&#127916;</div>
+                  <span class="proposed-label">PITCH</span>
+                </div>
+              )}
+              <div class="bg-meta">
+                <span class="bg-label">{r.title}</span>
+                {r.description && <p class="bg-description">{r.description}</p>}
+                <div class="bg-tags">
+                  {r.scene && <span class="bg-tag">{r.scene}</span>}
+                  {r.category && <span class="bg-tag bg-tag-cat">{r.category}</span>}
+                  {r.duration_s && <span class="bg-tag bg-tag-dur">{r.duration_s}s</span>}
+                </div>
+                {r.draft && <span class="draft-badge">DRAFT</span>}
+                {r.blocked_on && <span class="blocked-badge">{r.blocked_on}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      </div><!-- /screenshots panel -->
+
+      <div class="tab-panel" data-panel="music" role="tabpanel" hidden>
+        <!-- Music — folded in from the former /music page. Drives the global
+             MusicPlayer via music-player:load/play events. -->
+        <section class="category-section">
+          <h2 class="category-title">Music</h2>
+          <p class="section-note">Original compositions for The Chronicles of Nesis.</p>
+          <div class="track-list">
+            {assetIndex.music.map((track, i) => {
+              const gated = GATED_TRACKS.has(track.name);
+              return (
+                <button
+                  class={`track-card track-btn${gated ? " gated" : ""}`}
+                  data-index={i}
+                  data-gated={gated ? "true" : "false"}
+                  data-required-tier={gated ? "initiate" : ""}
+                >
+                  <div class="track-info">
+                    <span class="track-number">{String(i + 1).padStart(2, "0")}</span>
+                    <span class="track-name">{formatTrackName(track.name)}</span>
+                    {gated && <span class="gate-badge">&#128274; Initiate+</span>}
+                  </div>
+                  <span class="play-hint"><span class="hint-play">&#9654; Play</span><span class="hint-active">&#9654; Now Playing</span></span>
+                </button>
+              );
+            })}
+            <div class="track-card locked-card">
+              <div class="track-info">
+                <span class="track-number">??</span>
+                <span class="track-name locked-name">&#128274; More tracks coming soon</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div><!-- /music panel -->
+
+      <div class="tab-panel" data-panel="typography" role="tabpanel" hidden>
+      <!-- Typography -->
+      <section class="category-section">
+        <h2 class="category-title">Typography</h2>
+        <p class="section-note">
+          ModernGoth — a custom typeface handcrafted for The Chronicles of Nesis.
+          <a href="/fonts/" class="font-link">View the full specimen →</a>
+        </p>
+        <div class="character-map">
+          <p class="char-row">{alphabet}</p>
+          <p class="char-row">{alphabetLower}</p>
+          <p class="char-row">{numbers}</p>
+          <p class="char-row char-row-symbols">{symbols}</p>
+        </div>
+      </section>
+      </div><!-- /typography panel -->
+    </main>
+  </div>
+  <script>
+    import assetIndex from "../data/asset-index.json";
+    const API = "https://api.allbyte.studio";
+    const TIER_RANK: Record<string, number> = {
+      default: 0,
+      initiate: 1,
+      hero: 2,
+      legend: 3,
+      admin: 4,
+    };
+    function tierAtLeast(userTier: string | null | undefined, required: string): boolean {
+      const u = TIER_RANK[(userTier ?? "default") as string] ?? 0;
+      const r = TIER_RANK[required] ?? 0;
+      return u >= r;
+    }
+
+    async function checkTierAndUnlock() {
+      // Dev convenience: localhost auto-reveals draft Screenshots /
+      // Recordings so the owner can preview captures without needing prod
+      // auth tokens. Prod path below still requires admin tier.
+      const host = window.location.hostname;
+      const isLocalhost = host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0";
+      if (isLocalhost) {
+        document.body.classList.add("is-admin-draft-viewer");
+      }
+
+      const token = localStorage.getItem("allbyte_token");
+      if (!token) return;
+      try {
+        const res = await fetch(`${API}/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const tier = data?.user?.tier ?? "default";
+
+        // Unlock character-level gates
+        document.querySelectorAll<HTMLElement>('.character-card.gated').forEach(card => {
+          const required = card.dataset.requiredTier || "initiate";
+          if (tierAtLeast(tier, required)) {
+            card.classList.remove("gated");
+            card.querySelector(".gate-badge")?.remove();
+          }
+        });
+
+        // Unlock per-cell animation gates
+        document.querySelectorAll<HTMLElement>('.sprite-cell.gated-cell').forEach(cell => {
+          const required = cell.dataset.requiredTier || "initiate";
+          if (tierAtLeast(tier, required)) {
+            cell.classList.remove("gated-cell");
+            cell.querySelector(".cell-gate-badge")?.remove();
+          }
+        });
+
+        // Unlock gated music tracks for the user's tier
+        document.querySelectorAll<HTMLButtonElement>('.track-btn.gated').forEach(btn => {
+          const required = btn.dataset.requiredTier || "initiate";
+          if (tierAtLeast(tier, required)) {
+            btn.classList.remove("gated");
+            btn.querySelector(".gate-badge")?.remove();
+          }
+        });
+
+        // Reveal draft Screenshot / Recording cards for admins only.
+        // Drafts ship with the static build (gitignored assets live in
+        // /captures/ on prod) but are hidden by default CSS. Admin
+        // viewers see them so the owner can approve/reject from the live
+        // site, mirroring the devlog draft pattern.
+        if (tier === "admin") {
+          document.body.classList.add("is-admin-draft-viewer");
+        }
+      } catch {
+        // Network error — fail closed (stay locked)
+      }
+    }
+
+    checkTierAndUnlock();
+
+    // === Tabs: SPA-style section switching + URL hash ===
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".art-tab"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>(".tab-panel"));
+    const VALID = ["sprites", "screenshots", "music", "typography"];
+    function showTab(name: string) {
+      if (!VALID.includes(name)) name = "sprites";
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === name;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        const on = p.dataset.panel === name;
+        p.classList.toggle("active", on);
+        p.hidden = !on;
+      });
+    }
+    tabs.forEach((t) =>
+      t.addEventListener("click", () => {
+        const name = t.dataset.tab || "sprites";
+        showTab(name);
+        history.replaceState(null, "", "#" + name);
+      })
+    );
+    const initialTab = (location.hash || "").replace("#", "");
+    if (initialTab) showTab(initialTab);
+    window.addEventListener("hashchange", () => showTab((location.hash || "").replace("#", "")));
+
+    // === Music player wiring (folded in from the former /music page) ===
+    const trackButtons = document.querySelectorAll<HTMLButtonElement>(".track-btn");
+    let musicLoaded = false;
+    function ensureLoaded(index: number) {
+      if (!musicLoaded) {
+        window.dispatchEvent(new CustomEvent("music-player:load", { detail: { tracks: assetIndex.music, index } }));
+        musicLoaded = true;
+      } else {
+        window.dispatchEvent(new CustomEvent("music-player:play", { detail: { index } }));
+      }
+    }
+    function highlightTrack(index: number) {
+      trackButtons.forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.index) === index));
+    }
+    trackButtons.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("gated")) {
+          const req = btn.dataset.requiredTier || "initiate";
+          window.alert(`This track is part of the ${req[0].toUpperCase() + req.slice(1)} tier or above.\n\nSubscribe to unlock it.`);
+          return;
+        }
+        const index = Number(btn.dataset.index);
+        ensureLoaded(index);
+        highlightTrack(index);
+      })
+    );
+    window.addEventListener("music-player:track-changed", ((e: CustomEvent) => highlightTrack(e.detail.index)) as EventListener);
+    if (window.__musicPlayerPlaying && window.__musicPlayerIndex != null) highlightTrack(window.__musicPlayerIndex);
+  </script>
+</ManualLayout>
+
+<style is:global>
+  /* --- Artwork SPA tabs --- */
+  .art-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    border-bottom: 2px solid var(--rule); margin-bottom: 1.75rem;
+  }
+  .art-tab {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.2rem; color: var(--ink-soft);
+    background: none; border: none; border-bottom: 3px solid transparent;
+    padding: 0.5rem 1rem; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -2px; min-height: 44px;
+  }
+  .art-tab:hover { color: var(--ink); }
+  .art-tab.active { color: var(--ink); border-bottom-color: var(--ink-soft); font-weight: 600; }
+  .tab-panel[hidden] { display: none; }
+
+  /* --- Music track list (folded in from /music) --- */
+  .track-list { display: flex; flex-direction: column; gap: 0.75rem; max-width: 760px; }
+  .track-card {
+    background: var(--panel); border: 2px solid var(--rule); border-radius: 4px;
+    padding: 1rem 1.25rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .track-info { display: flex; align-items: baseline; gap: 0.75rem; flex: 1; min-width: 180px; }
+  .track-number { font-family: "AllByteCustom", Georgia, serif; font-size: 0.9rem; color: var(--ink); flex-shrink: 0; }
+  .track-name { font-family: "AllByteCustom", Georgia, serif; font-size: 1.25rem; color: var(--ink); }
+  .track-btn { cursor: pointer; transition: background 0.15s, border-color 0.15s; width: 100%; text-align: left; font: inherit; }
+  .track-btn:hover { background: transparent; border-color: var(--ink-soft); }
+  .track-btn.active { background: transparent; border-color: var(--ink-soft); box-shadow: inset 3px 0 0 var(--ink-soft); }
+  .hint-active { display: none; }
+  .track-btn.active .hint-play { display: none; }
+  .track-btn.active .hint-active { display: inline; }
+  .play-hint { font-family: "AllByteCustom", Georgia, serif; font-size: 0.9rem; color: var(--ink); flex-shrink: 0; opacity: 0; transition: opacity 0.15s; }
+  .track-btn:hover .play-hint, .track-btn.active .play-hint { opacity: 1; }
+  .locked-card { opacity: 0.6; border-style: dashed; }
+  .locked-name { color: var(--ink); font-style: italic; }
+  .track-btn.gated { background: var(--paperblend); border-style: dashed; cursor: not-allowed; }
+  .track-btn.gated:hover { background: var(--rule); }
+  .track-btn.gated .track-name { color: var(--ink-soft); font-style: italic; }
+  .track-btn .gate-badge {
+    font-family: "AllByteCustom", Georgia, serif; font-size: 0.75rem; color: var(--ink-soft);
+    background: var(--paperblend); border: 1px solid var(--rule);
+    padding: 0.15rem 0.45rem; border-radius: 3px; margin-left: 0.6rem; letter-spacing: 0.05em; font-weight: 700;
+  }
+</style>
+<style is:global>
+  .page {
+    min-height: 100dvh;
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-header {
+    background: transparent;
+    padding: 0.4rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    overflow: clip;
+    min-height: 56px;
+  }
+
+  .header-spacer {
+    flex: 0 0 auto;
+    width: 44px;
+  }
+
+  .flourish {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+
+  .flourish-left { left: 0; }
+  .flourish-right { right: 0; transform: scaleX(-1); }
+
+  .back-link {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.5rem 0.9rem;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    flex: 0 0 auto;
+    z-index: 2;
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .header-text {
+    text-align: center;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .page-title {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .page-sub {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .content {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .category-section {
+    margin-bottom: 3rem;
+  }
+
+  .category-title {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    color: var(--ink);
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink-soft);
+  }
+
+  .section-note {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    color: var(--ink);
+    font-style: italic;
+    margin: -0.75rem 0 1.25rem;
+  }
+  .font-link {
+    color: var(--ink);
+    text-decoration: underline;
+    font-style: normal;
+    margin-left: 0.3rem;
+  }
+  .font-link:hover {
+    color: #000;
+  }
+
+  /* Character map block under the Typography section — same content
+     and styling as the /fonts/ page's Character Map card so the
+     specimen reads consistently across both pages. */
+  .character-map {
+    background: var(--panel);
+    border: 2px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  .char-row {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 0.5rem 0;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+  }
+  .char-row-symbols {
+    font-size: 1.25rem;
+  }
+  @media (max-width: 768px) {
+    .char-row {
+      font-size: 1.15rem;
+    }
+  }
+
+  .characters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .character-card {
+    background: var(--panel);
+    border: 2px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.25rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
+    flex: 1;
+    min-width: 280px;
+    max-width: 560px;
+  }
+
+  .character-name {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 0 0 0.75rem;
+    text-transform: capitalize;
+  }
+
+  .sprite-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    min-height: 140px;
+  }
+
+  .sprite-hero {
+    height: 128px;
+    width: auto;
+    image-rendering: pixelated;
+  }
+
+  .sprite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sprite-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 3px;
+    transition: background 0.2s;
+    min-height: 100px;
+  }
+
+  .sprite-cell:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .sprite-gif {
+    max-width: 96px;
+    max-height: 96px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .sprite-label {
+    display: block;
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 0.8rem;
+    color: var(--ink);
+    margin-top: 0.25rem;
+    line-height: 1.2;
+  }
+
+  .characters-masonry {
+    display: block;
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  .characters-masonry .character-card,
+  .characters-masonry .locked-card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    flex: none;
+    min-width: unset;
+    max-width: unset;
+  }
+
+  .locked-cell {
+    opacity: 0.5;
+    border: 1px dashed var(--ink-soft);
+  }
+
+  .locked-sprite-small {
+    font-size: 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(0.5);
+  }
+
+  /* Mystery / Hidden cards */
+  .mystery-card {
+    opacity: 0.7;
+    border-style: dashed;
+  }
+
+  .mystery-sprite {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 4rem;
+    color: var(--ink);
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mystery-text {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* Locked cards */
+  .locked-card {
+    opacity: 0.6;
+    border-style: dashed;
+  }
+
+  .locked-sprite {
+    font-size: 3rem;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(0.5);
+  }
+
+  .locked-text {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* Gated character cards: show mystery placeholder, hide real sprites.
+     When the auth script removes .gated, the real content reappears and
+     the mystery placeholder hides. Name stays visible — only art is hidden. */
+  .character-card.gated {
+    border-style: dashed;
+    position: relative;
+  }
+  .character-card.gated .real-content {
+    display: none;
+  }
+  .gated-placeholder,
+  .character-card .mystery-text {
+    display: none;
+  }
+  .character-card.gated .gated-placeholder,
+  .character-card.gated .mystery-text {
+    display: flex;
+  }
+  .character-card.gated .mystery-text {
+    text-align: center;
+    justify-content: center;
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .gate-badge {
+    display: inline-block;
+    margin-left: 0.6rem;
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    background: var(--paperblend);
+    border: 1px solid var(--rule);
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  /* Gated individual sprite cells: hide real sprite, show locked placeholder.
+     Same toggle pattern as character-level gating — removing .gated-cell
+     hides the placeholder and shows the real content. */
+  .sprite-cell.gated-cell .real-cell-content {
+    display: none;
+  }
+  .cell-locked-placeholder {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 80px;
+  }
+  .sprite-cell.gated-cell .cell-locked-placeholder {
+    display: flex;
+  }
+  .cell-gate-badge {
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    background: var(--paperblend);
+    border: 1px solid var(--rule);
+    padding: 0.1rem 0.35rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  /* Screenshots + Recordings grids */
+  .bg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .recording-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .bg-card, .recording-card {
+    background: var(--panel);
+    border: 2px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Drafts hidden by default — revealed for admins via is-admin-draft-viewer body class */
+  .draft-card { display: none; }
+  body.is-admin-draft-viewer .draft-card { display: flex; }
+
+  .bg-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--paperblend);
+  }
+
+  .recording-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .recording-media iframe, .recording-media video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+  }
+
+  .proposed-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background: var(--paperblend);
+    color: var(--ink-soft);
+    gap: 0.5rem;
+  }
+  .proposed-icon {
+    font-size: 2.5rem;
+  }
+  .proposed-label {
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.15em;
+    font-weight: 700;
+  }
+
+  .bg-meta {
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .bg-label {
+    display: block;
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .bg-description {
+    font-family: "AllByteCustom", Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.35;
+    font-style: italic;
+  }
+
+  .bg-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .bg-tag {
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+    background: var(--paperblend);
+    border: 1px solid var(--rule);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .bg-tag-cat {
+    background: var(--paperblend);
+  }
+  .bg-tag-dur {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.4);
+  }
+
+  .draft-badge {
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.65rem;
+    color: var(--crimson);
+    background: rgba(252, 211, 77, 0.5);
+    border: 1px solid rgba(146, 64, 14, 0.4);
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    align-self: flex-start;
+    font-weight: 700;
+  }
+
+  .blocked-badge {
+    font-family: "AllByteCustom", Georgia, serif;
+    font-size: 0.65rem;
+    color: var(--crimson);
+    background: rgba(252, 165, 165, 0.4);
+    border: 1px solid rgba(124, 45, 18, 0.3);
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    align-self: flex-start;
+  }
+
+  .locked-bg {
+    font-size: 3rem;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(0.5);
+  }
+
+  .page-footer {
+    background: transparent;
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .page-sub { display: none; }
+
+    .page-title {
+      font-size: 1.4rem;
+    }
+
+    .back-link {
+      font-size: 1rem;
+      padding: 0.4rem 0.7rem;
+    }
+
+    .character-card {
+      min-width: 100%;
+    }
+
+    .characters-masonry {
+      columns: 1;
+    }
+
+    .sprite-grid {
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+
+    .flourish {
+      width: 6rem;
+    }
+
+    .bg-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

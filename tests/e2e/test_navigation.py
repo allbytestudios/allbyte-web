@@ -8,6 +8,10 @@ PAGES = [
     ("/nesis/", "nesis"),
     ("/lasse-engine/", "lasse-engine"),
     ("/subscribe/", "subscribe"),
+    ("/devlog/", "devlog"),
+    ("/devlog/from-zero-to-steam/", "devlog post"),
+    ("/artwork/", "artwork"),
+    ("/fonts/", "fonts"),
 ]
 
 
@@ -40,14 +44,29 @@ def test_front_page_links_to_each_product(page, base_url):
 
 @pytest.mark.parametrize("old,new", [
     ("/studio/", "/"),
-    ("/devlog/", "/"),
-    ("/devlog/from-zero-to-steam/", "/"),
-    ("/self-hosting-with-claude/", "/"),
-    ("/artwork/", "https://chroniclesofnesis.com/"),
-    ("/music/", "https://chroniclesofnesis.com/"),
-    ("/fonts/", "https://chroniclesofnesis.com/"),
+    ("/devlog/studio/", "/devlog/?tag=studio"),
+    ("/self-hosting-with-claude/", "/devlog/?tag=studio"),
+    ("/music/", "/artwork/#music"),
 ])
 def test_old_addresses_lead_on(page, base_url, old, new):
     """Pages that came off the site lead to the page that took their place."""
     page.goto(f"{base_url}{old}", wait_until="domcontentloaded")
     page.wait_for_url(new if new.startswith("https:") else f"{base_url}{new}")
+
+
+def test_front_page_shows_the_newest_posts(page, base_url):
+    """Three published posts, and the way to the others. No drafts."""
+    page.goto(f"{base_url}/", wait_until="domcontentloaded")
+    posts = page.locator(".devlog li a")
+    assert posts.count() == 3
+    assert page.locator('.devlog a[href="/devlog/"]').count() == 1
+    for href in [post.get_attribute("href") for post in posts.all()]:
+        assert page.goto(f"{base_url}{href}", wait_until="domcontentloaded").status == 200
+        assert page.locator(".draft-banner").count() == 0, f"{href} is a draft"
+        assert page.locator(".post-content").inner_text().strip()
+
+
+def test_art_and_music_are_linked_from_the_game(page, base_url):
+    page.goto(f"{base_url}/nesis/", wait_until="domcontentloaded")
+    hrefs = [a.get_attribute("href") for a in page.locator("#art a").all()]
+    assert [h.replace("https://allbyte.studio", "") for h in hrefs] == ["/artwork/", "/artwork/#music"]

@@ -18,11 +18,11 @@ import NavAuth from "./NavAuth.svelte";
 import { NESIS } from "../lib/products";
 
 interface Props {
-  /** Accepted for call-site compatibility; there is no sibling nav to mark. */
+  /** The page's own route. Decides where Home leads. */
   active?: string;
 }
-// Every page with this header belongs to the game.
-const home = NESIS;
+// The devlog belongs to the studio, and every other page with this header to the game.
+const home = Astro.props.active === "/devlog/" ? "/" : NESIS;
 ---
 
 <header class="nav"><div class="nav-in">

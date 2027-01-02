@@ -208,7 +208,7 @@ def test_no_text_below_12px(page, base_url, path):
     assert too_small == [], f"Text below 12px on {path}: {too_small}"
 
 
-@pytest.mark.parametrize("path", ["/", "/nesis/", "/lasse-engine/", "/subscribe/"])
+@pytest.mark.parametrize("path", ["/", "/nesis/", "/lasse-engine/", "/subscribe/", "/devlog/", "/devlog/from-zero-to-steam/", "/artwork/"])
 def test_heading_hierarchy(page, base_url, path):
     """Headings should not skip levels (e.g., h1 → h3)."""
     page.goto(f"{base_url}{path}", wait_until="domcontentloaded")
@@ -231,7 +231,7 @@ def test_no_horizontal_scroll_mobile(browser, base_url):
     context = browser.new_context(viewport={"width": 375, "height": 667})
     p = context.new_page()
     try:
-        for path in ["/", "/nesis/", "/lasse-engine/", "/subscribe/"]:
+        for path in ["/", "/nesis/", "/lasse-engine/", "/subscribe/", "/devlog/", "/devlog/from-zero-to-steam/", "/artwork/"]:
             p.goto(f"{base_url}{path}", wait_until="domcontentloaded")
             p.wait_for_load_state("networkidle")
             scroll_width = p.evaluate("document.documentElement.scrollWidth")

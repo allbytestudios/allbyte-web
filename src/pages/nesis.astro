@@ -23,7 +23,7 @@ const GAME_VERSION: string = gameVersion.version;
 <header class="nav"><div class="nav-in">
   <a class="brand" href={STUDIO}><img class="brand-icon" src="/home/eed5218325.png" alt=""><span>AllByte Studios</span></a>
   <nav class="links">
-    <span class="navgroup"><a href="#play">The Chronicles of Nesis</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href={STUDIO}>Studio</a></span>
+    <span class="navgroup"><a href="#play">The Chronicles of Nesis</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href="#art">Art &amp; Music</a><a href={STUDIO}>Studio</a></span>
     <NavAuth client:load />
     <button class="theme-toggle" onclick="__abTheme.toggle(this)" aria-label="Toggle theme">☾</button>
   </nav>
@@ -71,7 +71,16 @@ const GAME_VERSION: string = gameVersion.version;
 
 <hr class="rule">
 
-<!-- THE WORLD -->
+<!-- ART & MUSIC. The page stays on allbyte.studio, where a login unlocks the rest of the sprites and tracks. -->
+<section id="art"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Art &amp; Music</div></div>
+  <div class="arts">
+    <a class="btscard" href={`${SITE}/artwork/`}><h3>Artwork</h3><p>Pre-rendered scenes, pixel-art sprites and their animations.</p><span class="cta">See the art</span></a>
+    <a class="btscard" href={`${SITE}/artwork/#music`}><h3>Music</h3><p>Original music from the game, to play in your browser.</p><span class="cta">Listen</span></a>
+  </div>
+</div></section>
+
+<hr class="rule">
 
 <!-- STUDIO: small, at the bottom -->
 <section id="studio" class="studio"><div class="wrap">
@@ -104,7 +113,7 @@ const GAME_VERSION: string = gameVersion.version;
       is still linked from the Dev Console; it is just not advertised.
       An Astro expression comment, not an HTML one, so it is not sent to the
       browser on every page load. */}
-  <div class="fnav"><a href={`${SITE}/play/`}>Play</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href={`${SITE}/manual/`}>Game Manual</a><a href={STUDIO}>AllByte Studios</a></div>
+  <div class="fnav"><a href={`${SITE}/play/`}>Play</a><a href="#pitch">Gameplay</a><a href="#creation">Characters</a><a href="#art">Art &amp; Music</a><a href={`${SITE}/manual/`}>Game Manual</a><a href={STUDIO}>AllByte Studios</a></div>
   <div class="cr">The Chronicles of Nesis · © AllByte Studios · Made and shared in the open.</div>
   <!-- Build stamp. Site and game versions ship independently, so both are
        shown: knowing one never tells you the other, which is exactly what
@@ -251,6 +260,14 @@ const GAME_VERSION: string = gameVersion.version;
   .notify-band :global(.signup){ margin:0 auto; }
   .notify-band :global(.row){ justify-content:center; }
   .studioline{ text-align:center; }
+  .btscard{ display:block; text-decoration:none; color:inherit; cursor:pointer; background:var(--panel); border:1px solid var(--rule); box-shadow:inset 0 0 0 3px var(--paperblend); border-radius:2px; padding:1.3rem 1.3rem; transition:transform .18s,box-shadow .2s; }
+  .btscard:hover{ transform:translateY(-3px); box-shadow:inset 0 0 0 3px var(--paperblend),0 10px 24px var(--shadow); }
+  .btscard .sigil{ font-size:1.4rem; color:var(--gilt); } .btscard h3{ font-family:"AllByteCustom",Georgia,serif; color:var(--ink); font-size:1.34rem; letter-spacing:.01em; margin:.4rem 0 .35rem; }
+  .btscard p{ color:var(--ink); font-size:.94rem; line-height:1.5; margin:0 0 .8rem; }
+  .btscard .cta{ display:inline-block; font-family:"AllByteCustom",Georgia,serif; text-transform:uppercase; letter-spacing:.08em; font-size:.84rem; color:var(--crimson); border-bottom:1px solid var(--gilt); }
+  .btscard:hover .cta{ border-bottom-color:var(--crimson); }
+  .btscard:focus-visible{ outline:2px solid var(--crimson); outline-offset:3px; }
+  .arts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.2rem; max-width:760px; margin:0 auto; text-align:center; }
   .studioline .who{ font-family:"AllByteCustom",Georgia,serif; color:var(--crimson); font-size:1.5rem; margin:0; }
   .relic-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--relic); vertical-align:middle; margin-left:.35rem; animation:pulse 2.6s ease-out infinite; }
   @keyframes pulse{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb,var(--relic) 60%,transparent);} 70%{ box-shadow:0 0 0 9px transparent;} 100%{ box-shadow:0 0 0 0 transparent;} }

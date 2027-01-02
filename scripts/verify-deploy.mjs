@@ -51,6 +51,8 @@ const PLAYER_PAGES = [
   "/walkthrough/",
   "/chronicles_of_nesis/",
   "/changelog/",
+  "/devlog/",
+  "/artwork/",
 ];
 
 /** Products with their own domain. Each shows a page of this site, through a CloudFront distribution of its own. */

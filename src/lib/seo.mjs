@@ -25,6 +25,22 @@ export const NOINDEX_PREFIXES = [
   "/test/",
   // Admin user management.
   "/admin/",
+  // The whole Development Journal, not just drafts (owner 2026-10-06).
+  //
+  // This overrides the original handoff, which kept finished posts indexable.
+  // The decision is that devlog and Builder's Workshop material should be
+  // "navigable but not directly/easily found" — reachable for anyone who goes
+  // looking via the studio link, absent from search for everyone else. The
+  // posts are engineering and process writing; a stranger searching for a
+  // tactical RPG should meet the game, not an account of how it was built.
+  //
+  // Still fully public and still linked — this is about what SEARCH surfaces,
+  // not about taking anything down.
+  "/devlog/",
+  // Long-form architecture + infrastructure-cost writeup. Same category as the
+  // devlogs: studio/engineering material, deliberately not a player entry
+  // point. (Linked from the README, which is where its audience arrives from.)
+  "/self-hosting-with-claude/",
   // The changelog is currently a raw engineering feed (per-commit game build
   // notes). It stays public — the homepage hero links to it for "what's new" —
   // but it is not what a prospective player should meet in search results.
@@ -51,6 +67,12 @@ export const NOINDEX_PATHS = [
   // worse than a link someone chose to click. Still public, still reachable by
   // URL, still linked from the Dev Console. Remove this line when it ships.
   "/walkthrough/",
+  // Redirect stub only: Music folded into /artwork/#music on 2026-06-18. The
+  // page is a meta-refresh whose canonical already points at /artwork/, so
+  // listing it would ask Google to index a doorway to another page. It already
+  // carries its own inline noindex — this entry is what keeps the SITEMAP
+  // consistent with that, which is the half that was contradicting itself.
+  "/music/",
   // Email-flow landing pages. They are the end of a one-time click from an
   // inbox, meaningless out of that context, and arriving at one from a search
   // result tells a visitor nothing about the game.

@@ -1,6 +1,6 @@
 ---
 title: "Painting Around the Grid: Pre-Rendered Backgrounds in a Tactical RPG"
-description: "Pre-rendered backgrounds nearly died with the PS1 — bringing them back was part of the vision, not a compromise. Hand-painted fixed-camera scenes for a tactical RPG you can actually explore: how I fake 3D depth on a flat painting, and why that depth is the one thing a tactical grid can't sit on."
+description: "Pre-rendered backgrounds nearly died with the PS1 — bringing them back was part of the vision, not a compromise. Fixed-camera scenes for a tactical RPG you can actually explore: how I fake 3D depth on a flat painting, and why that depth is the one thing a tactical grid can't sit on."
 pubDate: 2026-06-24T15:00:00Z
 category: "craft"
 devlog: "chronicles"

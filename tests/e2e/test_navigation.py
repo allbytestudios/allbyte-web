@@ -54,16 +54,15 @@ def test_old_addresses_lead_on(page, base_url, old, new):
     page.wait_for_url(new if new.startswith("https:") else f"{base_url}{new}")
 
 
-def test_front_page_shows_the_newest_posts(page, base_url):
-    """Three published posts, and the way to the others. No drafts."""
+def test_front_page_leads_to_the_devlog(page, base_url):
+    """One link to the devlog, where every published post opens."""
     page.goto(f"{base_url}/", wait_until="domcontentloaded")
-    posts = page.locator(".devlog li a")
-    assert posts.count() == 3
     assert page.locator('.devlog a[href="/devlog/"]').count() == 1
-    for href in [post.get_attribute("href") for post in posts.all()]:
-        assert page.goto(f"{base_url}{href}", wait_until="domcontentloaded").status == 200
-        assert page.locator(".draft-banner").count() == 0, f"{href} is a draft"
-        assert page.locator(".post-content").inner_text().strip()
+    page.goto(f"{base_url}/devlog/", wait_until="domcontentloaded")
+    hrefs = [card.get_attribute("href") for card in page.locator(".devlog-card:not(.draft)").all()]
+    assert hrefs
+    for href in hrefs:
+        assert page.request.get(f"{base_url}{href}").status == 200, href
 
 
 def test_art_and_music_are_linked_from_the_game(page, base_url):

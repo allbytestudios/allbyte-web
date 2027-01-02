@@ -1,12 +1,8 @@
 ---
 /** The studio's page. Each product wears its own look here; the studio itself stays plain, so the three can differ. */
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ACADEMY, LASSE, LASSE_SOURCE, NESIS } from "../lib/products";
 const SITE_BUILD: string = __SITE_BUILD__;
-const posts = (await getCollection("devlogs", ({ data }) => !data.draft && !data.unlisted))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
-const day = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 <BaseLayout title="AllByte Studios" description="Making games, building the tools, and teaching the craft: The Chronicles of Nesis, a tactical JRPG you can play in your browser, Lasse Engine, and Jacquard Academy.">
   <div class="st">
@@ -54,12 +50,8 @@ const day = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", 
     </section>
     <section class="devlog" aria-labelledby="devlog">
       <h2 id="devlog">Devlog</h2>
-      <ul>
-        {posts.map(({ id, data }) => (
-          <li><a href={`/devlog/${id}/`}>{data.title}</a><time datetime={data.pubDate.toISOString()}>{day(data.pubDate)}</time><p>{data.description}</p></li>
-        ))}
-      </ul>
-      <p class="all"><a href="/devlog/">All posts</a></p>
+      <p>I’m a software developer by trade, and I try to post what I find out while developing these three products.</p>
+      <p><a href="/devlog/">Read the devlog</a></p>
     </section>
     <footer><div class="in"><span>© AllByte Studios</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span class="build">site {SITE_BUILD}</span></div></footer>
   </div>
@@ -107,14 +99,12 @@ const day = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", 
   .together { width: 100%; max-width: 46rem; box-sizing: border-box; margin: 0 auto; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem) 2.4rem; text-align: center; }
   .together h2 { font-size: 1.7rem; } .together p { margin-top: .7rem; text-wrap: pretty; }
 
-  .devlog { flex: 1; width: 100%; max-width: 92rem; box-sizing: border-box; margin: 0 auto; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem) 2.4rem; text-align: center; }
-  .devlog h2 { font-size: 1.7rem; } .devlog ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem clamp(1.1rem, 2vw, 2rem); text-align: left; }
-  .devlog li { border-top: 1px solid var(--line); padding-top: .9rem; } .devlog li a { font: 1.35rem/1.25 var(--title); text-decoration: none; } .devlog li a:hover { text-decoration: underline; }
-  .devlog time { display: block; margin-top: .3rem; color: var(--soft); font-size: .9rem; } .devlog li p { margin-top: .5rem; } .devlog .all { margin-top: 1.5rem; }
+  .devlog { flex: 1; max-width: 42rem; box-sizing: border-box; margin: 0 auto; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem) 2.4rem; text-align: center; }
+  .devlog h2 { font-size: 1.7rem; } .devlog p { margin-top: .7rem; } .devlog a { text-decoration: underline; text-underline-offset: .2em; }
   /* The studio's typeface. It runs small, so it's set larger. */
   .top p, .together p, .devlog p { font: 1.2rem/1.45 var(--title); text-wrap: pretty; } .top .motto { font-size: 1.45rem; }
 
   footer { color: var(--soft); font-size: .9rem; } footer .in { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: .8rem clamp(1.1rem, 2.5vw, 2.5rem); }
   .build { margin-left: auto; font: .78rem ui-monospace, Consolas, monospace; user-select: all; align-self: center; }
-  @media (max-width: 52rem) { .devlog ul { grid-template-columns: 1fr; } main { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.4rem; max-width: 34rem; } .card { grid-template-rows: auto auto auto; } .card h2 { font-size: 1.9rem; } .build { margin-left: 0; } }
+  @media (max-width: 52rem) { main { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.4rem; max-width: 34rem; } .card { grid-template-rows: auto auto auto; } .card h2 { font-size: 1.9rem; } .build { margin-left: 0; } }
 </style>

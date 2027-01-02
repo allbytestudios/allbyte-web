@@ -8,6 +8,8 @@ export const NESIS = here ? "/nesis/" : "https://chroniclesofnesis.com/";
 export const LASSE = here ? "/lasse-engine/" : "https://lasseengine.com/";
 export const ACADEMY = "https://jacquardacademy.com/";
 export const LASSE_SOURCE = "https://github.com/allbytestudios/lasse-engine";
+/** Small games and the engine's tools, to try without installing anything. */
+export const LASSE_TRY = "https://play.lasseengine.com/";
 
 /** True on a product's own address. Login, saves and the game itself belong to allbyte.studio. */
 export const onOwnAddress = () => /(^|\.)(chroniclesofnesis|lasseengine)\.com$/.test(location.hostname);
